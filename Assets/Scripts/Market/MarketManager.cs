@@ -29,7 +29,7 @@ namespace JellyMine.Market
     {
         public static MarketManager Instance { get; private set; }
 
-        [Header("Market Configuration")]
+        [Header("시세 설정")]
         [SerializeField] private float minMultiplier = 0.5f;
         [SerializeField] private float maxMultiplier = 2.0f;
         [SerializeField] private float guaranteedHighMin = 1.2f;
@@ -189,10 +189,10 @@ namespace JellyMine.Market
 
             OnMarketUpdated?.Invoke();
             Debug.Log(
-                $"[MarketManager] Prices updated | " +
-                $"Strawberry: x{_currentMultipliers[JellyType.Strawberry]:F2}, " +
-                $"Lemon: x{_currentMultipliers[JellyType.Lemon]:F2}, " +
-                $"Grape: x{_currentMultipliers[JellyType.Grape]:F2}");
+                $"[시세매니저] 시세 갱신 완료 | " +
+                $"딸기: x{_currentMultipliers[JellyType.Strawberry]:F2}, " +
+                $"레몬: x{_currentMultipliers[JellyType.Lemon]:F2}, " +
+                $"포도: x{_currentMultipliers[JellyType.Grape]:F2}");
         }
 
         public void ToggleGoldenTruckManual()
@@ -201,7 +201,7 @@ namespace JellyMine.Market
             isTruckActive = !isTruckActive;
             OnTruckStateChanged?.Invoke(isTruckActive);
             OnMarketUpdated?.Invoke();
-            Debug.Log($"[MarketManager] Golden Truck manually toggled -> {(isTruckActive ? "ACTIVE (+20%)" : "INACTIVE")}");
+            Debug.Log($"[시세매니저] 황금 트럭 수동 전환 -> {(isTruckActive ? "등장 (+20% 보너스)" : "종료")}");
         }
 
         public float GetMultiplier(JellyType type)
@@ -272,19 +272,19 @@ namespace JellyMine.Market
         {
             if (WasF1Pressed())
             {
-                Debug.Log("[MarketManager] [F1] Force market refresh.");
+                Debug.Log("[시세매니저] [F1] 시세를 강제로 갱신했습니다.");
                 RefreshMarketPrices();
             }
 
             if (WasF2Pressed())
             {
-                Debug.Log("[MarketManager] [F2] Force Golden Truck toggle.");
+                Debug.Log("[시세매니저] [F2] 황금 트럭 상태를 강제로 전환했습니다.");
                 ToggleGoldenTruckManual();
             }
 
             if (WasF3Pressed())
             {
-                Debug.Log($"[MarketManager] [F3] Add +{debugGoldBonus} Gold.");
+                Debug.Log($"[시세매니저] [F3] 골드 +{debugGoldBonus:N0} 지급!");
                 if (GameManager.Instance != null)
                 {
                     GameManager.Instance.AddGold(debugGoldBonus);

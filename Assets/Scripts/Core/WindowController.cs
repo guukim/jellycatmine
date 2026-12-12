@@ -11,7 +11,7 @@ namespace JellyMine.Core
     {
         public static WindowController Instance { get; private set; }
 
-        [Header("Window Settings")]
+        [Header("창 설정")]
         [SerializeField] private int windowWidth = 480;
         [SerializeField] private int windowHeight = 480;
         [SerializeField] private int targetFrameRate = 30;
@@ -123,7 +123,7 @@ namespace JellyMine.Core
             IntPtr hwnd = ResolveWindowHandle();
             if (hwnd == IntPtr.Zero)
             {
-                Debug.LogWarning("[WindowController] Failed to resolve Win32 window handle for borderless mode.");
+                Debug.LogWarning("[창제어] 테두리 없는 창을 적용할 윈도우 핸들을 찾지 못했습니다.");
                 return;
             }
 
@@ -141,7 +141,7 @@ namespace JellyMine.Core
                 windowHeight,
                 SWP_NOMOVE | SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW);
 #else
-            Debug.Log($"[WindowController] Editor/Non-Win build: Borderless {windowWidth}x{windowHeight} simulated.");
+            Debug.Log($"[창제어] 에디터 테스트 모드: 테두리 없는 {windowWidth}x{windowHeight} 창 시뮬레이션");
 #endif
         }
 
@@ -163,10 +163,10 @@ namespace JellyMine.Core
             }
             else
             {
-                Debug.LogWarning("[WindowController] Failed to resolve Win32 window handle for Always on Top.");
+                Debug.LogWarning("[창제어] 항상 위 고정을 적용할 윈도우 핸들을 찾지 못했습니다.");
             }
 #else
-            Debug.Log($"[WindowController] Editor/Non-Win build: Always on Top = {enabled}");
+            Debug.Log($"[창제어] 에디터 테스트 모드: 항상 위 고정 = {(enabled ? "켜짐" : "꺼짐")}");
 #endif
 
             OnAlwaysOnTopChanged?.Invoke(IsAlwaysOnTop);
@@ -184,7 +184,7 @@ namespace JellyMine.Core
             ReleaseCapture();
             SendMessage(hwnd, WM_NCLBUTTONDOWN, HTCAPTION, IntPtr.Zero);
 #else
-            Debug.Log("[WindowController] Editor/Non-Win build: Top bar window drag triggered.");
+            Debug.Log("[창제어] 에디터 테스트 모드: 상단 바 창 드래그 호출됨");
 #endif
         }
 

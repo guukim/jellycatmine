@@ -8,21 +8,21 @@ namespace JellyMine.Grid
     {
         public static GridManager Instance { get; private set; }
 
-        [Header("Grid Layout (8x8, 48px cell = 384x384 in 480x480)")]
+        [Header("그리드 배치 (8x8, 1칸 48px = 384x384)")]
         [SerializeField] private int columns = 8;
         [SerializeField] private int rows = 8;
         [SerializeField] private float cellSize = 1.0f;
         // 480px height = TopBar(44px) + Grid(384px) + BottomDock(52px); +4px (+4/48 unit) centers grid cleanly between bars.
         [SerializeField] private Vector2 gridCenterOffset = new Vector2(0f, 4f / 48f);
 
-        [Header("Ore Spawning")]
+        [Header("광석 스폰 설정")]
         [SerializeField] private float spawnInterval = 2.0f;
         [SerializeField] private int initialOreCount = 4;
         [SerializeField] private int maxActiveOres = 12;
         [SerializeField] private float defaultOreDurability = 1.5f;
         [SerializeField, Range(0f, 1f)] private float goldenSpawnChance = 0.08f;
 
-        [Header("Visuals")]
+        [Header("그래픽 설정")]
         [SerializeField] private Sprite tileSprite;
         [SerializeField] private Sprite oreSprite;
         [SerializeField] private Color tileColorLight = new Color(0.24f, 0.22f, 0.30f, 1f);
@@ -85,14 +85,14 @@ namespace JellyMine.Grid
         {
             if (tilesRoot == null)
             {
-                GameObject tilesObj = new GameObject("Tiles");
+                GameObject tilesObj = new GameObject("타일묶음");
                 tilesObj.transform.SetParent(transform, false);
                 tilesRoot = tilesObj.transform;
             }
 
             if (oresRoot == null)
             {
-                GameObject oresObj = new GameObject("Ores");
+                GameObject oresObj = new GameObject("광석묶음");
                 oresObj.transform.SetParent(transform, false);
                 oresRoot = oresObj.transform;
             }
@@ -113,7 +113,7 @@ namespace JellyMine.Grid
                     Vector3 worldPos = new Vector3(startX + x * cellSize, startY + y * cellSize, 0f);
                     _cells[x, y] = new GridCell(x, y, worldPos);
 
-                    GameObject tileObj = new GameObject($"Tile_{x}_{y}");
+                    GameObject tileObj = new GameObject($"타일_{x}_{y}");
                     tileObj.transform.SetParent(tilesRoot, false);
                     tileObj.transform.position = worldPos;
                     tileObj.transform.localScale = new Vector3(cellSize * 0.96f, cellSize * 0.96f, 1f);
@@ -202,7 +202,7 @@ namespace JellyMine.Grid
 
         private void SpawnOreAtCell(GridCell cell, JellyType type)
         {
-            GameObject oreObj = new GameObject($"JellyOre_{type}_{cell.X}_{cell.Y}");
+            GameObject oreObj = new GameObject($"젤리광석_{JellyMetadata.GetDisplayName(type)}_{cell.X}_{cell.Y}");
             oreObj.transform.SetParent(oresRoot, false);
             oreObj.transform.position = cell.WorldPosition;
 

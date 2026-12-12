@@ -25,12 +25,12 @@ namespace JellyMine.Editor
         private const string CatSpritePath = SpriteFolder + "/ProtoCat.png";
         private const string UiSquarePath = SpriteFolder + "/ProtoUISquare.png";
 
-        private const string ManagersRootName = "--- JellyMine Managers ---";
-        private const string CatsRootName = "--- JellyMine Cats ---";
-        private const string HudCanvasName = "HUDCanvas";
-        private const string EventSystemName = "EventSystem";
+        private const string ManagersRootName = "--- 젤리광산 매니저 ---";
+        private const string CatsRootName = "--- 젤리광산 고양이들 ---";
+        private const string HudCanvasName = "화면UI캔버스";
+        private const string EventSystemName = "이벤트시스템";
 
-        [MenuItem("Tools/JellyMine/Setup Prototype Scene")]
+        [MenuItem("젤리광산/프로토타입 씬 자동 배치")]
         public static void SetupPrototypeScene()
         {
             EnsurePrototypeSprites(
@@ -45,10 +45,10 @@ namespace JellyMine.Editor
 
             GameObject managersRoot = new GameObject(ManagersRootName);
 
-            WindowController windowController = CreateManager<WindowController>("WindowController", managersRoot.transform);
-            GameManager gameManager = CreateManager<GameManager>("GameManager", managersRoot.transform);
-            MarketManager marketManager = CreateManager<MarketManager>("MarketManager", managersRoot.transform);
-            GridManager gridManager = CreateManager<GridManager>("GridManager", managersRoot.transform);
+            WindowController windowController = CreateManager<WindowController>("창제어매니저", managersRoot.transform);
+            GameManager gameManager = CreateManager<GameManager>("게임매니저", managersRoot.transform);
+            MarketManager marketManager = CreateManager<MarketManager>("시세매니저", managersRoot.transform);
+            GridManager gridManager = CreateManager<GridManager>("그리드매니저", managersRoot.transform);
 
             ConfigureGridManager(gridManager, tileSprite, oreSprite);
             CreateStarterCats(gridManager, gameManager, catSprite);
@@ -56,8 +56,8 @@ namespace JellyMine.Editor
 
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log(
-                "[PrototypeSceneBuilder] JellyMine v0.1 prototype scene setup complete! " +
-                "Press Play to test. Hotkeys: F1 (Refresh Prices), F2 (Toggle Golden Truck), F3 (+1000G).");
+                "[씬 자동 배치] 젤리 광산 고양이 v0.1 프로토타입 씬 배치가 완료되었습니다! " +
+                "재생(Play) 버튼을 눌러 테스트하세요. 단축키: F1(시세 갱신), F2(황금 트럭 전환), F3(골드 +1000).");
         }
 
         private static void CleanupExistingPrototypeObjects()
@@ -67,7 +67,11 @@ namespace JellyMine.Editor
                 ManagersRootName,
                 CatsRootName,
                 HudCanvasName,
-                EventSystemName
+                EventSystemName,
+                "--- JellyMine Managers ---",
+                "--- JellyMine Cats ---",
+                "HUDCanvas",
+                "EventSystem"
             };
 
             Scene activeScene = SceneManager.GetActiveScene();
@@ -141,7 +145,7 @@ namespace JellyMine.Editor
             GameObject catsRoot = new GameObject(CatsRootName);
 
             CreateCat(
-                "Cat_Cream",
+                "고양이_크림",
                 catsRoot.transform,
                 new Vector3(-1.2f, 0.1f, 0f),
                 new Color(1.00f, 0.93f, 0.80f, 1f),
@@ -150,7 +154,7 @@ namespace JellyMine.Editor
                 gameManager);
 
             CreateCat(
-                "Cat_Cheese",
+                "고양이_치즈",
                 catsRoot.transform,
                 new Vector3(1.2f, 0.1f, 0f),
                 new Color(0.98f, 0.72f, 0.42f, 1f),
@@ -207,9 +211,9 @@ namespace JellyMine.Editor
             canvasObj.AddComponent<GraphicRaycaster>();
             HUDController hudController = canvasObj.AddComponent<HUDController>();
 
-            // Top Bar (480x44)
+            // 상단 바 (480x44)
             GameObject topBarObj = CreateUiPanel(
-                "TopBar",
+                "상단바",
                 canvasObj.transform,
                 uiSquareSprite,
                 new Color(0.13f, 0.12f, 0.19f, 0.96f));
@@ -226,10 +230,10 @@ namespace JellyMine.Editor
             dragSo.ApplyModifiedPropertiesWithoutUndo();
 
             Text goldText = CreateUiText(
-                "GoldText",
+                "골드표시",
                 topBarObj.transform,
                 defaultFont,
-                "0 G",
+                "0 골드",
                 14,
                 FontStyle.Bold,
                 TextAnchor.MiddleLeft,
@@ -239,10 +243,10 @@ namespace JellyMine.Editor
             goldRect.anchorMax = new Vector2(0f, 1f);
             goldRect.pivot = new Vector2(0f, 0.5f);
             goldRect.anchoredPosition = new Vector2(10f, 0f);
-            goldRect.sizeDelta = new Vector2(136f, 0f);
+            goldRect.sizeDelta = new Vector2(130f, 0f);
 
             Text countdownText = CreateUiText(
-                "CountdownText",
+                "시세카운트다운",
                 topBarObj.transform,
                 defaultFont,
                 "다음 시세 00:00",
@@ -254,15 +258,15 @@ namespace JellyMine.Editor
             countdownRect.anchorMin = new Vector2(0.5f, 0f);
             countdownRect.anchorMax = new Vector2(0.5f, 1f);
             countdownRect.pivot = new Vector2(0.5f, 0.5f);
-            countdownRect.anchoredPosition = new Vector2(22f, 0f);
-            countdownRect.sizeDelta = new Vector2(190f, 0f);
+            countdownRect.anchoredPosition = new Vector2(12f, 0f);
+            countdownRect.sizeDelta = new Vector2(180f, 0f);
 
             Button pinButton = CreateUiButton(
-                "AlwaysOnTopButton",
+                "항상위버튼",
                 topBarObj.transform,
                 uiSquareSprite,
                 defaultFont,
-                "고정 OFF",
+                "항상 위 꺼짐",
                 11,
                 new Color(0.28f, 0.26f, 0.37f, 1f),
                 out Text pinButtonText,
@@ -272,11 +276,11 @@ namespace JellyMine.Editor
             pinRect.anchorMax = new Vector2(1f, 0.5f);
             pinRect.pivot = new Vector2(1f, 0.5f);
             pinRect.anchoredPosition = new Vector2(-8f, 0f);
-            pinRect.sizeDelta = new Vector2(78f, 28f);
+            pinRect.sizeDelta = new Vector2(92f, 28f);
 
-            // Bottom Dock (480x52)
+            // 하단 독 (480x52)
             GameObject bottomDockObj = CreateUiPanel(
-                "BottomDock",
+                "하단독",
                 canvasObj.transform,
                 uiSquareSprite,
                 new Color(0.13f, 0.12f, 0.19f, 0.96f));
@@ -288,7 +292,7 @@ namespace JellyMine.Editor
             bottomRect.sizeDelta = new Vector2(0f, 52f);
 
             Text strawberryText = CreateMarketSlot(
-                "StrawberrySlot",
+                "딸기시세칸",
                 bottomDockObj.transform,
                 uiSquareSprite,
                 defaultFont,
@@ -297,7 +301,7 @@ namespace JellyMine.Editor
                 114f);
 
             Text lemonText = CreateMarketSlot(
-                "LemonSlot",
+                "레몬시세칸",
                 bottomDockObj.transform,
                 uiSquareSprite,
                 defaultFont,
@@ -306,7 +310,7 @@ namespace JellyMine.Editor
                 114f);
 
             Text grapeText = CreateMarketSlot(
-                "GrapeSlot",
+                "포도시세칸",
                 bottomDockObj.transform,
                 uiSquareSprite,
                 defaultFont,
@@ -315,7 +319,7 @@ namespace JellyMine.Editor
                 114f);
 
             Button sellAllButton = CreateUiButton(
-                "SellAllButton",
+                "전량판매버튼",
                 bottomDockObj.transform,
                 uiSquareSprite,
                 defaultFont,
@@ -366,7 +370,7 @@ namespace JellyMine.Editor
             slotRect.anchoredPosition = anchoredPos;
             slotRect.sizeDelta = new Vector2(width, 40f);
 
-            GameObject barObj = CreateUiPanel("AccentBar", slotObj.transform, uiSquareSprite, accentColor);
+            GameObject barObj = CreateUiPanel("색상띠", slotObj.transform, uiSquareSprite, accentColor);
             RectTransform barRect = barObj.GetComponent<RectTransform>();
             barRect.anchorMin = new Vector2(0f, 0f);
             barRect.anchorMax = new Vector2(0f, 1f);
@@ -375,10 +379,10 @@ namespace JellyMine.Editor
             barRect.sizeDelta = new Vector2(5f, 0f);
 
             Text label = CreateUiText(
-                "PriceText",
+                "시세글자",
                 slotObj.transform,
                 font,
-                "딸기 x0\n10G -",
+                "딸기 0개\n10골드 -",
                 11,
                 FontStyle.Bold,
                 TextAnchor.MiddleLeft,
@@ -446,7 +450,7 @@ namespace JellyMine.Editor
             button.targetGraphic = buttonImage;
 
             labelText = CreateUiText(
-                "Label",
+                "버튼글자",
                 obj.transform,
                 font,
                 label,

@@ -9,7 +9,7 @@ namespace JellyMine.Core
     {
         public static GameManager Instance { get; private set; }
 
-        [Header("Economy")]
+        [Header("경제")]
         [SerializeField] private long gold;
 
         private readonly Dictionary<JellyType, int> _inventory = new Dictionary<JellyType, int>();
@@ -145,11 +145,11 @@ namespace JellyMine.Core
             {
                 AddGold(totalEarned);
                 OnJelliesSold?.Invoke(totalSoldCount, totalEarned);
-                Debug.Log($"[GameManager] Sold {totalSoldCount} jellies for {totalEarned:N0}G.");
+                Debug.Log($"[게임매니저] 젤리 {totalSoldCount}개를 판매해 {totalEarned:N0}골드를 얻었습니다.");
             }
             else
             {
-                Debug.Log("[GameManager] No jellies in inventory to sell.");
+                Debug.Log("[게임매니저] 판매할 젤리가 없습니다.");
             }
 
             return totalEarned;

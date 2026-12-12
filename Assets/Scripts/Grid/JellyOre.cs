@@ -48,7 +48,7 @@ namespace JellyMine.Grid
             float scale = type == JellyType.Golden ? 0.84f : 0.76f;
             _baseScale = new Vector3(scale, scale, 1f);
             transform.localScale = _baseScale;
-            name = $"JellyOre_{type}_{cell.X}_{cell.Y}";
+            name = $"젤리광석_{JellyMetadata.GetDisplayName(type)}_{cell.X}_{cell.Y}";
         }
 
         public bool ApplyMining(float amount)

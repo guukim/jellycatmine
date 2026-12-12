@@ -8,26 +8,26 @@ namespace JellyMine.UI
 {
     public class HUDController : MonoBehaviour
     {
-        [Header("Managers")]
+        [Header("매니저 연결")]
         [SerializeField] private GameManager gameManager;
         [SerializeField] private MarketManager marketManager;
         [SerializeField] private WindowController windowController;
 
-        [Header("Top Bar (480x44)")]
+        [Header("상단 바 (480x44)")]
         [SerializeField] private Text goldText;
         [SerializeField] private Text countdownText;
         [SerializeField] private Button alwaysOnTopButton;
         [SerializeField] private Text alwaysOnTopButtonText;
         [SerializeField] private Image alwaysOnTopButtonImage;
 
-        [Header("Bottom Dock (480x52)")]
+        [Header("하단 독 (480x52)")]
         [SerializeField] private Text strawberryPriceText;
         [SerializeField] private Text lemonPriceText;
         [SerializeField] private Text grapePriceText;
         [SerializeField] private Button sellAllButton;
         [SerializeField] private Text sellAllButtonText;
 
-        [Header("Styling")]
+        [Header("색상 스타일")]
         [SerializeField] private Color pinActiveColor = new Color(0.92f, 0.62f, 0.22f, 1f);
         [SerializeField] private Color pinInactiveColor = new Color(0.28f, 0.26f, 0.37f, 1f);
         [SerializeField] private Color normalCountdownColor = new Color(0.84f, 0.85f, 0.94f, 1f);
@@ -231,8 +231,8 @@ namespace JellyMine.UI
             int goldenCount = gameManager != null ? gameManager.GetJellyCount(JellyType.Golden) : 0;
 
             goldText.text = goldenCount > 0
-                ? $"{gold:N0} G  <color=#FFD84D>★{goldenCount}</color>"
-                : $"{gold:N0} G";
+                ? $"{gold:N0} 골드 <color=#FFD84D>★{goldenCount}</color>"
+                : $"{gold:N0} 골드";
         }
 
         private void RefreshCountdownUI()
@@ -267,7 +267,7 @@ namespace JellyMine.UI
         {
             if (alwaysOnTopButtonText != null)
             {
-                alwaysOnTopButtonText.text = isAlwaysOnTop ? "고정 ON" : "고정 OFF";
+                alwaysOnTopButtonText.text = isAlwaysOnTop ? "항상 위 켜짐" : "항상 위 꺼짐";
             }
 
             if (alwaysOnTopButtonImage != null)
@@ -302,7 +302,7 @@ namespace JellyMine.UI
 
             JellyMarketQuote quote = marketManager.GetQuote(type);
             string trendRichText = FormatTrendRichText(quote.Trend);
-            targetText.text = $"{nameLabel} <color=#B8B5C8>x{count}</color>\n{quote.UnitPrice}G {trendRichText}";
+            targetText.text = $"{nameLabel} <color=#B8B5C8>{count}개</color>\n{quote.UnitPrice}골드 {trendRichText}";
         }
 
         private void RefreshSellButtonUI()
@@ -316,7 +316,7 @@ namespace JellyMine.UI
             long totalValue = gameManager != null ? gameManager.CalculateTotalInventoryValue() : 0L;
 
             sellAllButtonText.text = totalCount > 0
-                ? $"전량 판매\n+{totalValue:N0}G"
+                ? $"전량 판매\n+{totalValue:N0}골드"
                 : "전량 판매\n(0개)";
         }
 

@@ -14,11 +14,11 @@ namespace JellyMine.Cat
     [RequireComponent(typeof(SpriteRenderer))]
     public class CatAgent : MonoBehaviour
     {
-        [Header("References")]
+        [Header("연결 참조")]
         [SerializeField] private GridManager gridManager;
         [SerializeField] private GameManager gameManager;
 
-        [Header("Movement & Mining")]
+        [Header("이동 및 채굴 설정")]
         [SerializeField] private float moveSpeed = 3.2f;
         [SerializeField] private float miningPower = 1.0f;
         [SerializeField] private float stopDistance = 0.2f;
