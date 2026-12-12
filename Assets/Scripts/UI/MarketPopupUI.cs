@@ -1,5 +1,6 @@
 using System;
 using JellyMine.Core;
+using JellyMine.Grid;
 using JellyMine.Market;
 using UnityEngine;
 using UnityEngine.UI;
@@ -184,6 +185,17 @@ namespace JellyMine.UI
         {
             if (popupPanel != null)
             {
+                ShopPopupUI shop = FindFirstObjectByType<ShopPopupUI>(FindObjectsInactive.Include);
+                if (shop != null)
+                {
+                    shop.Close();
+                }
+
+                if (PlacementController.Instance != null && PlacementController.Instance.IsPlacementMode)
+                {
+                    PlacementController.Instance.SetPlacementMode(false);
+                }
+
                 popupPanel.SetActive(true);
                 RefreshUI();
             }

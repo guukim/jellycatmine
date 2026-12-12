@@ -1,5 +1,6 @@
 using System;
 using JellyMine.Core;
+using JellyMine.Grid;
 using JellyMine.Market;
 using UnityEngine;
 using UnityEngine.UI;
@@ -15,6 +16,8 @@ namespace JellyMine.UI
         [SerializeField] private ProductivityManager productivityManager;
         [SerializeField] private DesktopInputWatcher inputWatcher;
         [SerializeField] private MarketPopupUI marketPopupUI;
+        [SerializeField] private ShopPopupUI shopPopupUI;
+        [SerializeField] private PlacementController placementController;
 
         [Header("미니멀 플로팅 바 - 상단 정보 줄")]
         [SerializeField] private Text goldText;
@@ -34,6 +37,10 @@ namespace JellyMine.UI
         [SerializeField] private Text lemonPriceText;
         [SerializeField] private Text grapePriceText;
         [SerializeField] private Button[] marketOpenButtons;
+        [SerializeField] private Button shopButton;
+        [SerializeField] private Button decorateButton;
+        [SerializeField] private Text decorateButtonText;
+        [SerializeField] private Image decorateButtonImage;
         [SerializeField] private Button focusTimerButton;
         [SerializeField] private Text focusTimerButtonText;
         [SerializeField] private Image focusTimerButtonImage;
@@ -97,6 +104,16 @@ namespace JellyMine.UI
             if (focusTimerButton != null)
             {
                 focusTimerButton.onClick.RemoveListener(HandleFocusTimerClicked);
+            }
+
+            if (shopButton != null)
+            {
+                shopButton.onClick.RemoveListener(HandleShopClicked);
+            }
+
+            if (decorateButton != null)
+            {
+                decorateButton.onClick.RemoveListener(HandleDecorateClicked);
             }
 
             if (marketOpenButtons != null)
@@ -163,6 +180,16 @@ namespace JellyMine.UI
             {
                 marketPopupUI = FindFirstObjectByType<MarketPopupUI>(FindObjectsInactive.Include);
             }
+
+            if (shopPopupUI == null)
+            {
+                shopPopupUI = FindFirstObjectByType<ShopPopupUI>(FindObjectsInactive.Include);
+            }
+
+            if (placementController == null)
+            {
+                placementController = PlacementController.Instance;
+            }
         }
 
         private void BindButtons()
@@ -189,6 +216,18 @@ namespace JellyMine.UI
             {
                 focusTimerButton.onClick.RemoveListener(HandleFocusTimerClicked);
                 focusTimerButton.onClick.AddListener(HandleFocusTimerClicked);
+            }
+
+            if (shopButton != null)
+            {
+                shopButton.onClick.RemoveListener(HandleShopClicked);
+                shopButton.onClick.AddListener(HandleShopClicked);
+            }
+
+            if (decorateButton != null)
+            {
+                decorateButton.onClick.RemoveListener(HandleDecorateClicked);
+                decorateButton.onClick.AddListener(HandleDecorateClicked);
             }
 
             if (marketOpenButtons != null)
@@ -234,6 +273,11 @@ namespace JellyMine.UI
                 inputWatcher.OnInputCountChanged += HandleInputCountChanged;
                 inputWatcher.OnAfkStateChanged += HandleAfkStateChanged;
             }
+
+            if (placementController != null)
+            {
+                placementController.OnPlacementModeChanged += RefreshDecorateButtonUI;
+            }
         }
 
         private void UnsubscribeEvents()
@@ -265,6 +309,11 @@ namespace JellyMine.UI
             {
                 inputWatcher.OnInputCountChanged -= HandleInputCountChanged;
                 inputWatcher.OnAfkStateChanged -= HandleAfkStateChanged;
+            }
+
+            if (placementController != null)
+            {
+                placementController.OnPlacementModeChanged -= RefreshDecorateButtonUI;
             }
         }
 
@@ -307,9 +356,37 @@ namespace JellyMine.UI
         private void HandleMarketAreaClicked()
         {
             ResolveManagers();
+            if (shopPopupUI != null)
+            {
+                shopPopupUI.Close();
+            }
+
+            if (placementController != null && placementController.IsPlacementMode)
+            {
+                placementController.SetPlacementMode(false);
+            }
+
             if (marketPopupUI != null)
             {
                 marketPopupUI.Toggle();
+            }
+        }
+
+        private void HandleShopClicked()
+        {
+            ResolveManagers();
+            if (shopPopupUI != null)
+            {
+                shopPopupUI.Toggle();
+            }
+        }
+
+        private void HandleDecorateClicked()
+        {
+            ResolveManagers();
+            if (placementController != null)
+            {
+                placementController.TogglePlacementMode();
             }
         }
 
@@ -348,6 +425,20 @@ namespace JellyMine.UI
             RefreshAudioButtonsUI();
             RefreshMarketUI();
             RefreshFocusButtonUI();
+            RefreshDecorateButtonUI(placementController != null && placementController.IsPlacementMode);
+        }
+
+        private void RefreshDecorateButtonUI(bool isPlacementMode)
+        {
+            if (decorateButtonText != null)
+            {
+                decorateButtonText.text = isPlacementMode ? "배치중" : "꾸미기";
+            }
+
+            if (decorateButtonImage != null)
+            {
+                decorateButtonImage.color = isPlacementMode ? toggleOnColor : new Color(0.36f, 0.30f, 0.54f, 1f);
+            }
         }
 
         private void RefreshGoldUI()

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using JellyMine.Grid;
 using JellyMine.Market;
 using UnityEngine;
 #if ENABLE_INPUT_SYSTEM
@@ -26,6 +27,13 @@ namespace JellyMine.Core
         public List<float> strawberryHistory = new List<float>();
         public List<float> lemonHistory = new List<float>();
         public List<float> grapeHistory = new List<float>();
+
+        // Step 4 확장 필드
+        public List<int> ownedCats = new List<int>();
+        public int pickaxeLevel = 1;
+        public int puddingTrampolineInventory;
+        public int catnipCushionInventory;
+        public List<PlacedDecoRecord> placedDecos = new List<PlacedDecoRecord>();
     }
 
     [DefaultExecutionOrder(-50)]
@@ -38,8 +46,10 @@ namespace JellyMine.Core
         [Header("연결 참조")]
         [SerializeField] private GameManager gameManager;
         [SerializeField] private MarketManager marketManager;
+        [SerializeField] private GridManager gridManager;
 
         private bool _isResetting;
+        private bool _isLoading;
 
         public string SaveFilePath => Path.Combine(Application.persistentDataPath, SaveFileName);
 
@@ -97,6 +107,11 @@ namespace JellyMine.Core
             {
                 marketManager = MarketManager.Instance;
             }
+
+            if (gridManager == null)
+            {
+                gridManager = GridManager.Instance;
+            }
         }
 
         private void SubscribeAutoSaveEvents()
@@ -104,6 +119,7 @@ namespace JellyMine.Core
             if (gameManager != null)
             {
                 gameManager.OnJelliesSold += HandleJelliesSold;
+                gameManager.OnProgressionChanged += HandleProgressionChanged;
             }
 
             if (marketManager != null)
@@ -117,6 +133,7 @@ namespace JellyMine.Core
             if (gameManager != null)
             {
                 gameManager.OnJelliesSold -= HandleJelliesSold;
+                gameManager.OnProgressionChanged -= HandleProgressionChanged;
             }
 
             if (marketManager != null)
@@ -135,6 +152,14 @@ namespace JellyMine.Core
             SaveGame();
         }
 
+        private void HandleProgressionChanged()
+        {
+            if (!_isLoading && !_isResetting)
+            {
+                SaveGame();
+            }
+        }
+
         public void SaveGame()
         {
             ResolveManagers();
@@ -145,6 +170,17 @@ namespace JellyMine.Core
 
             try
             {
+                List<int> ownedCatInts = new List<int>();
+                IReadOnlyList<CatType> ownedCats = gameManager.OwnedCats;
+                for (int i = 0; i < ownedCats.Count; i++)
+                {
+                    ownedCatInts.Add((int)ownedCats[i]);
+                }
+
+                List<PlacedDecoRecord> placedDecos = gridManager != null
+                    ? gridManager.GetPlacedDecoRecords()
+                    : new List<PlacedDecoRecord>();
+
                 JellyMineSaveData data = new JellyMineSaveData
                 {
                     gold = gameManager.Gold,
@@ -158,12 +194,17 @@ namespace JellyMine.Core
                     grapeMultiplier = marketManager.GetMultiplier(JellyType.Grape),
                     strawberryHistory = marketManager.GetHistoryCopy(JellyType.Strawberry),
                     lemonHistory = marketManager.GetHistoryCopy(JellyType.Lemon),
-                    grapeHistory = marketManager.GetHistoryCopy(JellyType.Grape)
+                    grapeHistory = marketManager.GetHistoryCopy(JellyType.Grape),
+                    ownedCats = ownedCatInts,
+                    pickaxeLevel = gameManager.PickaxeLevel,
+                    puddingTrampolineInventory = gameManager.GetDecoCount(DecoType.PuddingTrampoline),
+                    catnipCushionInventory = gameManager.GetDecoCount(DecoType.CatnipCushion),
+                    placedDecos = placedDecos
                 };
 
                 string json = JsonUtility.ToJson(data, true);
                 File.WriteAllText(SaveFilePath, json);
-                Debug.Log($"[저장시스템] 게임 데이터 저장 완료 -> {SaveFilePath}");
+                Debug.Log($"[저장시스템] 게임 데이터 저장 완료 (고양이 {ownedCatInts.Count}마리, 곡괭이 Lv.{data.pickaxeLevel}, 배치 데코 {placedDecos.Count}개) -> {SaveFilePath}");
             }
             catch (Exception ex)
             {
@@ -177,9 +218,14 @@ namespace JellyMine.Core
             if (!File.Exists(SaveFilePath))
             {
                 Debug.Log($"[저장시스템] 저장 파일이 없어 새 게임으로 시작합니다. ({SaveFilePath})");
+                if (gridManager != null && gameManager != null)
+                {
+                    gridManager.SyncCatsWithOwnedList(gameManager.OwnedCats);
+                }
                 return false;
             }
 
+            _isLoading = true;
             try
             {
                 string json = File.ReadAllText(SaveFilePath);
@@ -190,6 +236,26 @@ namespace JellyMine.Core
                     return false;
                 }
 
+                List<CatType> loadedCats = new List<CatType>();
+                if (data.ownedCats != null && data.ownedCats.Count > 0)
+                {
+                    for (int i = 0; i < data.ownedCats.Count; i++)
+                    {
+                        int raw = data.ownedCats[i];
+                        if (Enum.IsDefined(typeof(CatType), raw))
+                        {
+                            loadedCats.Add((CatType)raw);
+                        }
+                    }
+                }
+
+                if (loadedCats.Count == 0)
+                {
+                    loadedCats.Add(CatType.Cheese);
+                }
+
+                int safePickaxe = Mathf.Max(1, data.pickaxeLevel);
+
                 if (gameManager != null)
                 {
                     gameManager.LoadState(
@@ -197,7 +263,11 @@ namespace JellyMine.Core
                         data.strawberryCount,
                         data.lemonCount,
                         data.grapeCount,
-                        data.goldenCount);
+                        data.goldenCount,
+                        safePickaxe,
+                        loadedCats,
+                        data.puddingTrampolineInventory,
+                        data.catnipCushionInventory);
                 }
 
                 if (marketManager != null)
@@ -212,13 +282,25 @@ namespace JellyMine.Core
                         data.grapeHistory);
                 }
 
-                Debug.Log($"[저장시스템] 저장 데이터 불러오기 완료! (골드: {data.gold:N0}, 마지막 시세 시각: {data.lastMarketRefreshHour})");
+                if (gridManager != null)
+                {
+                    gridManager.RestorePlacedDecos(data.placedDecos);
+                    gridManager.SyncCatsWithOwnedList(loadedCats);
+                }
+
+                Debug.Log(
+                    $"[저장시스템] 저장 데이터 불러오기 완료! " +
+                    $"(골드: {data.gold:N0}, 고양이: {loadedCats.Count}마리, 곡괭이 Lv.{safePickaxe}, 배치 데코: {(data.placedDecos != null ? data.placedDecos.Count : 0)}개)");
                 return true;
             }
             catch (Exception ex)
             {
                 Debug.LogError($"[저장시스템] 불러오기 중 오류가 발생했습니다: {ex.Message}");
                 return false;
+            }
+            finally
+            {
+                _isLoading = false;
             }
         }
 
@@ -233,6 +315,11 @@ namespace JellyMine.Core
                 }
 
                 ResolveManagers();
+                if (PlacementController.Instance != null)
+                {
+                    PlacementController.Instance.SetPlacementMode(false);
+                }
+
                 if (gameManager != null)
                 {
                     gameManager.ResetState();
@@ -241,6 +328,15 @@ namespace JellyMine.Core
                 if (marketManager != null)
                 {
                     marketManager.ResetMarketState();
+                }
+
+                if (gridManager != null)
+                {
+                    gridManager.ClearAllDecos();
+                    if (gameManager != null)
+                    {
+                        gridManager.SyncCatsWithOwnedList(gameManager.OwnedCats);
+                    }
                 }
 
                 Debug.Log("[저장시스템] [F4] 저장 파일을 삭제하고 게임을 초기화했습니다.");

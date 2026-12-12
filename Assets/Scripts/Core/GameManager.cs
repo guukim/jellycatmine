@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using JellyMine.Grid;
 using JellyMine.Market;
 using UnityEngine;
 
@@ -9,16 +10,24 @@ namespace JellyMine.Core
     {
         public static GameManager Instance { get; private set; }
 
-        [Header("경제")]
+        [Header("경제 및 성장")]
         [SerializeField] private long gold;
+        [SerializeField] private int pickaxeLevel = 1;
 
         private readonly Dictionary<JellyType, int> _inventory = new Dictionary<JellyType, int>();
+        private readonly Dictionary<DecoType, int> _decoInventory = new Dictionary<DecoType, int>();
+        private readonly List<CatType> _ownedCats = new List<CatType>();
 
         public long Gold => gold;
+        public int PickaxeLevel => Mathf.Max(1, pickaxeLevel);
+        public float PickaxeMiningMultiplier => ShopCatalog.GetPickaxeSpeedMultiplier(PickaxeLevel);
+        public IReadOnlyList<CatType> OwnedCats => _ownedCats;
+        public int OwnedCatCount => _ownedCats.Count;
 
         public event Action<long> OnGoldChanged;
         public event Action<JellyType, int> OnInventoryChanged;
         public event Action<int, long> OnJelliesSold;
+        public event Action OnProgressionChanged;
 
         private void Awake()
         {
@@ -29,7 +38,7 @@ namespace JellyMine.Core
             }
 
             Instance = this;
-            InitializeInventory();
+            InitializeDefaults();
         }
 
         private void OnDestroy()
@@ -40,7 +49,7 @@ namespace JellyMine.Core
             }
         }
 
-        private void InitializeInventory()
+        private void InitializeDefaults()
         {
             foreach (JellyType type in Enum.GetValues(typeof(JellyType)))
             {
@@ -49,6 +58,21 @@ namespace JellyMine.Core
                     _inventory[type] = 0;
                 }
             }
+
+            foreach (DecoType type in Enum.GetValues(typeof(DecoType)))
+            {
+                if (!_decoInventory.ContainsKey(type))
+                {
+                    _decoInventory[type] = 0;
+                }
+            }
+
+            if (_ownedCats.Count == 0)
+            {
+                _ownedCats.Add(CatType.Cheese);
+            }
+
+            pickaxeLevel = Mathf.Max(1, pickaxeLevel);
         }
 
         public int GetJellyCount(JellyType type)
@@ -67,6 +91,11 @@ namespace JellyMine.Core
             return total;
         }
 
+        public int GetDecoCount(DecoType type)
+        {
+            return _decoInventory.TryGetValue(type, out int count) ? count : 0;
+        }
+
         public void AddJelly(JellyType type, int amount = 1)
         {
             if (amount <= 0)
@@ -74,7 +103,7 @@ namespace JellyMine.Core
                 return;
             }
 
-            InitializeInventory();
+            InitializeDefaults();
             _inventory[type] += amount;
             OnInventoryChanged?.Invoke(type, _inventory[type]);
         }
@@ -90,9 +119,111 @@ namespace JellyMine.Core
             OnGoldChanged?.Invoke(gold);
         }
 
+        public bool TrySpendGold(long cost)
+        {
+            if (cost < 0 || gold < cost)
+            {
+                return false;
+            }
+
+            gold -= cost;
+            OnGoldChanged?.Invoke(gold);
+            return true;
+        }
+
+        public bool CanHireMoreCats()
+        {
+            int maxSlots = GridManager.Instance != null
+                ? GridManager.Instance.MaxActiveCats
+                : GridManager.MaxActiveCatSlots;
+            return _ownedCats.Count < maxSlots;
+        }
+
+        public bool TryHireCat(CatType type)
+        {
+            InitializeDefaults();
+
+            if (!CanHireMoreCats())
+            {
+                Debug.Log("[상점] 최대 출근 고양이 인원(4마리)에 도달했습니다.");
+                return false;
+            }
+
+            long cost = ShopCatalog.GetCatCost(type);
+            if (!TrySpendGold(cost))
+            {
+                Debug.Log($"[상점] 골드가 부족합니다. (필요: {cost:N0}골드)");
+                return false;
+            }
+
+            _ownedCats.Add(type);
+            if (GridManager.Instance != null)
+            {
+                GridManager.Instance.SpawnCat(type);
+            }
+
+            Debug.Log($"[상점] '{ShopCatalog.GetCatName(type)}' 채용 완료! (현재 {_ownedCats.Count}/{GridManager.MaxActiveCatSlots}마리)");
+            OnProgressionChanged?.Invoke();
+            return true;
+        }
+
+        public bool TryBuyDeco(DecoType type)
+        {
+            InitializeDefaults();
+
+            long cost = ShopCatalog.GetDecoCost(type);
+            if (!TrySpendGold(cost))
+            {
+                Debug.Log($"[상점] 골드가 부족합니다. (필요: {cost:N0}골드)");
+                return false;
+            }
+
+            _decoInventory[type] += 1;
+            Debug.Log($"[상점] '{ShopCatalog.GetDecoName(type)}' 구매 완료! (보유 {_decoInventory[type]}개)");
+            OnProgressionChanged?.Invoke();
+            return true;
+        }
+
+        public bool TryUpgradePickaxe()
+        {
+            InitializeDefaults();
+
+            long cost = ShopCatalog.GetPickaxeUpgradeCost(PickaxeLevel);
+            if (!TrySpendGold(cost))
+            {
+                Debug.Log($"[상점] 곡괭이 강화 골드가 부족합니다. (필요: {cost:N0}골드)");
+                return false;
+            }
+
+            pickaxeLevel = PickaxeLevel + 1;
+            Debug.Log($"[상점] 곡괭이 Lv.{pickaxeLevel} 강화 완료! (채굴 속도 x{PickaxeMiningMultiplier:F2})");
+            OnProgressionChanged?.Invoke();
+            return true;
+        }
+
+        public bool TryConsumeDecoFromInventory(DecoType type)
+        {
+            InitializeDefaults();
+            if (_decoInventory[type] <= 0)
+            {
+                return false;
+            }
+
+            _decoInventory[type] -= 1;
+            OnProgressionChanged?.Invoke();
+            return true;
+        }
+
+        public void ReturnDecoToInventory(DecoType type)
+        {
+            InitializeDefaults();
+            _decoInventory[type] += 1;
+            OnProgressionChanged?.Invoke();
+        }
+
         public long CalculateTotalInventoryValue()
         {
-            InitializeInventory();
+            InitializeDefaults();
             long totalValue = 0;
             MarketManager market = MarketManager.Instance;
 
@@ -115,7 +246,7 @@ namespace JellyMine.Core
 
         public long SellJelly(JellyType type)
         {
-            InitializeInventory();
+            InitializeDefaults();
 
             int count = _inventory[type];
             if (count <= 0)
@@ -141,7 +272,7 @@ namespace JellyMine.Core
 
         public long SellAllJellies()
         {
-            InitializeInventory();
+            InitializeDefaults();
 
             int totalSoldCount = 0;
             long totalEarned = 0;
@@ -181,9 +312,18 @@ namespace JellyMine.Core
             return totalEarned;
         }
 
-        public void LoadState(long savedGold, int strawberry, int lemon, int grape, int golden)
+        public void LoadState(
+            long savedGold,
+            int strawberry,
+            int lemon,
+            int grape,
+            int golden,
+            int savedPickaxeLevel = 1,
+            List<CatType> savedOwnedCats = null,
+            int savedPuddingCount = 0,
+            int savedCatnipCount = 0)
         {
-            InitializeInventory();
+            InitializeDefaults();
 
             gold = Math.Max(0L, savedGold);
             _inventory[JellyType.Strawberry] = Math.Max(0, strawberry);
@@ -191,16 +331,35 @@ namespace JellyMine.Core
             _inventory[JellyType.Grape] = Math.Max(0, grape);
             _inventory[JellyType.Golden] = Math.Max(0, golden);
 
+            pickaxeLevel = Mathf.Max(1, savedPickaxeLevel);
+            _decoInventory[DecoType.PuddingTrampoline] = Math.Max(0, savedPuddingCount);
+            _decoInventory[DecoType.CatnipCushion] = Math.Max(0, savedCatnipCount);
+
+            _ownedCats.Clear();
+            if (savedOwnedCats != null && savedOwnedCats.Count > 0)
+            {
+                int limit = GridManager.MaxActiveCatSlots;
+                for (int i = 0; i < savedOwnedCats.Count && i < limit; i++)
+                {
+                    _ownedCats.Add(savedOwnedCats[i]);
+                }
+            }
+            else
+            {
+                _ownedCats.Add(CatType.Cheese);
+            }
+
             OnGoldChanged?.Invoke(gold);
             OnInventoryChanged?.Invoke(JellyType.Strawberry, _inventory[JellyType.Strawberry]);
             OnInventoryChanged?.Invoke(JellyType.Lemon, _inventory[JellyType.Lemon]);
             OnInventoryChanged?.Invoke(JellyType.Grape, _inventory[JellyType.Grape]);
             OnInventoryChanged?.Invoke(JellyType.Golden, _inventory[JellyType.Golden]);
+            OnProgressionChanged?.Invoke();
         }
 
         public void ResetState()
         {
-            LoadState(0L, 0, 0, 0, 0);
+            LoadState(0L, 0, 0, 0, 0, 1, new List<CatType> { CatType.Cheese }, 0, 0);
         }
     }
 }

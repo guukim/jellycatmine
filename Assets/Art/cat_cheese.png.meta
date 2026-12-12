@@ -1,0 +1,2834 @@
+fileFormatVersion: 2
+guid: e9cdffb408150ff46aba50f37c6eddb2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1608226243883404029
+    second: cat_cheese_0
+  - first:
+      213: -4968348506723380170
+    second: cat_cheese_1
+  - first:
+      213: 1714639430143997365
+    second: cat_cheese_2
+  - first:
+      213: -8229789956344396537
+    second: cat_cheese_3
+  - first:
+      213: 8670218658633392278
+    second: cat_cheese_4
+  - first:
+      213: -7252039001134145799
+    second: cat_cheese_5
+  - first:
+      213: 4502870979106696028
+    second: cat_cheese_6
+  - first:
+      213: 3573927961758310339
+    second: cat_cheese_7
+  - first:
+      213: 7135756619507675897
+    second: cat_cheese_8
+  - first:
+      213: -471291452272366821
+    second: cat_cheese_9
+  - first:
+      213: -2868022106962216488
+    second: cat_cheese_10
+  - first:
+      213: 7368022384275422948
+    second: cat_cheese_11
+  - first:
+      213: -1016709188422022159
+    second: cat_cheese_12
+  - first:
+      213: 4554053307207076034
+    second: cat_cheese_13
+  - first:
+      213: 8698266260904081186
+    second: cat_cheese_14
+  - first:
+      213: 6172666664376813887
+    second: cat_cheese_15
+  - first:
+      213: -3476066328346601256
+    second: cat_cheese_16
+  - first:
+      213: -2570083169053538590
+    second: cat_cheese_17
+  - first:
+      213: -5287757812738090610
+    second: cat_cheese_18
+  - first:
+      213: -397389118622629357
+    second: cat_cheese_19
+  - first:
+      213: 7719500863825805146
+    second: cat_cheese_20
+  - first:
+      213: 1735503265421397688
+    second: cat_cheese_21
+  - first:
+      213: 7458715378347138714
+    second: cat_cheese_22
+  - first:
+      213: 362739113564682694
+    second: cat_cheese_23
+  - first:
+      213: 8301070760761047163
+    second: cat_cheese_24
+  - first:
+      213: -225339517652337074
+    second: cat_cheese_25
+  - first:
+      213: 833893081234014480
+    second: cat_cheese_26
+  - first:
+      213: -4020756575790715385
+    second: cat_cheese_27
+  - first:
+      213: 5250663432081580304
+    second: cat_cheese_28
+  - first:
+      213: -9201143170320891427
+    second: cat_cheese_29
+  - first:
+      213: 6462998265931746616
+    second: cat_cheese_30
+  - first:
+      213: 1979267000055883731
+    second: cat_cheese_31
+  - first:
+      213: -3730517963157579555
+    second: cat_cheese_32
+  - first:
+      213: -7082762217243901962
+    second: cat_cheese_33
+  - first:
+      213: 3366204711124685119
+    second: cat_cheese_34
+  - first:
+      213: -3820729539613867625
+    second: cat_cheese_35
+  - first:
+      213: -5016395004986863070
+    second: cat_cheese_36
+  - first:
+      213: 8725817679369282560
+    second: cat_cheese_37
+  - first:
+      213: -891134909537361965
+    second: cat_cheese_38
+  - first:
+      213: 7054957744605648468
+    second: cat_cheese_39
+  - first:
+      213: 7792848278158072198
+    second: cat_cheese_40
+  - first:
+      213: 7370407678102132543
+    second: cat_cheese_41
+  - first:
+      213: 222219463191797467
+    second: cat_cheese_42
+  - first:
+      213: -7026502605606987034
+    second: cat_cheese_43
+  - first:
+      213: -1540215136339214386
+    second: cat_cheese_44
+  - first:
+      213: -7352974054307141205
+    second: cat_cheese_45
+  - first:
+      213: 8737554753667477700
+    second: cat_cheese_46
+  - first:
+      213: -837457972411188862
+    second: cat_cheese_47
+  - first:
+      213: -3339910358752993189
+    second: cat_cheese_48
+  - first:
+      213: -2282021548380244028
+    second: cat_cheese_49
+  - first:
+      213: -8096087025529684014
+    second: cat_cheese_50
+  - first:
+      213: -3926060404256066924
+    second: cat_cheese_51
+  - first:
+      213: 8530872743289580316
+    second: cat_cheese_52
+  - first:
+      213: 1727826005578198815
+    second: cat_cheese_53
+  - first:
+      213: 9074509878436780473
+    second: cat_cheese_54
+  - first:
+      213: -2528239327214521531
+    second: cat_cheese_55
+  - first:
+      213: -5975046693106895695
+    second: cat_cheese_56
+  - first:
+      213: 5737966099934394749
+    second: cat_cheese_57
+  - first:
+      213: 8069973824927951986
+    second: cat_cheese_58
+  - first:
+      213: 3305774788962708558
+    second: cat_cheese_59
+  - first:
+      213: 6921843023765460753
+    second: cat_cheese_60
+  - first:
+      213: 101654609352202450
+    second: cat_cheese_61
+  - first:
+      213: 2719929550679009046
+    second: cat_cheese_62
+  - first:
+      213: -7213854488393459820
+    second: cat_cheese_63
+  - first:
+      213: 5204773436919722896
+    second: cat_cheese_64
+  - first:
+      213: -7921266909900348690
+    second: cat_cheese_65
+  - first:
+      213: -2097724052858847757
+    second: cat_cheese_66
+  - first:
+      213: -6858184643626589886
+    second: cat_cheese_67
+  - first:
+      213: -6569898806300876131
+    second: cat_cheese_68
+  - first:
+      213: 2553713441678877328
+    second: cat_cheese_69
+  - first:
+      213: -6026930622125348894
+    second: cat_cheese_70
+  - first:
+      213: 955434397172596167
+    second: cat_cheese_71
+  - first:
+      213: 5296816081475172484
+    second: cat_cheese_72
+  - first:
+      213: 7617007468683817404
+    second: cat_cheese_73
+  - first:
+      213: -4627137490687554034
+    second: cat_cheese_74
+  - first:
+      213: -4620476463464051832
+    second: cat_cheese_75
+  - first:
+      213: 5099503421422208010
+    second: cat_cheese_76
+  - first:
+      213: -4789368170768078501
+    second: cat_cheese_77
+  - first:
+      213: -2264211222347124945
+    second: cat_cheese_78
+  - first:
+      213: 8948156736798551112
+    second: cat_cheese_79
+  - first:
+      213: 2709825451889769225
+    second: cat_cheese_80
+  - first:
+      213: -5252214184316635755
+    second: cat_cheese_81
+  - first:
+      213: 495806099996510327
+    second: cat_cheese_82
+  - first:
+      213: -8987095427807965516
+    second: cat_cheese_83
+  - first:
+      213: 8624344576656597857
+    second: cat_cheese_84
+  - first:
+      213: 2628385876673549052
+    second: cat_cheese_85
+  - first:
+      213: -165373560247576452
+    second: cat_cheese_86
+  - first:
+      213: 2972799507319203201
+    second: cat_cheese_87
+  - first:
+      213: -2682532604266942685
+    second: cat_cheese_88
+  - first:
+      213: 4377993804964153546
+    second: cat_cheese_89
+  - first:
+      213: -6554671350525073980
+    second: cat_cheese_90
+  - first:
+      213: -1538868488285026112
+    second: cat_cheese_91
+  - first:
+      213: -5906207287976055209
+    second: cat_cheese_92
+  - first:
+      213: 3756769537588823869
+    second: cat_cheese_93
+  - first:
+      213: 4607107149570673902
+    second: cat_cheese_94
+  - first:
+      213: 3052721847108940655
+    second: cat_cheese_95
+  - first:
+      213: 1155273142516781098
+    second: cat_cheese_96
+  - first:
+      213: -799813927095659032
+    second: cat_cheese_97
+  - first:
+      213: -4909906888318164245
+    second: cat_cheese_98
+  - first:
+      213: -5797730985171495033
+    second: cat_cheese_99
+  - first:
+      213: 1605526017664998944
+    second: cat_cheese_100
+  - first:
+      213: 4427693408455167160
+    second: cat_cheese_101
+  - first:
+      213: -8346997716073740515
+    second: cat_cheese_102
+  - first:
+      213: -3486864252321797195
+    second: cat_cheese_103
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 9
+  spritePivot: {x: 0.47, y: 0.205}
+  spritePixelsToUnits: 1024
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cat_cheese_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1216
+        width: 179
+        height: 832
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3057ede70ce6ea9e0800000000000000
+      internalID: -1608226243883404029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1481
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63419684b51ec0bb0800000000000000
+      internalID: -4968348506723380170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_2
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 86
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b57c972a7f9bc710800000000000000
+      internalID: 1714639430143997365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_3
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 131
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 705c30453a9e9cd80800000000000000
+      internalID: -8229789956344396537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_4
+      rect:
+        serializedVersion: 2
+        x: 705
+        y: 69
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 690aec8eeedc25870800000000000000
+      internalID: 8670218658633392278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_5
+      rect:
+        serializedVersion: 2
+        x: 731
+        y: 121
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fede1093f49b5b90800000000000000
+      internalID: -7252039001134145799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_6
+      rect:
+        serializedVersion: 2
+        x: 738
+        y: 66
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5be11b5c496d7e30800000000000000
+      internalID: 4502870979106696028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_7
+      rect:
+        serializedVersion: 2
+        x: 740
+        y: 107
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cf9075bb84299130800000000000000
+      internalID: 3573927961758310339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_8
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 128
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f2b56da6dc470360800000000000000
+      internalID: 7135756619507675897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_9
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 117
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ba0a1dbe2a579f0800000000000000
+      internalID: -471291452272366821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_10
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 102
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d9bc82d61db238d0800000000000000
+      internalID: -2868022106962216488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_11
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 144
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eefcdf2259704660800000000000000
+      internalID: 7368022384275422948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_12
+      rect:
+        serializedVersion: 2
+        x: 759
+        y: 69
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbca30416ce3e1f0800000000000000
+      internalID: -1016709188422022159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_13
+      rect:
+        serializedVersion: 2
+        x: 760
+        y: 127
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c84540ca5f333f30800000000000000
+      internalID: 4554053307207076034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_14
+      rect:
+        serializedVersion: 2
+        x: 761
+        y: 192
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227f3f2341376b870800000000000000
+      internalID: 8698266260904081186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_15
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 70
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f39431780a7b9a550800000000000000
+      internalID: 6172666664376813887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_16
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 83
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d85433671882cfc0800000000000000
+      internalID: -3476066328346601256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_17
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 112
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e68a5189fa355cd0800000000000000
+      internalID: -2570083169053538590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_18
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 31
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e891379f84c1e96b0800000000000000
+      internalID: -5287757812738090610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_19
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 69
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31284eab3b03c7af0800000000000000
+      internalID: -397389118622629357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_20
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 90
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f78afc22d212b60800000000000000
+      internalID: 7719500863825805146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_21
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 66
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be09f9560fb51810800000000000000
+      internalID: 1735503265421397688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_22
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 34
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9edf1f5e1ea28760800000000000000
+      internalID: 7458715378347138714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_23
+      rect:
+        serializedVersion: 2
+        x: 1020
+        y: 2
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c9b92a4d45b80500800000000000000
+      internalID: 362739113564682694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_24
+      rect:
+        serializedVersion: 2
+        x: 1021
+        y: 26
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b783b8e30e3533370800000000000000
+      internalID: 8301070760761047163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_25
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 21
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4e797017ee6fdcf0800000000000000
+      internalID: -225339517652337074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_26
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 4
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0110c97d655929b00800000000000000
+      internalID: 833893081234014480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_27
+      rect:
+        serializedVersion: 2
+        x: 1031
+        y: 36
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70eadab72376338c0800000000000000
+      internalID: -4020756575790715385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_28
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 11
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0112b50829a1ed840800000000000000
+      internalID: 5250663432081580304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_29
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 31
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1038d4909fe4080800000000000000
+      internalID: -9201143170320891427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_30
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 40
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83dc3d03eae21b950800000000000000
+      internalID: 6462998265931746616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_31
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 6
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7ebf599d4c77b10800000000000000
+      internalID: 1979267000055883731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_32
+      rect:
+        serializedVersion: 2
+        x: 1049
+        y: 21
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd857c97da98a3cc0800000000000000
+      internalID: -3730517963157579555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_33
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 30
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ff7e9c1a49f4bd90800000000000000
+      internalID: -7082762217243901962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_34
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 0
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3155df895927be20800000000000000
+      internalID: 3366204711124685119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_35
+      rect:
+        serializedVersion: 2
+        x: 1057
+        y: 41
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79149701aba0afac0800000000000000
+      internalID: -3820729539613867625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_36
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 19
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 222d6ba225f226ab0800000000000000
+      internalID: -5016395004986863070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_37
+      rect:
+        serializedVersion: 2
+        x: 1061
+        y: 5
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00421a1b2f4581970800000000000000
+      internalID: 8725817679369282560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_38
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 34
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3df531e658d02a3f0800000000000000
+      internalID: -891134909537361965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_39
+      rect:
+        serializedVersion: 2
+        x: 1066
+        y: 41
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4565c90a0be38e160800000000000000
+      internalID: 7054957744605648468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_40
+      rect:
+        serializedVersion: 2
+        x: 1067
+        y: 9
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68950208832c52c60800000000000000
+      internalID: 7792848278158072198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_41
+      rect:
+        serializedVersion: 2
+        x: 1072
+        y: 19
+        width: 22
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37d61fabb2f84660800000000000000
+      internalID: 7370407678102132543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_42
+      rect:
+        serializedVersion: 2
+        x: 1073
+        y: 38
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde99b5ac6b751300800000000000000
+      internalID: 222219463191797467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_43
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 31
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ea5073bb19dc7e90800000000000000
+      internalID: -7026502605606987034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_44
+      rect:
+        serializedVersion: 2
+        x: 1082
+        y: 31
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf32d07e7e00aae0800000000000000
+      internalID: -1540215136339214386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_45
+      rect:
+        serializedVersion: 2
+        x: 1084
+        y: 4
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9eb5a2e0df4f990800000000000000
+      internalID: -7352974054307141205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_46
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 20
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c030e141c7024970800000000000000
+      internalID: 8737554753667477700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_47
+      rect:
+        serializedVersion: 2
+        x: 1087
+        y: 48
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289bc104960c064f0800000000000000
+      internalID: -837457972411188862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_48
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 35
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5061ec693146a1d0800000000000000
+      internalID: -3339910358752993189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_49
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 53
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c7320f0e71a450e0800000000000000
+      internalID: -2282021548380244028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_50
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 23
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df77a4cebbe4af80800000000000000
+      internalID: -8096087025529684014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_51
+      rect:
+        serializedVersion: 2
+        x: 1093
+        y: 5
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 492379d0dd4d389c0800000000000000
+      internalID: -3926060404256066924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_52
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 34
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1b66dfbf8fb36670800000000000000
+      internalID: 8530872743289580316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_53
+      rect:
+        serializedVersion: 2
+        x: 1096
+        y: 12
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1fab2009987af710800000000000000
+      internalID: 1727826005578198815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_54
+      rect:
+        serializedVersion: 2
+        x: 1097
+        y: 0
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b95ff6d7a22fed70800000000000000
+      internalID: 9074509878436780473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_55
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 45
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543b4322ab3e9ecd0800000000000000
+      internalID: -2528239327214521531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_56
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 18
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b4bdf490be541da0800000000000000
+      internalID: -5975046693106895695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_57
+      rect:
+        serializedVersion: 2
+        x: 1098
+        y: 6
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d79b2df44c951af40800000000000000
+      internalID: 5737966099934394749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_58
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 50
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ce78def6e4eff60800000000000000
+      internalID: 8069973824927951986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_59
+      rect:
+        serializedVersion: 2
+        x: 1108
+        y: 2
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4c6093e7a870ed20800000000000000
+      internalID: 3305774788962708558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_60
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 35
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1175e8e7e835f0060800000000000000
+      internalID: 6921843023765460753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_61
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 40
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d818302456296100800000000000000
+      internalID: 101654609352202450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_62
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 6
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6176f4af3812fb520800000000000000
+      internalID: 2719929550679009046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_63
+      rect:
+        serializedVersion: 2
+        x: 1145
+        y: 95
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49753fd309d33eb90800000000000000
+      internalID: -7213854488393459820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_64
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 20
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0933df36dd11b3840800000000000000
+      internalID: 5204773436919722896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_65
+      rect:
+        serializedVersion: 2
+        x: 1308
+        y: 95
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee26550d6b1021290800000000000000
+      internalID: -7921266909900348690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_66
+      rect:
+        serializedVersion: 2
+        x: 1309
+        y: 65
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fd3e80961363e2e0800000000000000
+      internalID: -2097724052858847757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_67
+      rect:
+        serializedVersion: 2
+        x: 1327
+        y: 88
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24129902765d2d0a0800000000000000
+      internalID: -6858184643626589886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_68
+      rect:
+        serializedVersion: 2
+        x: 1342
+        y: 34
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d926c2038d703d4a0800000000000000
+      internalID: -6569898806300876131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_69
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 55
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092e86558dc907320800000000000000
+      internalID: 2553713441678877328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_70
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 23
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e76b4ef78a0c5ca0800000000000000
+      internalID: -6026930622125348894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_71
+      rect:
+        serializedVersion: 2
+        x: 1380
+        y: 32
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd79a9a582624d00800000000000000
+      internalID: 955434397172596167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_72
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 41
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48877e09922128940800000000000000
+      internalID: 5296816081475172484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_73
+      rect:
+        serializedVersion: 2
+        x: 1388
+        y: 32
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb17566afeb05b960800000000000000
+      internalID: 7617007468683817404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_74
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 48
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0e0da4c7fa19cfb0800000000000000
+      internalID: -4627137490687554034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_75
+      rect:
+        serializedVersion: 2
+        x: 1396
+        y: 32
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b0c260325c0efb0800000000000000
+      internalID: -4620476463464051832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_76
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 106
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0482cce75315c640800000000000000
+      internalID: 5099503421422208010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_77
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 95
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b596eca160fb88db0800000000000000
+      internalID: -4789368170768078501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_78
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 38
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2feb8bb3e7e390e0800000000000000
+      internalID: -2264211222347124945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_79
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 24
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84c656b842d3e2c70800000000000000
+      internalID: 8948156736798551112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_80
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 81
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90bb33724eb3b9520800000000000000
+      internalID: 2709825451889769225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_81
+      rect:
+        serializedVersion: 2
+        x: 1410
+        y: 5
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 595f98bd6036c17b0800000000000000
+      internalID: -5252214184316635755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_82
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 33
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77883c3650571e600800000000000000
+      internalID: 495806099996510327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_83
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 84
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4be08f6f25c674380800000000000000
+      internalID: -8987095427807965516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_84
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 68
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 163ee20e2b3dfa770800000000000000
+      internalID: 8624344576656597857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_85
+      rect:
+        serializedVersion: 2
+        x: 1435
+        y: 0
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf2d7cf6707e97420800000000000000
+      internalID: 2628385876673549052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_86
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 71
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7893368f9974bdf0800000000000000
+      internalID: -165373560247576452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_87
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 68
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185a73eb661814920800000000000000
+      internalID: 2972799507319203201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_88
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 9
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32fe3402fcab5cad0800000000000000
+      internalID: -2682532604266942685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_89
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 0
+        width: 580
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac8cfb58b22c1cc30800000000000000
+      internalID: 4377993804964153546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_90
+      rect:
+        serializedVersion: 2
+        x: 1469
+        y: 4
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c5e58482212905a0800000000000000
+      internalID: -6554671350525073980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_91
+      rect:
+        serializedVersion: 2
+        x: 1474
+        y: 2
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c88abf5347d4aae0800000000000000
+      internalID: -1538868488285026112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_92
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 36
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75e2d5693cfe80ea0800000000000000
+      internalID: -5906207287976055209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_93
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 95
+        width: 51
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d378dfe7df9b22430800000000000000
+      internalID: 3756769537588823869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_94
+      rect:
+        serializedVersion: 2
+        x: 1913
+        y: 289
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eec82540b8bbfef30800000000000000
+      internalID: 4607107149570673902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_95
+      rect:
+        serializedVersion: 2
+        x: 1952
+        y: 217
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f63b00f88527d5a20800000000000000
+      internalID: 3052721847108940655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_96
+      rect:
+        serializedVersion: 2
+        x: 1953
+        y: 210
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20134e5dca580010800000000000000
+      internalID: 1155273142516781098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_97
+      rect:
+        serializedVersion: 2
+        x: 1978
+        y: 672
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e59d0d887d76e4f0800000000000000
+      internalID: -799813927095659032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_98
+      rect:
+        serializedVersion: 2
+        x: 1994
+        y: 275
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be26d89e2b18cdbb0800000000000000
+      internalID: -4909906888318164245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_99
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 266
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 787d39df2625a8fa0800000000000000
+      internalID: -5797730985171495033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_100
+      rect:
+        serializedVersion: 2
+        x: 2015
+        y: 261
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ed1981869f74610800000000000000
+      internalID: 1605526017664998944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_101
+      rect:
+        serializedVersion: 2
+        x: 2023
+        y: 328
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc0f4132b3527d30800000000000000
+      internalID: 4427693408455167160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_102
+      rect:
+        serializedVersion: 2
+        x: 2025
+        y: 275
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d178d603dc1892c80800000000000000
+      internalID: -8346997716073740515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_cheese_103
+      rect:
+        serializedVersion: 2
+        x: 2029
+        y: 288
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bbe95ccf6b2c9fc0800000000000000
+      internalID: -3486864252321797195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cat_cheese_0: -1608226243883404029
+      cat_cheese_1: -4968348506723380170
+      cat_cheese_10: -2868022106962216488
+      cat_cheese_100: 1605526017664998944
+      cat_cheese_101: 4427693408455167160
+      cat_cheese_102: -8346997716073740515
+      cat_cheese_103: -3486864252321797195
+      cat_cheese_11: 7368022384275422948
+      cat_cheese_12: -1016709188422022159
+      cat_cheese_13: 4554053307207076034
+      cat_cheese_14: 8698266260904081186
+      cat_cheese_15: 6172666664376813887
+      cat_cheese_16: -3476066328346601256
+      cat_cheese_17: -2570083169053538590
+      cat_cheese_18: -5287757812738090610
+      cat_cheese_19: -397389118622629357
+      cat_cheese_2: 1714639430143997365
+      cat_cheese_20: 7719500863825805146
+      cat_cheese_21: 1735503265421397688
+      cat_cheese_22: 7458715378347138714
+      cat_cheese_23: 362739113564682694
+      cat_cheese_24: 8301070760761047163
+      cat_cheese_25: -225339517652337074
+      cat_cheese_26: 833893081234014480
+      cat_cheese_27: -4020756575790715385
+      cat_cheese_28: 5250663432081580304
+      cat_cheese_29: -9201143170320891427
+      cat_cheese_3: -8229789956344396537
+      cat_cheese_30: 6462998265931746616
+      cat_cheese_31: 1979267000055883731
+      cat_cheese_32: -3730517963157579555
+      cat_cheese_33: -7082762217243901962
+      cat_cheese_34: 3366204711124685119
+      cat_cheese_35: -3820729539613867625
+      cat_cheese_36: -5016395004986863070
+      cat_cheese_37: 8725817679369282560
+      cat_cheese_38: -891134909537361965
+      cat_cheese_39: 7054957744605648468
+      cat_cheese_4: 8670218658633392278
+      cat_cheese_40: 7792848278158072198
+      cat_cheese_41: 7370407678102132543
+      cat_cheese_42: 222219463191797467
+      cat_cheese_43: -7026502605606987034
+      cat_cheese_44: -1540215136339214386
+      cat_cheese_45: -7352974054307141205
+      cat_cheese_46: 8737554753667477700
+      cat_cheese_47: -837457972411188862
+      cat_cheese_48: -3339910358752993189
+      cat_cheese_49: -2282021548380244028
+      cat_cheese_5: -7252039001134145799
+      cat_cheese_50: -8096087025529684014
+      cat_cheese_51: -3926060404256066924
+      cat_cheese_52: 8530872743289580316
+      cat_cheese_53: 1727826005578198815
+      cat_cheese_54: 9074509878436780473
+      cat_cheese_55: -2528239327214521531
+      cat_cheese_56: -5975046693106895695
+      cat_cheese_57: 5737966099934394749
+      cat_cheese_58: 8069973824927951986
+      cat_cheese_59: 3305774788962708558
+      cat_cheese_6: 4502870979106696028
+      cat_cheese_60: 6921843023765460753
+      cat_cheese_61: 101654609352202450
+      cat_cheese_62: 2719929550679009046
+      cat_cheese_63: -7213854488393459820
+      cat_cheese_64: 5204773436919722896
+      cat_cheese_65: -7921266909900348690
+      cat_cheese_66: -2097724052858847757
+      cat_cheese_67: -6858184643626589886
+      cat_cheese_68: -6569898806300876131
+      cat_cheese_69: 2553713441678877328
+      cat_cheese_7: 3573927961758310339
+      cat_cheese_70: -6026930622125348894
+      cat_cheese_71: 955434397172596167
+      cat_cheese_72: 5296816081475172484
+      cat_cheese_73: 7617007468683817404
+      cat_cheese_74: -4627137490687554034
+      cat_cheese_75: -4620476463464051832
+      cat_cheese_76: 5099503421422208010
+      cat_cheese_77: -4789368170768078501
+      cat_cheese_78: -2264211222347124945
+      cat_cheese_79: 8948156736798551112
+      cat_cheese_8: 7135756619507675897
+      cat_cheese_80: 2709825451889769225
+      cat_cheese_81: -5252214184316635755
+      cat_cheese_82: 495806099996510327
+      cat_cheese_83: -8987095427807965516
+      cat_cheese_84: 8624344576656597857
+      cat_cheese_85: 2628385876673549052
+      cat_cheese_86: -165373560247576452
+      cat_cheese_87: 2972799507319203201
+      cat_cheese_88: -2682532604266942685
+      cat_cheese_89: 4377993804964153546
+      cat_cheese_9: -471291452272366821
+      cat_cheese_90: -6554671350525073980
+      cat_cheese_91: -1538868488285026112
+      cat_cheese_92: -5906207287976055209
+      cat_cheese_93: 3756769537588823869
+      cat_cheese_94: 4607107149570673902
+      cat_cheese_95: 3052721847108940655
+      cat_cheese_96: 1155273142516781098
+      cat_cheese_97: -799813927095659032
+      cat_cheese_98: -4909906888318164245
+      cat_cheese_99: -5797730985171495033
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
