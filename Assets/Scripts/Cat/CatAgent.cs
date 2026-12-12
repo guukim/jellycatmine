@@ -27,9 +27,10 @@ namespace JellyMine.Cat
         [Header("이동 및 채굴 설정")]
         [SerializeField] private float moveSpeed = 2.6f;
         [SerializeField] private float miningPower = 1.0f;
-        [SerializeField] private float stopDistance = 0.22f;
+        [SerializeField] private float stopDistance = 0.20f;
         [SerializeField] private float idleSearchInterval = 0.25f;
         [SerializeField] private float startledDuration = 0.8f;
+        [SerializeField] private float footStandOffsetY = 0.02f;
 
         private SpriteRenderer _spriteRenderer;
         private GridCell _targetCell;
@@ -196,7 +197,7 @@ namespace JellyMine.Cat
                 return;
             }
 
-            Vector3 targetPos = _targetCell.WorldPosition + new Vector3(0f, 0.16f, 0f);
+            Vector3 targetPos = _targetCell.WorldPosition + new Vector3(0f, footStandOffsetY, 0f);
             Vector3 currentPos = transform.position;
             Vector3 delta = targetPos - currentPos;
 
@@ -331,12 +332,12 @@ namespace JellyMine.Cat
                 return;
             }
 
-            int order = gridManager.GetIsoSortingOrderForWorld(transform.position, 4);
+            int order = gridManager.GetIsoSortingOrderForWorld(transform.position, 2);
             _spriteRenderer.sortingOrder = order;
 
             if (statusBubbleCanvas != null)
             {
-                statusBubbleCanvas.sortingOrder = order + 6;
+                statusBubbleCanvas.sortingOrder = order + 10;
             }
         }
 

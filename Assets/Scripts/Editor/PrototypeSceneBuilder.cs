@@ -1,4 +1,5 @@
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using System.IO;
 using JellyMine.Cat;
 using JellyMine.Core;
@@ -7,6 +8,7 @@ using JellyMine.Market;
 using JellyMine.UI;
 using UnityEditor;
 using UnityEditor.SceneManagement;
+using UnityEditor.U2D.Sprites;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
@@ -19,13 +21,21 @@ namespace JellyMine.Editor
 {
     public static class PrototypeSceneBuilder
     {
+        private const string ArtFolder = "Assets/Art";
+        private const string IslandArtPath = ArtFolder + "/island_5x5.png";
+        private const string CatArtPath = ArtFolder + "/cat_cheese.png";
+        private const string JellyOresArtPath = ArtFolder + "/jelly_ores.png";
+        private const string TruckArtPath = ArtFolder + "/golden_truck.png";
+
         private const string SpriteFolder = "Assets/Sprites/Prototype";
-        private const string IsoTileSpritePath = SpriteFolder + "/ProtoIsoTile.png";
-        private const string OreSpritePath = SpriteFolder + "/ProtoJellyOre.png";
-        private const string CatSpritePath = SpriteFolder + "/ProtoCat.png";
-        private const string TruckSpritePath = SpriteFolder + "/ProtoTruck.png";
         private const string UiSquarePath = SpriteFolder + "/ProtoUISquare.png";
 
+        private const string SliceNameStrawberry = "Jelly_Strawberry";
+        private const string SliceNameLemon = "Jelly_Lemon";
+        private const string SliceNameGrape = "Jelly_Grape";
+        private const string SliceNameGolden = "Jelly_Golden";
+
+        private const string IslandRootName = "디오라마섬_5x5";
         private const string ManagersRootName = "--- 젤리광산 매니저 ---";
         private const string CatsRootName = "--- 젤리광산 고양이들 ---";
         private const string TruckRootName = "황금트럭";
@@ -46,12 +56,12 @@ namespace JellyMine.Editor
 
         private static void BuildSceneInternal()
         {
-            EnsurePrototypeSprites(
-                out Sprite isoTileSprite,
-                out Sprite oreSprite,
+            Sprite uiSquareSprite = EnsureUiSquareSprite();
+            ImportPixelArtAssets(
+                out Sprite islandSprite,
                 out Sprite catSprite,
                 out Sprite truckSprite,
-                out Sprite uiSquareSprite);
+                out Dictionary<JellyType, Sprite> oreSprites);
 
             CleanupExistingPrototypeObjects();
             SetupTransparentCamera();
@@ -68,9 +78,10 @@ namespace JellyMine.Editor
             ProductivityManager productivityManager = CreateProductivityManager(managersRoot.transform);
 
             ConfigureSaveSystem(saveSystem, gameManager, marketManager);
-            ConfigureGridManager(gridManager, isoTileSprite, oreSprite);
+            ConfigureGridManager(gridManager, oreSprites);
             ConfigureInputWatcher(inputWatcher, gridManager, gameManager);
 
+            CreateDioramaIsland(islandSprite);
             CreateStarterCats(gridManager, gameManager, catSprite, uiSquareSprite);
 
             MarketPopupUI marketPopupUI = CreateMinimalHudCanvas(
@@ -85,14 +96,287 @@ namespace JellyMine.Editor
 
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log(
-                "[씬 자동 배치] 젤리 광산 고양이 — 투명 배경 5x5 아이소메트릭 디오라마 씬 배치가 완료되었습니다! " +
-                "단축키: F1(시세 갱신), F2(황금 트럭), F3(골드 +1000), F4(세이브 초기화), F5(자리비움 테스트), F6(집중 완료 피버 테스트).");
+                "[씬 자동 배치] 젤리 광산 고양이 — 실제 픽셀 아트 5x5 디오라마 씬 배치가 완료되었습니다! " +
+                "단축키: F1(시세 갱신), F2(황금 트럭), F3(골드 +1000), F4(세이브 초기화), F5(자리비움), F6(집중 완료 피버).");
+        }
+
+        private static void ImportPixelArtAssets(
+            out Sprite islandSprite,
+            out Sprite catSprite,
+            out Sprite truckSprite,
+            out Dictionary<JellyType, Sprite> oreSprites)
+        {
+            // 1. 5x5 디오라마 섬 (2048x2048, PPU=256, Point, Uncompressed)
+            islandSprite = ConfigureSinglePixelSprite(
+                IslandArtPath,
+                pixelsPerUnit: 256f,
+                pivot: new Vector2(0.5f, 0.5f));
+
+            // 2. 치즈 고양이 (2048x2048, PPU=1024, 발바닥 정중앙 피벗 0.47, 0.205)
+            catSprite = ConfigureSinglePixelSprite(
+                CatArtPath,
+                pixelsPerUnit: 1024f,
+                pivot: new Vector2(0.47f, 0.205f));
+
+            // 3. 황금 트럭 (2048x2048, PPU=920)
+            truckSprite = ConfigureSinglePixelSprite(
+                TruckArtPath,
+                pixelsPerUnit: 920f,
+                pivot: new Vector2(0.5f, 0.48f));
+
+            // 4. 젤리 광석 4종 2x2 자동 슬라이스 (좌상: 딸기, 우상: 레몬, 좌하: 포도, 우하: 황금)
+            oreSprites = ConfigureAndLoadJellyOreSprites(JellyOresArtPath);
+        }
+
+        private static Sprite ConfigureSinglePixelSprite(string assetPath, float pixelsPerUnit, Vector2 pivot)
+        {
+            if (!File.Exists(assetPath))
+            {
+                Debug.LogWarning($"[아트 임포트] 파일을 찾을 수 없습니다: {assetPath}");
+                return null;
+            }
+
+            TextureImporter importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (importer == null)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+                importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            }
+
+            if (importer != null)
+            {
+                bool dirty = false;
+
+                if (importer.textureType != TextureImporterType.Sprite)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    dirty = true;
+                }
+
+                if (importer.spriteImportMode != SpriteImportMode.Single)
+                {
+                    importer.spriteImportMode = SpriteImportMode.Single;
+                    dirty = true;
+                }
+
+                if (!Mathf.Approximately(importer.spritePixelsPerUnit, pixelsPerUnit))
+                {
+                    importer.spritePixelsPerUnit = pixelsPerUnit;
+                    dirty = true;
+                }
+
+                if (importer.filterMode != FilterMode.Point)
+                {
+                    importer.filterMode = FilterMode.Point;
+                    dirty = true;
+                }
+
+                if (importer.textureCompression != TextureImporterCompression.Uncompressed)
+                {
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+                    dirty = true;
+                }
+
+                if (importer.mipmapEnabled)
+                {
+                    importer.mipmapEnabled = false;
+                    dirty = true;
+                }
+
+                if (!importer.alphaIsTransparency)
+                {
+                    importer.alphaIsTransparency = true;
+                    dirty = true;
+                }
+
+                if (importer.maxTextureSize < 2048)
+                {
+                    importer.maxTextureSize = 2048;
+                    dirty = true;
+                }
+
+                TextureImporterSettings settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                if (settings.spriteAlignment != (int)SpriteAlignment.Custom ||
+                    (settings.spritePivot - pivot).sqrMagnitude > 0.0001f)
+                {
+                    settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                    settings.spritePivot = pivot;
+                    importer.SetTextureSettings(settings);
+                    dirty = true;
+                }
+
+                if (dirty)
+                {
+                    importer.SaveAndReimport();
+                }
+            }
+
+            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
+        }
+
+        private static Dictionary<JellyType, Sprite> ConfigureAndLoadJellyOreSprites(string assetPath)
+        {
+            Dictionary<JellyType, Sprite> map = new Dictionary<JellyType, Sprite>();
+
+            if (!File.Exists(assetPath))
+            {
+                Debug.LogWarning($"[아트 임포트] 젤리 광석 시트를 찾을 수 없습니다: {assetPath}");
+                return map;
+            }
+
+            TextureImporter importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            if (importer == null)
+            {
+                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+                importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+            }
+
+            if (importer != null)
+            {
+                bool baseDirty = false;
+
+                if (importer.textureType != TextureImporterType.Sprite)
+                {
+                    importer.textureType = TextureImporterType.Sprite;
+                    baseDirty = true;
+                }
+
+                if (importer.spriteImportMode != SpriteImportMode.Multiple)
+                {
+                    importer.spriteImportMode = SpriteImportMode.Multiple;
+                    baseDirty = true;
+                }
+
+                if (!Mathf.Approximately(importer.spritePixelsPerUnit, 900f))
+                {
+                    importer.spritePixelsPerUnit = 900f;
+                    baseDirty = true;
+                }
+
+                if (importer.filterMode != FilterMode.Point)
+                {
+                    importer.filterMode = FilterMode.Point;
+                    baseDirty = true;
+                }
+
+                if (importer.textureCompression != TextureImporterCompression.Uncompressed)
+                {
+                    importer.textureCompression = TextureImporterCompression.Uncompressed;
+                    baseDirty = true;
+                }
+
+                if (importer.mipmapEnabled)
+                {
+                    importer.mipmapEnabled = false;
+                    baseDirty = true;
+                }
+
+                if (!importer.alphaIsTransparency)
+                {
+                    importer.alphaIsTransparency = true;
+                    baseDirty = true;
+                }
+
+                if (importer.maxTextureSize < 2048)
+                {
+                    importer.maxTextureSize = 2048;
+                    baseDirty = true;
+                }
+
+                if (baseDirty)
+                {
+                    importer.SaveAndReimport();
+                    importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+                }
+
+                if (importer != null)
+                {
+                    SpriteDataProviderFactories factory = new SpriteDataProviderFactories();
+                    factory.Init();
+                    ISpriteEditorDataProvider dataProvider = factory.GetSpriteEditorDataProviderFromObject(importer);
+                    if (dataProvider != null)
+                    {
+                        dataProvider.InitSpriteEditorDataProvider();
+                        SpriteRect[] existingRects = dataProvider.GetSpriteRects();
+
+                        // 2048x2048 2x2 격자 슬라이스 (Unity 좌표계: 좌하단 0,0)
+                        // 좌상: Strawberry, 우상: Lemon, 좌하: Grape, 우하: Golden
+                        SpriteRect[] desiredRects =
+                        {
+                            BuildSliceRect(SliceNameStrawberry, new Rect(62f, 1056f, 900f, 900f), new Vector2(0.50f, 0.22f), existingRects),
+                            BuildSliceRect(SliceNameLemon, new Rect(1082f, 1032f, 900f, 900f), new Vector2(0.50f, 0.22f), existingRects),
+                            BuildSliceRect(SliceNameGrape, new Rect(68f, 58f, 900f, 900f), new Vector2(0.50f, 0.22f), existingRects),
+                            BuildSliceRect(SliceNameGolden, new Rect(1024f, 124f, 900f, 900f), new Vector2(0.50f, 0.22f), existingRects)
+                        };
+
+                        dataProvider.SetSpriteRects(desiredRects);
+                        dataProvider.Apply();
+                        importer.SaveAndReimport();
+                    }
+                }
+            }
+
+            Object[] subAssets = AssetDatabase.LoadAllAssetsAtPath(assetPath);
+            for (int i = 0; i < subAssets.Length; i++)
+            {
+                Sprite sprite = subAssets[i] as Sprite;
+                if (sprite == null)
+                {
+                    continue;
+                }
+
+                if (sprite.name == SliceNameStrawberry)
+                {
+                    map[JellyType.Strawberry] = sprite;
+                }
+                else if (sprite.name == SliceNameLemon)
+                {
+                    map[JellyType.Lemon] = sprite;
+                }
+                else if (sprite.name == SliceNameGrape)
+                {
+                    map[JellyType.Grape] = sprite;
+                }
+                else if (sprite.name == SliceNameGolden)
+                {
+                    map[JellyType.Golden] = sprite;
+                }
+            }
+
+            return map;
+        }
+
+        private static SpriteRect BuildSliceRect(string sliceName, Rect rect, Vector2 pivot, SpriteRect[] existingRects)
+        {
+            GUID spriteId = GUID.Generate();
+            if (existingRects != null)
+            {
+                for (int i = 0; i < existingRects.Length; i++)
+                {
+                    if (existingRects[i].name == sliceName)
+                    {
+                        spriteId = existingRects[i].spriteID;
+                        break;
+                    }
+                }
+            }
+
+            return new SpriteRect
+            {
+                name = sliceName,
+                spriteID = spriteId,
+                rect = rect,
+                alignment = SpriteAlignment.Custom,
+                pivot = pivot
+            };
         }
 
         private static void CleanupExistingPrototypeObjects()
         {
             string[] targetNames =
             {
+                IslandRootName,
                 ManagersRootName,
                 CatsRootName,
                 TruckRootName,
@@ -198,11 +482,42 @@ namespace JellyMine.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void ConfigureGridManager(GridManager gridManager, Sprite isoTileSprite, Sprite oreSprite)
+        private static void ConfigureGridManager(GridManager gridManager, Dictionary<JellyType, Sprite> oreSprites)
         {
             SerializedObject so = new SerializedObject(gridManager);
-            so.FindProperty("tileSprite").objectReferenceValue = isoTileSprite;
-            so.FindProperty("oreSprite").objectReferenceValue = oreSprite;
+            so.FindProperty("columns").intValue = 5;
+            so.FindProperty("rows").intValue = 5;
+            // island_5x5.png (2048x2048, PPU=256, scale=1.15, pos=(0, 0.30))의 5x5 타일 격자 실측값에 정밀 정렬
+            so.FindProperty("tileWidth").floatValue = 1.562f;
+            so.FindProperty("tileHeight").floatValue = 0.827f;
+            so.FindProperty("gridOriginOffset").vector2Value = new Vector2(0f, -0.685f);
+            so.FindProperty("oreHeightOffset").floatValue = -0.02f;
+            so.FindProperty("oreSpriteScale").floatValue = 0.96f;
+            so.FindProperty("showDebugTileSprites").boolValue = false;
+
+            if (oreSprites != null)
+            {
+                if (oreSprites.TryGetValue(JellyType.Strawberry, out Sprite strawberry))
+                {
+                    so.FindProperty("strawberryOreSprite").objectReferenceValue = strawberry;
+                }
+
+                if (oreSprites.TryGetValue(JellyType.Lemon, out Sprite lemon))
+                {
+                    so.FindProperty("lemonOreSprite").objectReferenceValue = lemon;
+                }
+
+                if (oreSprites.TryGetValue(JellyType.Grape, out Sprite grape))
+                {
+                    so.FindProperty("grapeOreSprite").objectReferenceValue = grape;
+                }
+
+                if (oreSprites.TryGetValue(JellyType.Golden, out Sprite golden))
+                {
+                    so.FindProperty("goldenOreSprite").objectReferenceValue = golden;
+                }
+            }
+
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -217,6 +532,18 @@ namespace JellyMine.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
+        private static void CreateDioramaIsland(Sprite islandSprite)
+        {
+            GameObject islandObj = new GameObject(IslandRootName);
+            islandObj.transform.position = new Vector3(0f, 0.30f, 0f);
+            islandObj.transform.localScale = new Vector3(1.15f, 1.15f, 1f);
+
+            SpriteRenderer sr = islandObj.AddComponent<SpriteRenderer>();
+            sr.sprite = islandSprite;
+            sr.color = Color.white;
+            sr.sortingOrder = GridManager.IslandSortingOrder;
+        }
+
         private static void CreateStarterCats(
             GridManager gridManager,
             GameManager gameManager,
@@ -227,10 +554,10 @@ namespace JellyMine.Editor
             Font defaultFont = GetDefaultBuiltinFont();
 
             CreateCat(
-                "고양이_크림",
+                "고양이_치즈",
                 catsRoot.transform,
-                gridManager.GridToIsoWorld(1, 2) + new Vector3(0f, 0.16f, 0f),
-                new Color(1.00f, 0.94f, 0.82f, 1f),
+                gridManager.GridToIsoWorld(3, 2) + new Vector3(0f, 0.02f, 0f),
+                Color.white,
                 catSprite,
                 uiSquareSprite,
                 defaultFont,
@@ -238,10 +565,10 @@ namespace JellyMine.Editor
                 gameManager);
 
             CreateCat(
-                "고양이_치즈",
+                "고양이_크림",
                 catsRoot.transform,
-                gridManager.GridToIsoWorld(3, 2) + new Vector3(0f, 0.16f, 0f),
-                new Color(0.98f, 0.72f, 0.42f, 1f),
+                gridManager.GridToIsoWorld(1, 2) + new Vector3(0f, 0.02f, 0f),
+                new Color(1.00f, 0.96f, 0.90f, 1f),
                 catSprite,
                 uiSquareSprite,
                 defaultFont,
@@ -263,22 +590,22 @@ namespace JellyMine.Editor
             GameObject catObj = new GameObject(catName);
             catObj.transform.SetParent(parent, false);
             catObj.transform.position = position;
-            catObj.transform.localScale = new Vector3(0.82f, 0.82f, 1f);
+            catObj.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
 
             SpriteRenderer sr = catObj.AddComponent<SpriteRenderer>();
             sr.sprite = catSprite;
             sr.color = coatColor;
-            sr.sortingOrder = gridManager.GetIsoSortingOrderForWorld(position, 4);
+            sr.sortingOrder = gridManager.GetIsoSortingOrderForWorld(position, 2);
 
-            // 고양이 머리 위 상태 말풍선 (zzZ / ! / 보너스 젤리)
+            // 고양이 안전모 위 상태 말풍선 (zzZ / ! / 보너스 젤리)
             GameObject bubbleObj = new GameObject("상태말풍선", typeof(RectTransform), typeof(Canvas));
             bubbleObj.transform.SetParent(catObj.transform, false);
-            bubbleObj.transform.localPosition = new Vector3(0f, 0.72f, 0f);
+            bubbleObj.transform.localPosition = new Vector3(0f, 1.32f, 0f);
             bubbleObj.transform.localScale = new Vector3(0.015f, 0.015f, 1f);
 
             Canvas bubbleCanvas = bubbleObj.GetComponent<Canvas>();
             bubbleCanvas.renderMode = RenderMode.WorldSpace;
-            bubbleCanvas.sortingOrder = sr.sortingOrder + 6;
+            bubbleCanvas.sortingOrder = sr.sortingOrder + 10;
 
             RectTransform bubbleRect = bubbleObj.GetComponent<RectTransform>();
             bubbleRect.sizeDelta = new Vector2(88f, 28f);
@@ -318,6 +645,7 @@ namespace JellyMine.Editor
             so.FindProperty("statusBubbleRoot").objectReferenceValue = bubbleObj;
             so.FindProperty("statusBubbleText").objectReferenceValue = bubbleText;
             so.FindProperty("statusBubbleCanvas").objectReferenceValue = bubbleCanvas;
+            so.FindProperty("footStandOffsetY").floatValue = 0.02f;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -330,25 +658,25 @@ namespace JellyMine.Editor
             Font defaultFont = GetDefaultBuiltinFont();
 
             GameObject truckObj = new GameObject(TruckRootName);
-            truckObj.transform.position = new Vector3(6.5f, -2.25f, 0f);
-            truckObj.transform.localScale = new Vector3(0.88f, 0.88f, 1f);
+            truckObj.transform.position = new Vector3(6.5f, -2.35f, 0f);
+            truckObj.transform.localScale = new Vector3(1.0f, 1.0f, 1f);
 
             SpriteRenderer sr = truckObj.AddComponent<SpriteRenderer>();
             sr.sprite = truckSprite;
             sr.color = Color.white;
-            sr.sortingOrder = 50;
+            sr.sortingOrder = 80;
 
             BoxCollider2D col = truckObj.AddComponent<BoxCollider2D>();
-            col.size = new Vector2(2.0f, 1.0f);
+            col.size = new Vector2(1.85f, 1.55f);
 
             GameObject bannerObj = new GameObject("트럭보너스배너", typeof(RectTransform), typeof(Canvas));
             bannerObj.transform.SetParent(truckObj.transform, false);
-            bannerObj.transform.localPosition = new Vector3(0f, 0.78f, 0f);
+            bannerObj.transform.localPosition = new Vector3(0f, 1.05f, 0f);
             bannerObj.transform.localScale = new Vector3(0.015f, 0.015f, 1f);
 
             Canvas bannerCanvas = bannerObj.GetComponent<Canvas>();
             bannerCanvas.renderMode = RenderMode.WorldSpace;
-            bannerCanvas.sortingOrder = 55;
+            bannerCanvas.sortingOrder = 85;
 
             RectTransform bannerRect = bannerObj.GetComponent<RectTransform>();
             bannerRect.sizeDelta = new Vector2(124f, 32f);
@@ -385,7 +713,7 @@ namespace JellyMine.Editor
             truckSo.FindProperty("marketPopupUI").objectReferenceValue = marketPopupUI;
             truckSo.FindProperty("bonusBannerRoot").objectReferenceValue = bannerObj;
             truckSo.FindProperty("bonusBannerText").objectReferenceValue = bannerText;
-            truckSo.FindProperty("laneY").floatValue = -2.25f;
+            truckSo.FindProperty("laneY").floatValue = -2.35f;
             truckSo.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -982,349 +1310,40 @@ namespace JellyMine.Editor
             return font;
         }
 
-        private static void EnsurePrototypeSprites(
-            out Sprite isoTileSprite,
-            out Sprite oreSprite,
-            out Sprite catSprite,
-            out Sprite truckSprite,
-            out Sprite uiSquareSprite)
+        private static Sprite EnsureUiSquareSprite()
         {
             if (!Directory.Exists(SpriteFolder))
             {
                 Directory.CreateDirectory(SpriteFolder);
             }
 
-            // 96x64 @ 60 PPU -> 마름모 윗면 폭 1.6, 높이 0.8 + 아래 입체 두께 16px, 피벗은 윗면 중심(0.5, 0.625)
-            isoTileSprite = CreateOrLoadSprite(
-                IsoTileSpritePath,
-                96,
-                64,
-                60f,
-                new Vector2(0.5f, 0.625f),
-                GenerateIsoTileTexture);
-
-            oreSprite = CreateOrLoadSprite(
-                OreSpritePath,
-                48,
-                48,
-                48f,
-                new Vector2(0.5f, 0.5f),
-                (w, _) => GenerateJellyOreTexture(w));
-
-            catSprite = CreateOrLoadSprite(
-                CatSpritePath,
-                48,
-                48,
-                48f,
-                new Vector2(0.5f, 0.35f),
-                (w, _) => GenerateCatTexture(w));
-
-            truckSprite = CreateOrLoadSprite(
-                TruckSpritePath,
-                96,
-                48,
-                48f,
-                new Vector2(0.5f, 0.5f),
-                GenerateGoldenTruckTexture);
-
-            uiSquareSprite = CreateOrLoadSprite(
-                UiSquarePath,
-                16,
-                16,
-                100f,
-                new Vector2(0.5f, 0.5f),
-                (w, _) => GenerateSolidSquareTexture(w));
-        }
-
-        private static Sprite CreateOrLoadSprite(
-            string assetPath,
-            int width,
-            int height,
-            float pixelsPerUnit,
-            Vector2 pivot,
-            System.Func<int, int, Texture2D> generator)
-        {
-            if (!File.Exists(assetPath))
+            if (!File.Exists(UiSquarePath))
             {
-                Texture2D texture = generator(width, height);
+                Texture2D texture = new Texture2D(16, 16, TextureFormat.RGBA32, false);
+                Color[] pixels = new Color[16 * 16];
+                for (int i = 0; i < pixels.Length; i++)
+                {
+                    pixels[i] = Color.white;
+                }
+
+                texture.SetPixels(pixels);
+                texture.Apply();
                 byte[] pngBytes = texture.EncodeToPNG();
                 Object.DestroyImmediate(texture);
-                File.WriteAllBytes(assetPath, pngBytes);
-                AssetDatabase.ImportAsset(assetPath, ImportAssetOptions.ForceUpdate);
+                File.WriteAllBytes(UiSquarePath, pngBytes);
+                AssetDatabase.ImportAsset(UiSquarePath, ImportAssetOptions.ForceUpdate);
             }
 
-            TextureImporter importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
-            if (importer == null)
+            TextureImporter importer = AssetImporter.GetAtPath(UiSquarePath) as TextureImporter;
+            if (importer != null && importer.textureType != TextureImporterType.Sprite)
             {
-                AssetDatabase.Refresh();
-                importer = AssetImporter.GetAtPath(assetPath) as TextureImporter;
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spritePixelsPerUnit = 100f;
+                importer.mipmapEnabled = false;
+                importer.SaveAndReimport();
             }
 
-            if (importer != null)
-            {
-                bool dirty = false;
-                if (importer.textureType != TextureImporterType.Sprite)
-                {
-                    importer.textureType = TextureImporterType.Sprite;
-                    dirty = true;
-                }
-
-                if (!Mathf.Approximately(importer.spritePixelsPerUnit, pixelsPerUnit))
-                {
-                    importer.spritePixelsPerUnit = pixelsPerUnit;
-                    dirty = true;
-                }
-
-                if (importer.filterMode != FilterMode.Bilinear)
-                {
-                    importer.filterMode = FilterMode.Bilinear;
-                    dirty = true;
-                }
-
-                if (importer.mipmapEnabled)
-                {
-                    importer.mipmapEnabled = false;
-                    dirty = true;
-                }
-
-                if (!importer.alphaIsTransparency)
-                {
-                    importer.alphaIsTransparency = true;
-                    dirty = true;
-                }
-
-                TextureImporterSettings settings = new TextureImporterSettings();
-                importer.ReadTextureSettings(settings);
-                if (settings.spriteAlignment != (int)SpriteAlignment.Custom ||
-                    (settings.spritePivot - pivot).sqrMagnitude > 0.0001f)
-                {
-                    settings.spriteAlignment = (int)SpriteAlignment.Custom;
-                    settings.spritePivot = pivot;
-                    importer.SetTextureSettings(settings);
-                    dirty = true;
-                }
-
-                if (dirty)
-                {
-                    importer.SaveAndReimport();
-                }
-            }
-
-            return AssetDatabase.LoadAssetAtPath<Sprite>(assetPath);
-        }
-
-        private static Texture2D GenerateSolidSquareTexture(int size)
-        {
-            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            Color[] pixels = new Color[size * size];
-            for (int i = 0; i < pixels.Length; i++)
-            {
-                pixels[i] = Color.white;
-            }
-
-            tex.SetPixels(pixels);
-            tex.Apply();
-            return tex;
-        }
-
-        private static Texture2D GenerateIsoTileTexture(int width, int height)
-        {
-            Texture2D tex = new Texture2D(width, height, TextureFormat.RGBA32, false);
-            float cx = (width - 1) * 0.5f;
-            float cyTop = 40f; // 윗면 마름모 중심 (위 24px, 아래 24px -> 높이 48px)
-            float halfW = width * 0.5f - 1f;
-            float halfH = 24f;
-            float blockThickness = 15f;
-
-            Color topFace = new Color(0.96f, 0.97f, 1.00f, 1f);
-            Color topBorder = new Color(0.80f, 0.83f, 0.90f, 1f);
-            Color sideLeft = new Color(0.62f, 0.60f, 0.72f, 1f);
-            Color sideRight = new Color(0.46f, 0.44f, 0.56f, 1f);
-
-            for (int y = 0; y < height; y++)
-            {
-                for (int x = 0; x < width; x++)
-                {
-                    float nx = Mathf.Abs(x - cx) / halfW;
-                    float ny = Mathf.Abs(y - cyTop) / halfH;
-                    float diamond = nx + ny;
-
-                    if (diamond <= 1.0f)
-                    {
-                        tex.SetPixel(x, y, diamond > 0.92f ? topBorder : topFace);
-                        continue;
-                    }
-
-                    // 윗면 마름모 아래 변에서 수직으로 내려오는 입체 블록 측면
-                    if (nx <= 1.0f)
-                    {
-                        float bottomEdgeY = cyTop - (1.0f - nx) * halfH;
-                        if (y < bottomEdgeY && y >= bottomEdgeY - blockThickness)
-                        {
-                            tex.SetPixel(x, y, x < cx ? sideLeft : sideRight);
-                            continue;
-                        }
-                    }
-
-                    tex.SetPixel(x, y, Color.clear);
-                }
-            }
-
-            tex.Apply();
-            return tex;
-        }
-
-        private static Texture2D GenerateJellyOreTexture(int size)
-        {
-            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            float center = (size - 1) * 0.5f;
-            float radiusX = size * 0.40f;
-            float radiusY = size * 0.36f;
-
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    float dx = (x - center) / radiusX;
-                    float dy = (y - (center - 2f)) / radiusY;
-                    float dist = dx * dx + dy * dy;
-
-                    if (dist <= 1.0f)
-                    {
-                        float hlDx = (x - (center - size * 0.13f)) / (size * 0.11f);
-                        float hlDy = (y - (center + size * 0.10f)) / (size * 0.08f);
-                        bool isHighlight = (hlDx * hlDx + hlDy * hlDy) <= 1.0f;
-
-                        Color pixel = isHighlight
-                            ? new Color(1f, 1f, 1f, 1f)
-                            : dist > 0.80f
-                                ? new Color(0.80f, 0.80f, 0.85f, 1f)
-                                : new Color(0.95f, 0.95f, 0.95f, 1f);
-
-                        tex.SetPixel(x, y, pixel);
-                    }
-                    else
-                    {
-                        tex.SetPixel(x, y, Color.clear);
-                    }
-                }
-            }
-
-            tex.Apply();
-            return tex;
-        }
-
-        private static Texture2D GenerateCatTexture(int size)
-        {
-            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            float center = (size - 1) * 0.5f;
-            Color eyeColor = new Color(0.16f, 0.14f, 0.20f, 1f);
-            Color blushColor = new Color(1.00f, 0.72f, 0.76f, 1f);
-
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    float dx = (x - center) / (size * 0.36f);
-                    float dy = (y - (center - 3f)) / (size * 0.32f);
-                    bool inHead = (dx * dx + dy * dy) <= 1.0f;
-
-                    bool inLeftEar = y >= size * 0.58f && y <= size * 0.88f &&
-                                     x >= size * 0.18f && x <= size * 0.42f &&
-                                     (y - size * 0.58f) <= (x - size * 0.18f) * 1.6f &&
-                                     (y - size * 0.58f) <= (size * 0.42f - x) * 1.6f;
-
-                    bool inRightEar = y >= size * 0.58f && y <= size * 0.88f &&
-                                      x >= size * 0.58f && x <= size * 0.82f &&
-                                      (y - size * 0.58f) <= (x - size * 0.58f) * 1.6f &&
-                                      (y - size * 0.58f) <= (size * 0.82f - x) * 1.6f;
-
-                    if (!inHead && !inLeftEar && !inRightEar)
-                    {
-                        tex.SetPixel(x, y, Color.clear);
-                        continue;
-                    }
-
-                    bool leftEye = Mathf.Abs(x - size * 0.38f) <= 2.1f && Mathf.Abs(y - size * 0.46f) <= 2.6f;
-                    bool rightEye = Mathf.Abs(x - size * 0.62f) <= 2.1f && Mathf.Abs(y - size * 0.46f) <= 2.6f;
-                    bool nose = Mathf.Abs(x - center) <= 1.5f && Mathf.Abs(y - size * 0.37f) <= 1.2f;
-
-                    if (leftEye || rightEye)
-                    {
-                        tex.SetPixel(x, y, eyeColor);
-                    }
-                    else if (nose)
-                    {
-                        tex.SetPixel(x, y, blushColor);
-                    }
-                    else
-                    {
-                        tex.SetPixel(x, y, Color.white);
-                    }
-                }
-            }
-
-            tex.Apply();
-            return tex;
-        }
-
-        private static Texture2D GenerateGoldenTruckTexture(int width, int height)
-        {
-            Texture2D tex = new Texture2D(width, height, TextureFormat.RGBA32, false);
-            Color goldBody = new Color(1.00f, 0.78f, 0.18f, 1f);
-            Color goldLight = new Color(1.00f, 0.90f, 0.46f, 1f);
-            Color goldBorder = new Color(0.76f, 0.52f, 0.08f, 1f);
-            Color cabColor = new Color(0.98f, 0.66f, 0.14f, 1f);
-            Color glassColor = new Color(0.72f, 0.92f, 1.00f, 1f);
-            Color wheelOuter = new Color(0.18f, 0.18f, 0.22f, 1f);
-            Color wheelInner = new Color(0.78f, 0.80f, 0.86f, 1f);
-
-            for (int y = 0; y < height; y++)
-            {
-                for (int x = 0; x < width; x++)
-                {
-                    float wlDx = x - 26f;
-                    float wlDy = y - 10f;
-                    float wrDx = x - 70f;
-                    float wrDy = y - 10f;
-                    float wlDist = wlDx * wlDx + wlDy * wlDy;
-                    float wrDist = wrDx * wrDx + wrDy * wrDy;
-
-                    if (wlDist <= 64f || wrDist <= 64f)
-                    {
-                        bool hub = wlDist <= 16f || wrDist <= 16f;
-                        tex.SetPixel(x, y, hub ? wheelInner : wheelOuter);
-                        continue;
-                    }
-
-                    bool inCab = x >= 6 && x <= 32 && y >= 11 && y <= 34;
-                    bool inWindow = x >= 10 && x <= 26 && y >= 21 && y <= 31;
-                    bool inCargo = x >= 33 && x <= 90 && y >= 11 && y <= 42;
-
-                    if (inWindow)
-                    {
-                        tex.SetPixel(x, y, glassColor);
-                    }
-                    else if (inCab)
-                    {
-                        bool border = x <= 8 || x >= 31 || y <= 12 || y >= 33;
-                        tex.SetPixel(x, y, border ? goldBorder : cabColor);
-                    }
-                    else if (inCargo)
-                    {
-                        bool border = x <= 34 || x >= 89 || y <= 12 || y >= 41;
-                        bool stripe = y >= 26 && y <= 30 && x >= 38 && x <= 85;
-                        tex.SetPixel(x, y, border ? goldBorder : (stripe ? goldLight : goldBody));
-                    }
-                    else
-                    {
-                        tex.SetPixel(x, y, Color.clear);
-                    }
-                }
-            }
-
-            tex.Apply();
-            return tex;
+            return AssetDatabase.LoadAssetAtPath<Sprite>(UiSquarePath);
         }
     }
 }

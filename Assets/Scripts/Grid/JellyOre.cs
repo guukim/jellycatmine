@@ -29,7 +29,9 @@ namespace JellyMine.Grid
             GridCell cell,
             Sprite sprite,
             int sortingOrder,
-            float durability = 1.5f)
+            float durability = 1.5f,
+            bool tintWithMetadataColor = false,
+            float scaleOverride = 1.0f)
         {
             Type = type;
             Cell = cell;
@@ -47,10 +49,10 @@ namespace JellyMine.Grid
                 _spriteRenderer.sprite = sprite;
             }
 
-            _spriteRenderer.color = JellyMetadata.GetColor(type);
+            _spriteRenderer.color = tintWithMetadataColor ? JellyMetadata.GetColor(type) : Color.white;
             _spriteRenderer.sortingOrder = sortingOrder;
 
-            float scale = type == JellyType.Golden ? 0.72f : 0.64f;
+            float scale = (type == JellyType.Golden ? 1.08f : 1.0f) * scaleOverride;
             _baseScale = new Vector3(scale, scale, 1f);
             transform.localScale = _baseScale;
             name = $"젤리광석_{JellyMetadata.GetDisplayName(type)}_{cell.X}_{cell.Y}";

@@ -10,14 +10,17 @@ namespace JellyMine.Grid
         public static GridManager Instance { get; private set; }
 
         public const int MaxActiveCatSlots = 4;
+        public const int IslandSortingOrder = -100;
 
-        [Header("5x5 아이소메트릭 그리드 배치")]
+        [Header("5x5 아이소메트릭 그리드 배치 (island_5x5 정렬)")]
         [SerializeField] private int columns = 5;
         [SerializeField] private int rows = 5;
-        [SerializeField] private float tileWidth = 1.6f;
-        [SerializeField] private float tileHeight = 0.8f;
-        [SerializeField] private Vector2 gridOriginOffset = new Vector2(0f, -0.75f);
-        [SerializeField] private float oreHeightOffset = 0.14f;
+        [SerializeField] private float tileWidth = 1.562f;
+        [SerializeField] private float tileHeight = 0.827f;
+        [SerializeField] private Vector2 gridOriginOffset = new Vector2(0f, -0.685f);
+        [SerializeField] private float oreHeightOffset = -0.02f;
+        [SerializeField] private float oreSpriteScale = 0.96f;
+        [SerializeField] private bool showDebugTileSprites = false;
 
         [Header("출근 고양이 슬롯 제한")]
         [SerializeField] private int maxActiveCats = MaxActiveCatSlots;
@@ -29,11 +32,15 @@ namespace JellyMine.Grid
         [SerializeField] private float defaultOreDurability = 1.5f;
         [SerializeField, Range(0f, 1f)] private float goldenSpawnChance = 0.08f;
 
-        [Header("그래픽 설정")]
+        [Header("픽셀 아트 스프라이트")]
         [SerializeField] private Sprite tileSprite;
         [SerializeField] private Sprite oreSprite;
-        [SerializeField] private Color tileColorLight = new Color(0.86f, 0.90f, 0.96f, 1f);
-        [SerializeField] private Color tileColorDark = new Color(0.75f, 0.80f, 0.90f, 1f);
+        [SerializeField] private Sprite strawberryOreSprite;
+        [SerializeField] private Sprite lemonOreSprite;
+        [SerializeField] private Sprite grapeOreSprite;
+        [SerializeField] private Sprite goldenOreSprite;
+        [SerializeField] private Color tileColorLight = new Color(0.86f, 0.90f, 0.96f, 0.25f);
+        [SerializeField] private Color tileColorDark = new Color(0.75f, 0.80f, 0.90f, 0.25f);
         [SerializeField] private Transform tilesRoot;
         [SerializeField] private Transform oresRoot;
 
@@ -100,16 +107,28 @@ namespace JellyMine.Grid
             return new Vector3(isoX + gridOriginOffset.x, isoY + gridOriginOffset.y, 0f);
         }
 
+        public Vector3 GetGridCenterWorld()
+        {
+            float cx = (columns - 1) * 0.5f;
+            float cy = (rows - 1) * 0.5f;
+            float isoX = (cx - cy) * tileWidth * 0.5f;
+            float isoY = (cx + cy) * tileHeight * 0.5f;
+            return new Vector3(isoX + gridOriginOffset.x, isoY + gridOriginOffset.y, 0f);
+        }
+
+        // 바닥 섬(-100)보다 항상 높은 양수 sortingOrder 유지: 10 + (10 - (x + y)) * 4 + layerOffset
         public int GetIsoSortingOrder(int x, int y, int layerOffset = 0)
         {
-            return -(x + y) * 10 + layerOffset;
+            int depthOrder = 10 + (10 - (x + y)) * 4;
+            return Mathf.Max(10, depthOrder) + layerOffset;
         }
 
         public int GetIsoSortingOrderForWorld(Vector3 worldPos, int layerOffset = 0)
         {
             float halfH = Mathf.Max(0.01f, tileHeight * 0.5f);
             float gridSum = (worldPos.y - gridOriginOffset.y) / halfH;
-            return Mathf.RoundToInt(-gridSum * 10f) + layerOffset;
+            int depthOrder = 10 + Mathf.RoundToInt((10f - gridSum) * 4f);
+            return Mathf.Max(10, depthOrder) + layerOffset;
         }
 
         public bool TryRegisterCat(CatAgent cat)
@@ -209,6 +228,11 @@ namespace JellyMine.Grid
                     Vector3 worldPos = GridToIsoWorld(x, y);
                     _cells[x, y] = new GridCell(x, y, worldPos);
 
+                    if (!showDebugTileSprites)
+                    {
+                        continue;
+                    }
+
                     GameObject tileObj = new GameObject($"타일_{x}_{y}");
                     tileObj.transform.SetParent(tilesRoot, false);
                     tileObj.transform.position = worldPos;
@@ -217,7 +241,7 @@ namespace JellyMine.Grid
                     SpriteRenderer sr = tileObj.AddComponent<SpriteRenderer>();
                     sr.sprite = resolvedTileSprite;
                     sr.color = ((x + y) % 2 == 0) ? tileColorLight : tileColorDark;
-                    sr.sortingOrder = GetIsoSortingOrder(x, y, 0);
+                    sr.sortingOrder = IslandSortingOrder + 1;
                 }
             }
         }
@@ -301,6 +325,35 @@ namespace JellyMine.Grid
             return normalTypes[Random.Range(0, normalTypes.Length)];
         }
 
+        private Sprite ResolveOreSprite(JellyType type, out bool tintWithMetadataColor)
+        {
+            Sprite dedicated = null;
+            switch (type)
+            {
+                case JellyType.Strawberry:
+                    dedicated = strawberryOreSprite;
+                    break;
+                case JellyType.Lemon:
+                    dedicated = lemonOreSprite;
+                    break;
+                case JellyType.Grape:
+                    dedicated = grapeOreSprite;
+                    break;
+                case JellyType.Golden:
+                    dedicated = goldenOreSprite;
+                    break;
+            }
+
+            if (dedicated != null)
+            {
+                tintWithMetadataColor = false;
+                return dedicated;
+            }
+
+            tintWithMetadataColor = true;
+            return oreSprite != null ? oreSprite : GetFallbackSprite();
+        }
+
         private void SpawnOreAtCell(GridCell cell, JellyType type)
         {
             GameObject oreObj = new GameObject($"젤리광석_{JellyMetadata.GetDisplayName(type)}_{cell.X}_{cell.Y}");
@@ -308,10 +361,12 @@ namespace JellyMine.Grid
             oreObj.transform.position = cell.WorldPosition + new Vector3(0f, oreHeightOffset, 0f);
 
             JellyOre ore = oreObj.AddComponent<JellyOre>();
-            Sprite resolvedOreSprite = oreSprite != null ? oreSprite : GetFallbackSprite();
+            Sprite resolvedOreSprite = ResolveOreSprite(type, out bool tintColor);
             float durability = type == JellyType.Golden ? defaultOreDurability * 1.4f : defaultOreDurability;
-            int sortingOrder = GetIsoSortingOrder(cell.X, cell.Y, 2);
-            ore.Initialize(type, cell, resolvedOreSprite, sortingOrder, durability);
+            int sortingOrder = GetIsoSortingOrder(cell.X, cell.Y, 0);
+            float scale = tintColor ? 0.64f : oreSpriteScale;
+
+            ore.Initialize(type, cell, resolvedOreSprite, sortingOrder, durability, tintColor, scale);
 
             cell.CurrentOre = ore;
             cell.isReserved = false;

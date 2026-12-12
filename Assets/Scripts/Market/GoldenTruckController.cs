@@ -27,7 +27,7 @@ namespace JellyMine.Market
         [SerializeField] private Text bonusBannerText;
 
         [Header("이동 및 위치 설정")]
-        [SerializeField] private float laneY = -2.25f;
+        [SerializeField] private float laneY = -2.35f;
         [SerializeField] private float enterStartX = 6.5f;
         [SerializeField] private float parkedX = 0f;
         [SerializeField] private float exitEndX = -6.5f;
