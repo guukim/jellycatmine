@@ -38,12 +38,14 @@ namespace JellyMine.Core
         public int x;
         public int y;
         public DecoType decoType;
+        public string skinId;
 
-        public PlacedDecoRecord(int x, int y, DecoType decoType)
+        public PlacedDecoRecord(int x, int y, DecoType decoType, string skinId = null)
         {
             this.x = x;
             this.y = y;
             this.decoType = decoType;
+            this.skinId = DecoCatalog.ResolveSkinId(skinId, decoType);
         }
     }
 

@@ -450,9 +450,12 @@ namespace JellyMine.Grid
                 return;
             }
 
-            if (gridManager.GetPlacedDecoCount(_selectedDeco) >= 1)
+            DecoFunctionType funcType = DecoCatalog.GetFunctionType(_selectedDeco);
+            string activeSkinId = gameManager.GetActiveSkinForFunction(funcType);
+
+            if (gridManager.HasPlacedSkin(activeSkinId))
             {
-                ShowTempFeedback($"{ShopCatalog.GetDecoName(_selectedDeco)}은(는) 최대 1개만 배치할 수 있습니다.");
+                ShowTempFeedback($"{ShopCatalog.GetDecoName(_selectedDeco)}은(는) 이미 섬에 배치되어 있습니다.");
                 return;
             }
 
@@ -462,11 +465,14 @@ namespace JellyMine.Grid
                 return;
             }
 
-            if (gridManager.TryPlaceDeco(cell.X, cell.Y, _selectedDeco))
+            bool alreadyHasSameFunction = gridManager.GetPlacedDecoCountByFunction(funcType) >= 1;
+            if (gridManager.TryPlaceDeco(cell.X, cell.Y, _selectedDeco, activeSkinId))
             {
                 gameManager.TryConsumeDecoFromInventory(_selectedDeco);
-                ShowTempFeedback($"{ShopCatalog.GetDecoName(_selectedDeco)} 배치 완료!");
-                Debug.Log($"[꾸미기] ({cell.X},{cell.Y}) 칸에 '{ShopCatalog.GetDecoName(_selectedDeco)}' 배치 완료.");
+                ShowTempFeedback(alreadyHasSameFunction
+                    ? $"{ShopCatalog.GetDecoName(_selectedDeco)} 장식용 배치 완료!"
+                    : $"{ShopCatalog.GetDecoName(_selectedDeco)} 배치 완료!");
+                Debug.Log($"[꾸미기] ({cell.X},{cell.Y}) 칸에 '{ShopCatalog.GetDecoName(_selectedDeco)}' (스킨:{activeSkinId}) 배치 완료.");
             }
         }
 

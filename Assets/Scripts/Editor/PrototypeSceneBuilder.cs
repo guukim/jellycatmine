@@ -74,6 +74,38 @@ namespace JellyMine.Editor
             BuildSceneInternal();
         }
 
+        [MenuItem("Tools/JellyMine/Reset Save Data")]
+        public static void ResetSaveDataMenu()
+        {
+            ResetSaveDataInternal();
+        }
+
+        [MenuItem("젤리광산/세이브 데이터 초기화")]
+        public static void ResetSaveDataKoreanMenu()
+        {
+            ResetSaveDataInternal();
+        }
+
+        private static void ResetSaveDataInternal()
+        {
+            string savePath = SaveSystem.GetDefaultSaveFilePath();
+            bool deleted = false;
+            if (File.Exists(savePath))
+            {
+                File.Delete(savePath);
+                deleted = true;
+            }
+
+            if (Application.isPlaying && SaveSystem.Instance != null)
+            {
+                SaveSystem.Instance.ResetSaveAndGame();
+            }
+
+            Debug.Log(deleted
+                ? $"[세이브 초기화] 저장 파일을 삭제했습니다: {savePath}"
+                : $"[세이브 초기화] 삭제할 저장 파일이 없습니다. ({savePath})");
+        }
+
         private static void BuildSceneInternal()
         {
             Sprite uiSquareSprite = EnsureUiSquareSprite();
@@ -107,6 +139,7 @@ namespace JellyMine.Editor
 
             WindowController windowController = CreateManager<WindowController>("창제어매니저", managersRoot.transform);
             GameManager gameManager = CreateManager<GameManager>("게임매니저", managersRoot.transform);
+            CollectionBuffManager collectionBuffManager = CreateManager<CollectionBuffManager>("보유버프매니저", managersRoot.transform);
             MarketManager marketManager = CreateManager<MarketManager>("시세매니저", managersRoot.transform);
             SaveSystem saveSystem = CreateManager<SaveSystem>("저장시스템", managersRoot.transform);
             GridManager gridManager = CreateManager<GridManager>("그리드매니저", managersRoot.transform);
@@ -152,6 +185,7 @@ namespace JellyMine.Editor
 
             MarketPopupUI marketPopupUI = CreateMinimalHudCanvas(
                 gameManager,
+                collectionBuffManager,
                 marketManager,
                 windowController,
                 productivityManager,
@@ -933,6 +967,7 @@ namespace JellyMine.Editor
 
         private static MarketPopupUI CreateMinimalHudCanvas(
             GameManager gameManager,
+            CollectionBuffManager collectionBuffManager,
             MarketManager marketManager,
             WindowController windowController,
             ProductivityManager productivityManager,
@@ -1169,6 +1204,7 @@ namespace JellyMine.Editor
                 canvasObj.transform,
                 shopPopupUI,
                 gameManager,
+                collectionBuffManager,
                 uiSquareSprite,
                 defaultFont);
 
@@ -1354,6 +1390,7 @@ namespace JellyMine.Editor
             Transform canvasTransform,
             ShopPopupUI shopPopupUI,
             GameManager gameManager,
+            CollectionBuffManager collectionBuffManager,
             Sprite uiSquareSprite,
             Font defaultFont)
         {
@@ -1367,7 +1404,7 @@ namespace JellyMine.Editor
             popupRect.anchorMax = new Vector2(0.5f, 0f);
             popupRect.pivot = new Vector2(0.5f, 0f);
             popupRect.anchoredPosition = new Vector2(0f, 96f);
-            popupRect.sizeDelta = new Vector2(404f, 264f);
+            popupRect.sizeDelta = new Vector2(404f, 282f);
 
             // 헤더 (높이 32px)
             GameObject headerObj = CreateUiPanel(
@@ -1431,7 +1468,35 @@ namespace JellyMine.Editor
             closeRect.anchoredPosition = new Vector2(-6f, 0f);
             closeRect.sizeDelta = new Vector2(46f, 22f);
 
-            // 5개 탭 버튼 줄 (y: -36, 높이 26px, 각 76px x 5 + 간격 3px)
+            // 보유 효과(영구 도감 버프) 표시 줄 (y: -33, 높이 18px)
+            GameObject buffBarObj = CreateUiPanel(
+                "보유버프표시줄",
+                popupPanel.transform,
+                uiSquareSprite,
+                new Color(0.14f, 0.21f, 0.22f, 0.95f));
+            RectTransform buffBarRect = buffBarObj.GetComponent<RectTransform>();
+            buffBarRect.anchorMin = new Vector2(0f, 1f);
+            buffBarRect.anchorMax = new Vector2(1f, 1f);
+            buffBarRect.pivot = new Vector2(0.5f, 1f);
+            buffBarRect.anchoredPosition = new Vector2(0f, -33f);
+            buffBarRect.sizeDelta = new Vector2(-12f, 18f);
+
+            Text collectionBuffText = CreateUiText(
+                "보유버프글자",
+                buffBarObj.transform,
+                defaultFont,
+                "보유 버프: 채굴 속도 +0% (0종)",
+                10,
+                FontStyle.Bold,
+                TextAnchor.MiddleCenter,
+                new Color(0.56f, 0.96f, 0.74f, 1f));
+            RectTransform cbRect = collectionBuffText.GetComponent<RectTransform>();
+            cbRect.anchorMin = Vector2.zero;
+            cbRect.anchorMax = Vector2.one;
+            cbRect.offsetMin = Vector2.zero;
+            cbRect.offsetMax = Vector2.zero;
+
+            // 5개 탭 버튼 줄 (y: -54, 높이 26px, 각 76px x 5 + 간격 3px)
             Button catsTabBtn = CreateUiButton(
                 "탭_고양이채용",
                 popupPanel.transform,
@@ -1442,7 +1507,7 @@ namespace JellyMine.Editor
                 new Color(0.90f, 0.62f, 0.22f, 1f),
                 out _,
                 out Image catsTabImg);
-            SetTopLeftRect(catsTabBtn.GetComponent<RectTransform>(), 6f, -36f, 76f, 26f);
+            SetTopLeftRect(catsTabBtn.GetComponent<RectTransform>(), 6f, -54f, 76f, 26f);
 
             Button decosTabBtn = CreateUiButton(
                 "탭_기능성데코",
@@ -1454,7 +1519,7 @@ namespace JellyMine.Editor
                 new Color(0.24f, 0.23f, 0.34f, 1f),
                 out _,
                 out Image decosTabImg);
-            SetTopLeftRect(decosTabBtn.GetComponent<RectTransform>(), 85f, -36f, 76f, 26f);
+            SetTopLeftRect(decosTabBtn.GetComponent<RectTransform>(), 85f, -54f, 76f, 26f);
 
             Button pickaxeTabBtn = CreateUiButton(
                 "탭_곡괭이강화",
@@ -1466,7 +1531,7 @@ namespace JellyMine.Editor
                 new Color(0.24f, 0.23f, 0.34f, 1f),
                 out _,
                 out Image pickaxeTabImg);
-            SetTopLeftRect(pickaxeTabBtn.GetComponent<RectTransform>(), 164f, -36f, 76f, 26f);
+            SetTopLeftRect(pickaxeTabBtn.GetComponent<RectTransform>(), 164f, -54f, 76f, 26f);
 
             Button themesTabBtn = CreateUiButton(
                 "탭_섬테마",
@@ -1478,7 +1543,7 @@ namespace JellyMine.Editor
                 new Color(0.24f, 0.23f, 0.34f, 1f),
                 out _,
                 out Image themesTabImg);
-            SetTopLeftRect(themesTabBtn.GetComponent<RectTransform>(), 243f, -36f, 76f, 26f);
+            SetTopLeftRect(themesTabBtn.GetComponent<RectTransform>(), 243f, -54f, 76f, 26f);
 
             Button panelsTabBtn = CreateUiButton(
                 "탭_패널",
@@ -1490,7 +1555,7 @@ namespace JellyMine.Editor
                 new Color(0.24f, 0.23f, 0.34f, 1f),
                 out _,
                 out Image panelsTabImg);
-            SetTopLeftRect(panelsTabBtn.GetComponent<RectTransform>(), 322f, -36f, 76f, 26f);
+            SetTopLeftRect(panelsTabBtn.GetComponent<RectTransform>(), 322f, -54f, 76f, 26f);
 
             // 탭 콘텐츠 영역 (5종)
             GameObject catsTabPanel = CreateTabContainer("패널_고양이채용", popupPanel.transform);
@@ -1501,8 +1566,10 @@ namespace JellyMine.Editor
 
             SerializedObject shopSo = new SerializedObject(shopPopupUI);
             shopSo.FindProperty("gameManager").objectReferenceValue = gameManager;
+            shopSo.FindProperty("collectionBuffManager").objectReferenceValue = collectionBuffManager;
             shopSo.FindProperty("popupPanel").objectReferenceValue = popupPanel;
             shopSo.FindProperty("goldHeaderText").objectReferenceValue = goldHeaderText;
+            shopSo.FindProperty("collectionBuffText").objectReferenceValue = collectionBuffText;
             shopSo.FindProperty("closeButton").objectReferenceValue = closeBtn;
             shopSo.FindProperty("catsTabButton").objectReferenceValue = catsTabBtn;
             shopSo.FindProperty("catsTabButtonImage").objectReferenceValue = catsTabImg;
@@ -1927,7 +1994,7 @@ namespace JellyMine.Editor
             rect.anchorMin = new Vector2(0f, 0f);
             rect.anchorMax = new Vector2(1f, 1f);
             rect.offsetMin = new Vector2(0f, 6f);
-            rect.offsetMax = new Vector2(0f, -66f);
+            rect.offsetMax = new Vector2(0f, -84f);
             return obj;
         }
 

@@ -66,8 +66,10 @@ namespace JellyMine.UI
 
         [Header("연결 참조")]
         [SerializeField] private GameManager gameManager;
+        [SerializeField] private CollectionBuffManager collectionBuffManager;
         [SerializeField] private GameObject popupPanel;
         [SerializeField] private Text goldHeaderText;
+        [SerializeField] private Text collectionBuffText;
         [SerializeField] private Button closeButton;
 
         [Header("탭 버튼 및 패널 (5종)")]
@@ -217,6 +219,11 @@ namespace JellyMine.UI
             {
                 gameManager = GameManager.Instance;
             }
+
+            if (collectionBuffManager == null)
+            {
+                collectionBuffManager = CollectionBuffManager.Instance;
+            }
         }
 
         private void BindButtons()
@@ -337,6 +344,11 @@ namespace JellyMine.UI
                 gameManager.OnGoldChanged += HandleGoldChanged;
                 gameManager.OnProgressionChanged += RefreshUI;
             }
+
+            if (collectionBuffManager != null)
+            {
+                collectionBuffManager.OnCollectionBuffChanged += RefreshUI;
+            }
         }
 
         private void UnsubscribeEvents()
@@ -345,6 +357,11 @@ namespace JellyMine.UI
             {
                 gameManager.OnGoldChanged -= HandleGoldChanged;
                 gameManager.OnProgressionChanged -= RefreshUI;
+            }
+
+            if (collectionBuffManager != null)
+            {
+                collectionBuffManager.OnCollectionBuffChanged -= RefreshUI;
             }
         }
 
@@ -482,6 +499,13 @@ namespace JellyMine.UI
             if (goldHeaderText != null)
             {
                 goldHeaderText.text = $"보유 {gold:N0}G";
+            }
+
+            if (collectionBuffText != null)
+            {
+                collectionBuffText.text = collectionBuffManager != null
+                    ? collectionBuffManager.GetBuffSummaryText()
+                    : "보유 버프: 채굴 속도 +0% (0종)";
             }
 
             RefreshCatsTab(gold);

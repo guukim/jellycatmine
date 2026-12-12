@@ -581,7 +581,9 @@ namespace JellyMine.Cat
 
         private void UpdateMoveToDeco()
         {
-            if (_targetDecoCell == null || _targetDecoCell.CurrentDeco == null)
+            if (_targetDecoCell == null ||
+                _targetDecoCell.CurrentDeco == null ||
+                !_targetDecoCell.CurrentDeco.IsPrimaryFunctionalInstance)
             {
                 ReleaseDecoCell();
                 CurrentState = CatState.Idle;
@@ -597,16 +599,17 @@ namespace JellyMine.Cat
             ResetVisualTransform();
             _animTimer = 0f;
 
-            DecoType decoType = _targetDecoCell.CurrentDeco.Type;
-            switch (decoType)
+            // 비주얼 스킨이 아닌 기능 타입(FunctionType) 기준으로 상호작용 실행
+            DecoFunctionType funcType = _targetDecoCell.CurrentDeco.FunctionType;
+            switch (funcType)
             {
-                case DecoType.CatnipCushion:
+                case DecoFunctionType.Cushion:
                     _routineTimer = cushionSleepDuration;
                     CurrentState = CatState.Sleep;
                     ShowBubble("Zzz", new Color(0.62f, 0.96f, 0.74f, 1f));
                     break;
 
-                case DecoType.PuddingTrampoline:
+                case DecoFunctionType.Trampoline:
                     _routineTimer = trampolinePlayDuration;
                     _bounceOriginPos = targetPos;
                     _lastBounceCycle = -1;
@@ -614,7 +617,7 @@ namespace JellyMine.Cat
                     ShowBubble("보잉~", new Color(1.0f, 0.88f, 0.30f, 1f));
                     break;
 
-                case DecoType.SnackBowl:
+                case DecoFunctionType.Bowl:
                     _routineTimer = snackEatDuration;
                     CurrentState = CatState.EatingSnack;
                     ShowBubble("냠냠", new Color(1.0f, 0.76f, 0.56f, 1f));
@@ -859,12 +862,13 @@ namespace JellyMine.Cat
         private float GetEffectiveMiningMultiplier()
         {
             float pickaxeMult = gameManager != null ? gameManager.PickaxeMiningMultiplier : 1.0f;
+            float collectionMult = CollectionBuffManager.Instance != null ? CollectionBuffManager.Instance.MiningSpeedMultiplier : 1.0f;
             float feverMult = ProductivityManager.Instance != null ? ProductivityManager.Instance.MiningSpeedMultiplier : 1.0f;
             float personalityMult = catType == CatType.Black ? 0.8f : 1.0f;
             float calicoMult = _calicoBuffTimer > 0f ? 2.0f : 1.0f;
             float catnipMult = _catnipBuffTimer > 0f ? 1.5f : 1.0f;
 
-            return pickaxeMult * feverMult * personalityMult * calicoMult * catnipMult;
+            return pickaxeMult * collectionMult * feverMult * personalityMult * calicoMult * catnipMult;
         }
 
         private void UpdateSlacking()

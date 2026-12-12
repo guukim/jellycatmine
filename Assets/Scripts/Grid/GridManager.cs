@@ -287,13 +287,16 @@ namespace JellyMine.Grid
                 return false;
             }
 
+            // 기능 타입(Trampoline, Cushion, Bowl)별로 활성 대표 1개만 상호작용 대상이 됩니다.
             List<GridCell> available = new List<GridCell>();
             for (int y = 0; y < rows; y++)
             {
                 for (int x = 0; x < columns; x++)
                 {
                     GridCell cell = _cells[x, y];
-                    if (cell.CurrentDeco != null && !cell.isDecoOccupied)
+                    if (cell.CurrentDeco != null &&
+                        cell.CurrentDeco.IsPrimaryFunctionalInstance &&
+                        !cell.isDecoOccupied)
                     {
                         available.Add(cell);
                     }
@@ -370,7 +373,58 @@ namespace JellyMine.Grid
             return count;
         }
 
+        public int GetPlacedDecoCountByFunction(DecoFunctionType funcType)
+        {
+            if (_cells == null)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            for (int y = 0; y < rows; y++)
+            {
+                for (int x = 0; x < columns; x++)
+                {
+                    if (_cells[x, y].CurrentDeco != null && _cells[x, y].CurrentDeco.FunctionType == funcType)
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            return count;
+        }
+
+        public bool HasPlacedSkin(string skinId)
+        {
+            if (_cells == null || string.IsNullOrEmpty(skinId))
+            {
+                return false;
+            }
+
+            for (int y = 0; y < rows; y++)
+            {
+                for (int x = 0; x < columns; x++)
+                {
+                    if (_cells[x, y].CurrentDeco != null && _cells[x, y].CurrentDeco.SkinId == skinId)
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
         public bool TryPlaceDeco(int x, int y, DecoType type)
+        {
+            string activeSkinId = GameManager.Instance != null
+                ? GameManager.Instance.GetActiveSkinForFunction(DecoCatalog.GetFunctionType(type))
+                : DecoCatalog.GetDefaultSkinId(type);
+            return TryPlaceDeco(x, y, type, activeSkinId);
+        }
+
+        public bool TryPlaceDeco(int x, int y, DecoType type, string skinId)
         {
             GridCell cell = GetCell(x, y);
             if (cell == null || !cell.CanPlaceDeco)
@@ -378,26 +432,54 @@ namespace JellyMine.Grid
                 return false;
             }
 
-            // 기능성 데코는 종류별 최대 1개만 배치 가능
-            if (GetPlacedDecoCount(type) >= 1)
+            string resolvedSkinId = DecoCatalog.ResolveSkinId(skinId, type);
+            if (HasPlacedSkin(resolvedSkinId))
             {
                 return false;
             }
 
             EnsureRoots();
 
+            DecoFunctionType funcType = DecoCatalog.GetFunctionType(resolvedSkinId, type);
             GameObject decoObj = new GameObject($"데코_{ShopCatalog.GetDecoShortName(type)}_{x}_{y}");
             decoObj.transform.SetParent(decosRoot, false);
             decoObj.transform.position = cell.WorldPosition + new Vector3(0f, decoHeightOffset, 0f);
 
             DecoObject deco = decoObj.AddComponent<DecoObject>();
-            Sprite sprite = ResolveDecoSprite(type);
+            Sprite sprite = ResolveDecoSprite(resolvedSkinId, type);
             int sortingOrder = GetIsoSortingOrder(x, y, 1);
-            deco.Initialize(type, cell, sprite, sortingOrder, decoSpriteScale);
+            deco.Initialize(type, resolvedSkinId, funcType, cell, sprite, sortingOrder, decoSpriteScale);
 
             cell.CurrentDeco = deco;
             cell.isDecoOccupied = false;
+
+            RefreshActiveFunctionalDecos();
             return true;
+        }
+
+        // 같은 기능 타입의 가구/스킨이 여러 개 배치되어도 기능 타입별 1개에만 활성 효과 부여 (나머지는 순수 장식)
+        public void RefreshActiveFunctionalDecos()
+        {
+            if (_cells == null)
+            {
+                return;
+            }
+
+            HashSet<DecoFunctionType> claimedFunctions = new HashSet<DecoFunctionType>();
+            for (int y = 0; y < rows; y++)
+            {
+                for (int x = 0; x < columns; x++)
+                {
+                    DecoObject deco = _cells[x, y].CurrentDeco;
+                    if (deco == null)
+                    {
+                        continue;
+                    }
+
+                    bool isPrimary = claimedFunctions.Add(deco.FunctionType);
+                    deco.IsPrimaryFunctionalInstance = isPrimary;
+                }
+            }
         }
 
         public bool TryRemoveDeco(int x, int y, out DecoType removedType)
@@ -412,6 +494,7 @@ namespace JellyMine.Grid
             removedType = cell.CurrentDeco.Type;
             Destroy(cell.CurrentDeco.gameObject);
             cell.ClearDeco();
+            RefreshActiveFunctionalDecos();
             return true;
         }
 
@@ -430,7 +513,7 @@ namespace JellyMine.Grid
                     GridCell cell = _cells[x, y];
                     if (cell.CurrentDeco != null)
                     {
-                        list.Add(new PlacedDecoRecord(x, y, cell.CurrentDeco.Type));
+                        list.Add(new PlacedDecoRecord(x, y, cell.CurrentDeco.Type, cell.CurrentDeco.SkinId));
                     }
                 }
             }
@@ -470,8 +553,10 @@ namespace JellyMine.Grid
             for (int i = 0; i < records.Count; i++)
             {
                 PlacedDecoRecord rec = records[i];
-                TryPlaceDeco(rec.x, rec.y, rec.decoType);
+                TryPlaceDeco(rec.x, rec.y, rec.decoType, rec.skinId);
             }
+
+            RefreshActiveFunctionalDecos();
         }
 
         public bool TryRegisterCat(CatAgent cat)
@@ -777,9 +862,22 @@ namespace JellyMine.Grid
             }
         }
 
-        private Sprite ResolveDecoSprite(DecoType type)
+        private Sprite ResolveDecoSprite(string skinId, DecoType fallbackType)
         {
-            switch (type)
+            DecoSkinDefinition def = DecoCatalog.GetBySkinId(skinId);
+            string spriteKey = def != null ? def.SpriteKey : string.Empty;
+
+            switch (spriteKey)
+            {
+                case "pudding_trampoline":
+                    return puddingTrampolineSprite != null ? puddingTrampolineSprite : GetFallbackSprite();
+                case "catnip_cushion":
+                    return catnipCushionSprite != null ? catnipCushionSprite : GetFallbackSprite();
+                case "snack_bowl":
+                    return snackBowlSprite != null ? snackBowlSprite : GetFallbackSprite();
+            }
+
+            switch (fallbackType)
             {
                 case DecoType.PuddingTrampoline:
                     return puddingTrampolineSprite != null ? puddingTrampolineSprite : GetFallbackSprite();

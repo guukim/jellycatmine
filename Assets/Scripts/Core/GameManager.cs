@@ -16,6 +16,8 @@ namespace JellyMine.Core
 
         private readonly Dictionary<JellyType, int> _inventory = new Dictionary<JellyType, int>();
         private readonly Dictionary<DecoType, int> _decoInventory = new Dictionary<DecoType, int>();
+        private readonly HashSet<string> _ownedDecoIds = new HashSet<string>();
+        private readonly Dictionary<DecoFunctionType, string> _activeFunctionSkins = new Dictionary<DecoFunctionType, string>();
         private readonly List<CatType> _ownedCats = new List<CatType>();
         private readonly HashSet<IslandThemeType> _ownedThemes = new HashSet<IslandThemeType>();
         private readonly HashSet<PanelType> _ownedPanels = new HashSet<PanelType>();
@@ -73,6 +75,14 @@ namespace JellyMine.Core
                 }
             }
 
+            foreach (DecoFunctionType funcType in Enum.GetValues(typeof(DecoFunctionType)))
+            {
+                if (!_activeFunctionSkins.ContainsKey(funcType))
+                {
+                    _activeFunctionSkins[funcType] = DecoCatalog.GetDefaultForFunction(funcType).SkinId;
+                }
+            }
+
             if (_ownedCats.Count == 0)
             {
                 _ownedCats.Add(CatType.Cheese);
@@ -112,7 +122,50 @@ namespace JellyMine.Core
 
         public bool HasOwnedDeco(DecoType type)
         {
-            return GetTotalOwnedDecoCount(type) >= 1;
+            string defaultSkinId = DecoCatalog.GetDefaultSkinId(type);
+            return _ownedDecoIds.Contains(defaultSkinId) || GetTotalOwnedDecoCount(type) >= 1;
+        }
+
+        public bool HasOwnedDecoSkin(string skinId)
+        {
+            return !string.IsNullOrEmpty(skinId) && _ownedDecoIds.Contains(skinId);
+        }
+
+        public List<string> GetOwnedDecoIdsCopy()
+        {
+            return new List<string>(_ownedDecoIds);
+        }
+
+        public string GetActiveSkinForFunction(DecoFunctionType funcType)
+        {
+            InitializeDefaults();
+            return _activeFunctionSkins.TryGetValue(funcType, out string skinId) && !string.IsNullOrEmpty(skinId)
+                ? skinId
+                : DecoCatalog.GetDefaultForFunction(funcType).SkinId;
+        }
+
+        public void SetActiveSkinForFunction(DecoFunctionType funcType, string skinId)
+        {
+            DecoSkinDefinition def = DecoCatalog.GetBySkinId(skinId);
+            if (def == null || def.FunctionType != funcType)
+            {
+                return;
+            }
+
+            _activeFunctionSkins[funcType] = def.SkinId;
+            OnProgressionChanged?.Invoke();
+        }
+
+        public List<ActiveFunctionSkinRecord> GetActiveFunctionSkinRecords()
+        {
+            InitializeDefaults();
+            List<ActiveFunctionSkinRecord> list = new List<ActiveFunctionSkinRecord>();
+            foreach (KeyValuePair<DecoFunctionType, string> pair in _activeFunctionSkins)
+            {
+                list.Add(new ActiveFunctionSkinRecord(pair.Key, pair.Value));
+            }
+
+            return list;
         }
 
         public bool IsThemeOwned(IslandThemeType theme)
@@ -232,7 +285,11 @@ namespace JellyMine.Core
             }
 
             _decoInventory[type] = 1;
-            Debug.Log($"[상점] '{ShopCatalog.GetDecoName(type)}' 구매 완료!");
+            string skinId = DecoCatalog.GetDefaultSkinId(type);
+            _ownedDecoIds.Add(skinId);
+            _activeFunctionSkins[DecoCatalog.GetFunctionType(type)] = skinId;
+            RegisterCollectionItem(skinId);
+            Debug.Log($"[상점] '{ShopCatalog.GetDecoName(type)}' 구매 완료! (영구 보유 버프 적용)");
             OnProgressionChanged?.Invoke();
             return true;
         }
@@ -251,6 +308,10 @@ namespace JellyMine.Core
                 }
 
                 _ownedThemes.Add(theme);
+                if (theme != IslandThemeType.SpringCherry)
+                {
+                    RegisterCollectionItem(DecoCatalog.GetThemeCollectionId(theme));
+                }
                 Debug.Log($"[상점] '{ShopCatalog.GetThemeName(theme)}' 섬 테마를 구매했습니다!");
             }
 
@@ -286,9 +347,18 @@ namespace JellyMine.Core
             }
 
             _ownedPanels.Add(panel);
-            Debug.Log($"[상점] '{ShopCatalog.GetPanelName(panel)}' 패널 구매 완료!");
+            RegisterCollectionItem(DecoCatalog.GetPanelCollectionId(panel));
+            Debug.Log($"[상점] '{ShopCatalog.GetPanelName(panel)}' 패널 구매 완료! (영구 보유 버프 적용)");
             OnProgressionChanged?.Invoke();
             return true;
+        }
+
+        private static void RegisterCollectionItem(string itemId)
+        {
+            if (CollectionBuffManager.Instance != null)
+            {
+                CollectionBuffManager.Instance.RegisterOwnedItem(itemId);
+            }
         }
 
         public bool ToggleLeftPanel(PanelType panel)
@@ -476,7 +546,10 @@ namespace JellyMine.Core
             IslandThemeType savedActiveTheme = IslandThemeType.SpringCherry,
             List<PanelType> savedOwnedPanels = null,
             PanelType savedLeftPanel = PanelType.None,
-            PanelType savedRightPanel = PanelType.None)
+            PanelType savedRightPanel = PanelType.None,
+            List<string> savedOwnedDecoIds = null,
+            List<ActiveFunctionSkinRecord> savedActiveSkins = null,
+            List<string> savedCollectionIds = null)
         {
             InitializeDefaults();
 
@@ -490,6 +563,39 @@ namespace JellyMine.Core
             _decoInventory[DecoType.PuddingTrampoline] = Mathf.Clamp(savedPuddingCount, 0, 1);
             _decoInventory[DecoType.CatnipCushion] = Mathf.Clamp(savedCatnipCount, 0, 1);
             _decoInventory[DecoType.SnackBowl] = Mathf.Clamp(savedSnackBowlCount, 0, 1);
+
+            _ownedDecoIds.Clear();
+            if (savedOwnedDecoIds != null)
+            {
+                for (int i = 0; i < savedOwnedDecoIds.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(savedOwnedDecoIds[i]))
+                    {
+                        _ownedDecoIds.Add(savedOwnedDecoIds[i]);
+                    }
+                }
+            }
+
+            if (_decoInventory[DecoType.PuddingTrampoline] > 0) _ownedDecoIds.Add(DecoCatalog.SkinIdPuddingTrampoline);
+            if (_decoInventory[DecoType.CatnipCushion] > 0) _ownedDecoIds.Add(DecoCatalog.SkinIdCatnipCushion);
+            if (_decoInventory[DecoType.SnackBowl] > 0) _ownedDecoIds.Add(DecoCatalog.SkinIdSnackBowl);
+
+            foreach (DecoFunctionType funcType in Enum.GetValues(typeof(DecoFunctionType)))
+            {
+                _activeFunctionSkins[funcType] = DecoCatalog.GetDefaultForFunction(funcType).SkinId;
+            }
+
+            if (savedActiveSkins != null)
+            {
+                for (int i = 0; i < savedActiveSkins.Count; i++)
+                {
+                    ActiveFunctionSkinRecord rec = savedActiveSkins[i];
+                    if (DecoCatalog.GetBySkinId(rec.skinId) != null)
+                    {
+                        _activeFunctionSkins[rec.functionType] = rec.skinId;
+                    }
+                }
+            }
 
             _ownedCats.Clear();
             if (savedOwnedCats != null && savedOwnedCats.Count > 0)
@@ -542,6 +648,7 @@ namespace JellyMine.Core
             }
 
             ApplyPanelsVisual();
+            RebuildCollectionBuffs(savedCollectionIds);
 
             OnGoldChanged?.Invoke(gold);
             OnInventoryChanged?.Invoke(JellyType.Strawberry, _inventory[JellyType.Strawberry]);
@@ -558,6 +665,13 @@ namespace JellyMine.Core
                 return;
             }
 
+            List<PlacedDecoRecord> placedRecords = GridManager.Instance.GetPlacedDecoRecords();
+            for (int i = 0; i < placedRecords.Count; i++)
+            {
+                string skinId = DecoCatalog.ResolveSkinId(placedRecords[i].skinId, placedRecords[i].decoType);
+                _ownedDecoIds.Add(skinId);
+            }
+
             DecoType[] types = ShopCatalog.AllDecoTypes;
             for (int i = 0; i < types.Length; i++)
             {
@@ -566,11 +680,60 @@ namespace JellyMine.Core
                 _decoInventory[type] = Mathf.Clamp(_decoInventory[type], 0, Mathf.Max(0, 1 - placed));
             }
 
+            RebuildCollectionBuffs(null);
             OnProgressionChanged?.Invoke();
+        }
+
+        private void RebuildCollectionBuffs(List<string> extraSavedIds)
+        {
+            if (CollectionBuffManager.Instance == null)
+            {
+                return;
+            }
+
+            HashSet<string> merged = new HashSet<string>();
+            if (extraSavedIds != null)
+            {
+                for (int i = 0; i < extraSavedIds.Count; i++)
+                {
+                    if (!string.IsNullOrEmpty(extraSavedIds[i]))
+                    {
+                        merged.Add(extraSavedIds[i]);
+                    }
+                }
+            }
+
+            foreach (string decoId in _ownedDecoIds)
+            {
+                merged.Add(decoId);
+            }
+
+            foreach (IslandThemeType theme in _ownedThemes)
+            {
+                if (theme != IslandThemeType.SpringCherry)
+                {
+                    merged.Add(DecoCatalog.GetThemeCollectionId(theme));
+                }
+            }
+
+            foreach (PanelType panel in _ownedPanels)
+            {
+                if (panel != PanelType.None)
+                {
+                    merged.Add(DecoCatalog.GetPanelCollectionId(panel));
+                }
+            }
+
+            CollectionBuffManager.Instance.LoadOwnedItems(merged);
         }
 
         public void ResetState()
         {
+            if (CollectionBuffManager.Instance != null)
+            {
+                CollectionBuffManager.Instance.ResetCollection();
+            }
+
             LoadState(
                 0L,
                 0,
@@ -586,7 +749,10 @@ namespace JellyMine.Core
                 IslandThemeType.SpringCherry,
                 new List<PanelType>(),
                 PanelType.None,
-                PanelType.None);
+                PanelType.None,
+                new List<string>(),
+                new List<ActiveFunctionSkinRecord>(),
+                new List<string>());
         }
     }
 }

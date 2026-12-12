@@ -42,6 +42,11 @@ namespace JellyMine.Core
         public List<int> ownedPanels = new List<int>();
         public int leftPanel;
         public int rightPanel;
+
+        // 보유 효과 도감 & 기능별 활성 스킨
+        public List<string> ownedDecoIds = new List<string>();
+        public List<string> ownedCollectionIds = new List<string>();
+        public List<ActiveFunctionSkinRecord> activeFunctionSkins = new List<ActiveFunctionSkinRecord>();
     }
 
     [DefaultExecutionOrder(-50)]
@@ -49,7 +54,7 @@ namespace JellyMine.Core
     {
         public static SaveSystem Instance { get; private set; }
 
-        private const string SaveFileName = "jellymine_save.json";
+        public const string SaveFileName = "jellymine_save.json";
 
         [Header("연결 참조")]
         [SerializeField] private GameManager gameManager;
@@ -59,7 +64,12 @@ namespace JellyMine.Core
         private bool _isResetting;
         private bool _isLoading;
 
-        public string SaveFilePath => Path.Combine(Application.persistentDataPath, SaveFileName);
+        public static string GetDefaultSaveFilePath()
+        {
+            return Path.Combine(Application.persistentDataPath, SaveFileName);
+        }
+
+        public string SaveFilePath => GetDefaultSaveFilePath();
 
         private void Awake()
         {
@@ -203,6 +213,10 @@ namespace JellyMine.Core
                     ? gridManager.GetPlacedDecoRecords()
                     : new List<PlacedDecoRecord>();
 
+                List<string> ownedCollectionIds = CollectionBuffManager.Instance != null
+                    ? CollectionBuffManager.Instance.GetOwnedItemIdsCopy()
+                    : new List<string>();
+
                 JellyMineSaveData data = new JellyMineSaveData
                 {
                     gold = gameManager.Gold,
@@ -227,14 +241,17 @@ namespace JellyMine.Core
                     activeTheme = (int)gameManager.ActiveTheme,
                     ownedPanels = ownedPanelInts,
                     leftPanel = (int)gameManager.LeftPanel,
-                    rightPanel = (int)gameManager.RightPanel
+                    rightPanel = (int)gameManager.RightPanel,
+                    ownedDecoIds = gameManager.GetOwnedDecoIdsCopy(),
+                    ownedCollectionIds = ownedCollectionIds,
+                    activeFunctionSkins = gameManager.GetActiveFunctionSkinRecords()
                 };
 
                 string json = JsonUtility.ToJson(data, true);
                 File.WriteAllText(SaveFilePath, json);
                 Debug.Log(
                     $"[저장시스템] 저장 완료 (고양이 {ownedCatInts.Count}마리, 곡괭이 Lv.{data.pickaxeLevel}, " +
-                    $"테마 {gameManager.ActiveTheme}, 패널 좌:{gameManager.LeftPanel}/우:{gameManager.RightPanel})");
+                    $"보유버프 {ownedCollectionIds.Count}종, 테마 {gameManager.ActiveTheme}, 패널 좌:{gameManager.LeftPanel}/우:{gameManager.RightPanel})");
             }
             catch (Exception ex)
             {
@@ -338,7 +355,10 @@ namespace JellyMine.Core
                         activeTheme,
                         loadedPanels,
                         leftPanel,
-                        rightPanel);
+                        rightPanel,
+                        data.ownedDecoIds,
+                        data.activeFunctionSkins,
+                        data.ownedCollectionIds);
                 }
 
                 if (marketManager != null)
@@ -366,7 +386,8 @@ namespace JellyMine.Core
 
                 Debug.Log(
                     $"[저장시스템] 저장 데이터 불러오기 완료! " +
-                    $"(골드: {data.gold:N0}, 고양이: {loadedCats.Count}마리, 테마: {activeTheme}, 패널 좌:{leftPanel}/우:{rightPanel})");
+                    $"(골드: {data.gold:N0}, 고양이: {loadedCats.Count}마리, 테마: {activeTheme}, " +
+                    $"패널 좌:{leftPanel}/우:{rightPanel}, 보유버프: {(CollectionBuffManager.Instance != null ? CollectionBuffManager.Instance.OwnedItemCount : 0)}종)");
                 return true;
             }
             catch (Exception ex)
@@ -401,9 +422,24 @@ namespace JellyMine.Core
                     gridManager.ClearAllDecos();
                 }
 
+                if (CollectionBuffManager.Instance != null)
+                {
+                    CollectionBuffManager.Instance.ResetCollection();
+                }
+
                 if (gameManager != null)
                 {
                     gameManager.ResetState();
+                }
+
+                if (IslandThemeManager.Instance != null)
+                {
+                    IslandThemeManager.Instance.ApplyTheme(IslandThemeType.SpringCherry);
+                }
+
+                if (PanelDecorController.Instance != null)
+                {
+                    PanelDecorController.Instance.ApplyPanels(PanelType.None, PanelType.None);
                 }
 
                 if (marketManager != null)
@@ -416,7 +452,7 @@ namespace JellyMine.Core
                     gridManager.SyncCatsWithOwnedList(gameManager.OwnedCats);
                 }
 
-                Debug.Log("[저장시스템] [F4] 저장 파일을 삭제하고 게임을 초기화했습니다.");
+                Debug.Log("[저장시스템] [F4] 저장 파일 삭제 및 모든 상태(골드·젤리·고양이·데코·보유버프·테마·패널) 완전 초기화 완료!");
             }
             catch (Exception ex)
             {
