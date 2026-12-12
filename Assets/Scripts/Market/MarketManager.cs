@@ -29,6 +29,9 @@ namespace JellyMine.Market
     {
         public static MarketManager Instance { get; private set; }
 
+        public const int MaxHistoryCount = 5;
+        private const string HourKeyFormat = "yyyy-MM-dd-HH";
+
         [Header("시세 설정")]
         [SerializeField] private float minMultiplier = 0.5f;
         [SerializeField] private float maxMultiplier = 2.0f;
@@ -43,12 +46,17 @@ namespace JellyMine.Market
         private readonly Dictionary<JellyType, float> _currentMultipliers = new Dictionary<JellyType, float>();
         private readonly Dictionary<JellyType, float> _previousMultipliers = new Dictionary<JellyType, float>();
         private readonly Dictionary<JellyType, PriceTrend> _trends = new Dictionary<JellyType, PriceTrend>();
+        private readonly Dictionary<JellyType, List<float>> _history = new Dictionary<JellyType, List<float>>();
 
         private float _checkTimer;
         private DateTime _lastCheckedHourBucket;
         private bool _hasManualTruckOverride;
+        private bool _isLoadedFromSave;
+
+        public string LastRefreshHourKey { get; private set; } = string.Empty;
 
         public event Action OnMarketUpdated;
+        public event Action OnMarketRefreshed;
         public event Action<bool> OnTruckStateChanged;
 
         private void Awake()
@@ -66,9 +74,22 @@ namespace JellyMine.Market
         private void Start()
         {
             DateTime now = DateTime.Now;
+            string currentHourKey = FormatHourKey(now);
             _lastCheckedHourBucket = GetHourBucket(now);
 
-            RefreshMarketPrices(initial: true);
+            if (!_isLoadedFromSave)
+            {
+                RefreshMarketPrices(initial: true, notifyRefreshEvent: false);
+            }
+            else if (LastRefreshHourKey != currentHourKey)
+            {
+                RefreshMarketPrices(initial: false, notifyRefreshEvent: true);
+            }
+            else
+            {
+                OnMarketUpdated?.Invoke();
+            }
+
             UpdateTruckStateFromClock(now, forceNotify: true);
         }
 
@@ -101,6 +122,10 @@ namespace JellyMine.Market
                 _currentMultipliers[type] = 1.0f;
                 _previousMultipliers[type] = 1.0f;
                 _trends[type] = PriceTrend.Flat;
+                if (!_history.ContainsKey(type))
+                {
+                    _history[type] = new List<float>(MaxHistoryCount);
+                }
             }
         }
 
@@ -113,7 +138,7 @@ namespace JellyMine.Market
             {
                 _lastCheckedHourBucket = currentBucket;
                 _hasManualTruckOverride = false;
-                RefreshMarketPrices(initial: false);
+                RefreshMarketPrices(initial: false, notifyRefreshEvent: true);
             }
 
             if (!_hasManualTruckOverride)
@@ -135,10 +160,10 @@ namespace JellyMine.Market
 
         public void RefreshMarketPrices()
         {
-            RefreshMarketPrices(initial: false);
+            RefreshMarketPrices(initial: false, notifyRefreshEvent: true);
         }
 
-        private void RefreshMarketPrices(bool initial)
+        private void RefreshMarketPrices(bool initial, bool notifyRefreshEvent)
         {
             JellyType[] types = JellyMetadata.MarketTypes;
             float[] rolled = new float[types.Length];
@@ -168,31 +193,140 @@ namespace JellyMine.Market
 
                 _previousMultipliers[type] = prev;
                 _currentMultipliers[type] = next;
-
-                if (initial)
-                {
-                    _trends[type] = PriceTrend.Flat;
-                }
-                else if (next > prev + 0.005f)
-                {
-                    _trends[type] = PriceTrend.Up;
-                }
-                else if (next < prev - 0.005f)
-                {
-                    _trends[type] = PriceTrend.Down;
-                }
-                else
-                {
-                    _trends[type] = PriceTrend.Flat;
-                }
+                _trends[type] = CalculateTrend(prev, next, initial);
+                AppendHistory(type, next);
             }
 
+            LastRefreshHourKey = FormatHourKey(DateTime.Now);
             OnMarketUpdated?.Invoke();
+
+            if (notifyRefreshEvent)
+            {
+                OnMarketRefreshed?.Invoke();
+            }
+
             Debug.Log(
-                $"[시세매니저] 시세 갱신 완료 | " +
+                $"[시세매니저] 시세 갱신 완료 ({LastRefreshHourKey}) | " +
                 $"딸기: x{_currentMultipliers[JellyType.Strawberry]:F2}, " +
                 $"레몬: x{_currentMultipliers[JellyType.Lemon]:F2}, " +
                 $"포도: x{_currentMultipliers[JellyType.Grape]:F2}");
+        }
+
+        public void LoadMarketState(
+            string savedHourKey,
+            float strawberryMult,
+            float lemonMult,
+            float grapeMult,
+            List<float> strawberryHist,
+            List<float> lemonHist,
+            List<float> grapeHist)
+        {
+            InitializeQuotes();
+
+            LastRefreshHourKey = string.IsNullOrEmpty(savedHourKey)
+                ? FormatHourKey(DateTime.Now)
+                : savedHourKey;
+
+            ApplyLoadedJellyState(JellyType.Strawberry, strawberryMult, strawberryHist);
+            ApplyLoadedJellyState(JellyType.Lemon, lemonMult, lemonHist);
+            ApplyLoadedJellyState(JellyType.Grape, grapeMult, grapeHist);
+
+            _isLoadedFromSave = true;
+            OnMarketUpdated?.Invoke();
+        }
+
+        public void ResetMarketState()
+        {
+            InitializeQuotes();
+            JellyType[] types = JellyMetadata.MarketTypes;
+            for (int i = 0; i < types.Length; i++)
+            {
+                _history[types[i]].Clear();
+            }
+
+            _hasManualTruckOverride = false;
+            _isLoadedFromSave = false;
+            _lastCheckedHourBucket = GetHourBucket(DateTime.Now);
+
+            RefreshMarketPrices(initial: true, notifyRefreshEvent: false);
+            UpdateTruckStateFromClock(DateTime.Now, forceNotify: true);
+        }
+
+        private void ApplyLoadedJellyState(JellyType type, float savedMultiplier, List<float> savedHistory)
+        {
+            float clampedMult = savedMultiplier > 0f
+                ? RoundMultiplier(Mathf.Clamp(savedMultiplier, minMultiplier, maxMultiplier))
+                : 1.0f;
+
+            List<float> hist = _history[type];
+            hist.Clear();
+
+            if (savedHistory != null)
+            {
+                int start = Mathf.Max(0, savedHistory.Count - MaxHistoryCount);
+                for (int i = start; i < savedHistory.Count; i++)
+                {
+                    hist.Add(RoundMultiplier(Mathf.Clamp(savedHistory[i], minMultiplier, maxMultiplier)));
+                }
+            }
+
+            if (hist.Count == 0)
+            {
+                hist.Add(clampedMult);
+            }
+
+            _currentMultipliers[type] = clampedMult;
+            float prev = hist.Count >= 2 ? hist[hist.Count - 2] : clampedMult;
+            _previousMultipliers[type] = prev;
+            _trends[type] = CalculateTrend(prev, clampedMult, hist.Count < 2);
+        }
+
+        private void AppendHistory(JellyType type, float multiplier)
+        {
+            if (!_history.TryGetValue(type, out List<float> list))
+            {
+                list = new List<float>(MaxHistoryCount);
+                _history[type] = list;
+            }
+
+            list.Add(multiplier);
+            while (list.Count > MaxHistoryCount)
+            {
+                list.RemoveAt(0);
+            }
+        }
+
+        public List<float> GetHistoryCopy(JellyType type)
+        {
+            if (_history.TryGetValue(type, out List<float> list))
+            {
+                return new List<float>(list);
+            }
+
+            return new List<float>();
+        }
+
+        public string GetHistorySummaryText(JellyType type)
+        {
+            if (type == JellyType.Golden)
+            {
+                int normalPrice = GetCurrentUnitPrice(JellyType.Golden, includeTruckBonus: false);
+                int bonusPrice = Mathf.Max(1, Mathf.RoundToInt(normalPrice * (1.0f + truckBonusRate)));
+                return $"고정가 {normalPrice}골드 (트럭 시 {bonusPrice}골드)";
+            }
+
+            if (!_history.TryGetValue(type, out List<float> list) || list.Count == 0)
+            {
+                return "기록 없음";
+            }
+
+            string[] tokens = new string[list.Count];
+            for (int i = 0; i < list.Count; i++)
+            {
+                tokens[i] = $"{list[i]:F1}x";
+            }
+
+            return $"최근5시: {string.Join(" → ", tokens)}";
         }
 
         public void ToggleGoldenTruckManual()
@@ -258,9 +392,34 @@ namespace JellyMine.Market
             return remaining.TotalSeconds > 0 ? remaining : TimeSpan.Zero;
         }
 
+        private static PriceTrend CalculateTrend(float prev, float next, bool initial)
+        {
+            if (initial)
+            {
+                return PriceTrend.Flat;
+            }
+
+            if (next > prev + 0.005f)
+            {
+                return PriceTrend.Up;
+            }
+
+            if (next < prev - 0.005f)
+            {
+                return PriceTrend.Down;
+            }
+
+            return PriceTrend.Flat;
+        }
+
         private static DateTime GetHourBucket(DateTime time)
         {
             return new DateTime(time.Year, time.Month, time.Day, time.Hour, 0, 0, time.Kind);
+        }
+
+        private static string FormatHourKey(DateTime time)
+        {
+            return time.ToString(HourKeyFormat);
         }
 
         private static float RoundMultiplier(float value)

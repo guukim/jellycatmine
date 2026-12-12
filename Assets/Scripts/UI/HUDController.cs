@@ -12,6 +12,7 @@ namespace JellyMine.UI
         [SerializeField] private GameManager gameManager;
         [SerializeField] private MarketManager marketManager;
         [SerializeField] private WindowController windowController;
+        [SerializeField] private MarketPopupUI marketPopupUI;
 
         [Header("상단 바 (480x44)")]
         [SerializeField] private Text goldText;
@@ -24,6 +25,7 @@ namespace JellyMine.UI
         [SerializeField] private Text strawberryPriceText;
         [SerializeField] private Text lemonPriceText;
         [SerializeField] private Text grapePriceText;
+        [SerializeField] private Button[] marketOpenButtons;
         [SerializeField] private Button sellAllButton;
         [SerializeField] private Text sellAllButtonText;
 
@@ -72,6 +74,17 @@ namespace JellyMine.UI
             {
                 sellAllButton.onClick.RemoveListener(HandleSellAllClicked);
             }
+
+            if (marketOpenButtons != null)
+            {
+                for (int i = 0; i < marketOpenButtons.Length; i++)
+                {
+                    if (marketOpenButtons[i] != null)
+                    {
+                        marketOpenButtons[i].onClick.RemoveListener(HandleMarketAreaClicked);
+                    }
+                }
+            }
         }
 
         private void ApplyRuntimeOsFont()
@@ -111,6 +124,11 @@ namespace JellyMine.UI
             {
                 windowController = WindowController.Instance;
             }
+
+            if (marketPopupUI == null)
+            {
+                marketPopupUI = FindFirstObjectByType<MarketPopupUI>(FindObjectsInactive.Include);
+            }
         }
 
         private void BindButtons()
@@ -125,6 +143,18 @@ namespace JellyMine.UI
             {
                 sellAllButton.onClick.RemoveListener(HandleSellAllClicked);
                 sellAllButton.onClick.AddListener(HandleSellAllClicked);
+            }
+
+            if (marketOpenButtons != null)
+            {
+                for (int i = 0; i < marketOpenButtons.Length; i++)
+                {
+                    if (marketOpenButtons[i] != null)
+                    {
+                        marketOpenButtons[i].onClick.RemoveListener(HandleMarketAreaClicked);
+                        marketOpenButtons[i].onClick.AddListener(HandleMarketAreaClicked);
+                    }
+                }
             }
         }
 
@@ -192,6 +222,19 @@ namespace JellyMine.UI
             {
                 gameManager.SellAllJellies();
                 RefreshAllUI();
+            }
+        }
+
+        private void HandleMarketAreaClicked()
+        {
+            if (marketPopupUI == null)
+            {
+                marketPopupUI = FindFirstObjectByType<MarketPopupUI>(FindObjectsInactive.Include);
+            }
+
+            if (marketPopupUI != null)
+            {
+                marketPopupUI.Toggle();
             }
         }
 
