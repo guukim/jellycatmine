@@ -144,21 +144,29 @@ namespace JellyMine.Editor
             truckSprite = ConfigureSinglePixelSprite(TruckArtPath, 920f, new Vector2(0.5f, 0.48f));
             oreSprites = ConfigureAndLoadJellyOreSprites(JellyOresArtPath);
 
-            // Step 4 신규 아트(있으면 자동 로드, 없으면 안전 폴백)
-            catCalicoSprite = File.Exists(CatCalicoArtPath)
-                ? ConfigureSinglePixelSprite(CatCalicoArtPath, 1024f, new Vector2(0.47f, 0.205f))
-                : null;
+            // Step 4 신규 픽셀 아트 4종 (Sprite 2D and UI, Point, Compression = None)
+            catCalicoSprite = ConfigureSinglePixelSprite(
+                CatCalicoArtPath,
+                pixelsPerUnit: 1024f,
+                pivot: new Vector2(0.47f, 0.205f));
 
-            catBlackSprite = File.Exists(CatBlackArtPath)
-                ? ConfigureSinglePixelSprite(CatBlackArtPath, 1024f, new Vector2(0.47f, 0.205f))
-                : null;
+            catBlackSprite = ConfigureSinglePixelSprite(
+                CatBlackArtPath,
+                pixelsPerUnit: 1024f,
+                pivot: new Vector2(0.47f, 0.205f));
 
             puddingSprite = File.Exists(PuddingArtPath)
-                ? ConfigureSinglePixelSprite(PuddingArtPath, 900f, new Vector2(0.5f, 0.22f))
+                ? ConfigureSinglePixelSprite(
+                    PuddingArtPath,
+                    pixelsPerUnit: 1060f,
+                    pivot: new Vector2(0.50f, 0.26f))
                 : EnsureFallbackDecoSprite(PuddingFallbackPath, GeneratePuddingTrampolineTexture, new Vector2(0.5f, 0.22f));
 
             catnipSprite = File.Exists(CatnipArtPath)
-                ? ConfigureSinglePixelSprite(CatnipArtPath, 900f, new Vector2(0.5f, 0.25f))
+                ? ConfigureSinglePixelSprite(
+                    CatnipArtPath,
+                    pixelsPerUnit: 1250f,
+                    pivot: new Vector2(0.50f, 0.44f))
                 : EnsureFallbackDecoSprite(CatnipFallbackPath, GenerateCatnipCushionTexture, new Vector2(0.5f, 0.25f));
         }
 
@@ -538,8 +546,8 @@ namespace JellyMine.Editor
             so.FindProperty("gridOriginOffset").vector2Value = new Vector2(0f, -0.685f);
             so.FindProperty("oreHeightOffset").floatValue = -0.02f;
             so.FindProperty("oreSpriteScale").floatValue = 0.96f;
-            so.FindProperty("decoHeightOffset").floatValue = 0.02f;
-            so.FindProperty("decoSpriteScale").floatValue = 0.95f;
+            so.FindProperty("decoHeightOffset").floatValue = 0.0f;
+            so.FindProperty("decoSpriteScale").floatValue = 1.0f;
             so.FindProperty("showDebugTileSprites").boolValue = false;
 
             so.FindProperty("catCheeseSprite").objectReferenceValue = catCheeseSprite;

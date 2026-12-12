@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: ef0fbba86facf6a45b3d90629cb82d63
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6049648714379701784
+    second: cat_calico_0
+  - first:
+      213: 2058207949085571513
+    second: cat_calico_1
+  - first:
+      213: 7127995803072331415
+    second: cat_calico_2
+  - first:
+      213: -6421310462724469078
+    second: cat_calico_3
+  - first:
+      213: 182876379466421775
+    second: cat_calico_4
+  - first:
+      213: 7820751007073901574
+    second: cat_calico_5
+  - first:
+      213: 708958319036789997
+    second: cat_calico_6
+  - first:
+      213: -5053028093530820985
+    second: cat_calico_7
+  - first:
+      213: 5053896406627087697
+    second: cat_calico_8
+  - first:
+      213: 6366740438419860556
+    second: cat_calico_9
+  - first:
+      213: -1232083585805412467
+    second: cat_calico_10
+  - first:
+      213: -2684956342524646858
+    second: cat_calico_11
+  - first:
+      213: -4476386325355866284
+    second: cat_calico_12
+  - first:
+      213: -5805660233294822957
+    second: cat_calico_13
+  - first:
+      213: -2217877326961347943
+    second: cat_calico_14
+  - first:
+      213: 6599716781821320212
+    second: cat_calico_15
+  - first:
+      213: 9003875732688032282
+    second: cat_calico_16
+  - first:
+      213: -1631580487056547239
+    second: cat_calico_17
+  - first:
+      213: 3395199414206486858
+    second: cat_calico_18
+  - first:
+      213: 5053769409787268857
+    second: cat_calico_19
+  - first:
+      213: -6975932983761056272
+    second: cat_calico_20
+  - first:
+      213: 8826940996124186509
+    second: cat_calico_21
+  - first:
+      213: -7653762243025106579
+    second: cat_calico_22
+  - first:
+      213: -6389608426971416202
+    second: cat_calico_23
+  - first:
+      213: -6870913032636010892
+    second: cat_calico_24
+  - first:
+      213: 7584375323027104962
+    second: cat_calico_25
+  - first:
+      213: 627416891824778154
+    second: cat_calico_26
+  - first:
+      213: 6650524976606045150
+    second: cat_calico_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: cat_calico_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2048
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e1df73fb845b0ca0800000000000000
+      internalID: -6049648714379701784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_1
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 2016
+        width: 41
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9712f8939309c10800000000000000
+      internalID: 2058207949085571513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_2
+      rect:
+        serializedVersion: 2
+        x: 991
+        y: 104
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ef99aca6abbe260800000000000000
+      internalID: 7127995803072331415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_3
+      rect:
+        serializedVersion: 2
+        x: 1902
+        y: 94
+        width: 52
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae0fccd72ce2e6a0800000000000000
+      internalID: -6421310462724469078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_4
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 93
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f06d7e32915b98200800000000000000
+      internalID: 182876379466421775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_5
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 97
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60c1b65da93e88c60800000000000000
+      internalID: 7820751007073901574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_6
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 80
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de4febeb5d9b6d900800000000000000
+      internalID: 708958319036789997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_7
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 63
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ea60598b900e9b0800000000000000
+      internalID: -5053028093530820985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_8
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 61
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15571a0510c032640800000000000000
+      internalID: 5053896406627087697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_9
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 60
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4c612142b43b5850800000000000000
+      internalID: 6366740438419860556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_10
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 67
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d879a7ea182c6eee0800000000000000
+      internalID: -1232083585805412467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_11
+      rect:
+        serializedVersion: 2
+        x: 1266
+        y: 64
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63ae2669e6e1dbad0800000000000000
+      internalID: -2684956342524646858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_12
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 68
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4575fbf9a5ea0e1c0800000000000000
+      internalID: -4476386325355866284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_13
+      rect:
+        serializedVersion: 2
+        x: 1671
+        y: 60
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d1c9db07c62e6fa0800000000000000
+      internalID: -5805660233294822957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_14
+      rect:
+        serializedVersion: 2
+        x: 1732
+        y: 65
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 992731b62548831e0800000000000000
+      internalID: -2217877326961347943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_15
+      rect:
+        serializedVersion: 2
+        x: 1784
+        y: 62
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41cd4ae3277e69b50800000000000000
+      internalID: 6599716781821320212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_16
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 46
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1251a8364134fc70800000000000000
+      internalID: 9003875732688032282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_17
+      rect:
+        serializedVersion: 2
+        x: 1768
+        y: 58
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 952298601367b59e0800000000000000
+      internalID: -1631580487056547239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_18
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 43
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a495461f0eb2e1f20800000000000000
+      internalID: 3395199414206486858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_19
+      rect:
+        serializedVersion: 2
+        x: 1828
+        y: 36
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fe0b1f8088922640800000000000000
+      internalID: 5053769409787268857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_20
+      rect:
+        serializedVersion: 2
+        x: 1452
+        y: 30
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fdcdfd49e1803f90800000000000000
+      internalID: -6975932983761056272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_21
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d87905f91189f7a70800000000000000
+      internalID: 8826940996124186509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_22
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 17
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6901359acf58c590800000000000000
+      internalID: -7653762243025106579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_23
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 5
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 679b6804dfc8357a0800000000000000
+      internalID: -6389608426971416202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_24
+      rect:
+        serializedVersion: 2
+        x: 1753
+        y: 11
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ee02f100d95a0a0800000000000000
+      internalID: -6870913032636010892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_25
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 5
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4e44c2c2d114960800000000000000
+      internalID: 7584375323027104962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_26
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 7
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabab43c65805b800800000000000000
+      internalID: 627416891824778154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: cat_calico_27
+      rect:
+        serializedVersion: 2
+        x: 1465
+        y: 4
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed36770fa396b4c50800000000000000
+      internalID: 6650524976606045150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      cat_calico_0: -6049648714379701784
+      cat_calico_1: 2058207949085571513
+      cat_calico_10: -1232083585805412467
+      cat_calico_11: -2684956342524646858
+      cat_calico_12: -4476386325355866284
+      cat_calico_13: -5805660233294822957
+      cat_calico_14: -2217877326961347943
+      cat_calico_15: 6599716781821320212
+      cat_calico_16: 9003875732688032282
+      cat_calico_17: -1631580487056547239
+      cat_calico_18: 3395199414206486858
+      cat_calico_19: 5053769409787268857
+      cat_calico_2: 7127995803072331415
+      cat_calico_20: -6975932983761056272
+      cat_calico_21: 8826940996124186509
+      cat_calico_22: -7653762243025106579
+      cat_calico_23: -6389608426971416202
+      cat_calico_24: -6870913032636010892
+      cat_calico_25: 7584375323027104962
+      cat_calico_26: 627416891824778154
+      cat_calico_27: 6650524976606045150
+      cat_calico_3: -6421310462724469078
+      cat_calico_4: 182876379466421775
+      cat_calico_5: 7820751007073901574
+      cat_calico_6: 708958319036789997
+      cat_calico_7: -5053028093530820985
+      cat_calico_8: 5053896406627087697
+      cat_calico_9: 6366740438419860556
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

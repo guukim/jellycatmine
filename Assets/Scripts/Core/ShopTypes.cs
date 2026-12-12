@@ -81,13 +81,7 @@ namespace JellyMine.Core
 
         public static Color GetCatFallbackTint(CatType type)
         {
-            switch (type)
-            {
-                case CatType.Cheese: return Color.white;
-                case CatType.Calico: return new Color(1.00f, 0.96f, 0.84f, 1f);
-                case CatType.Black: return new Color(0.36f, 0.34f, 0.42f, 1f);
-                default: return Color.white;
-            }
+            return Color.white;
         }
 
         public static string GetDecoName(DecoType type)

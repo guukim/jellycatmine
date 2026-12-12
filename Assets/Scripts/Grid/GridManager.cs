@@ -21,8 +21,8 @@ namespace JellyMine.Grid
         [SerializeField] private Vector2 gridOriginOffset = new Vector2(0f, -0.685f);
         [SerializeField] private float oreHeightOffset = -0.02f;
         [SerializeField] private float oreSpriteScale = 0.96f;
-        [SerializeField] private float decoHeightOffset = 0.02f;
-        [SerializeField] private float decoSpriteScale = 0.95f;
+        [SerializeField] private float decoHeightOffset = 0.0f;
+        [SerializeField] private float decoSpriteScale = 1.0f;
         [SerializeField] private bool showDebugTileSprites = false;
 
         [Header("출근 고양이 슬롯 제한")]
