@@ -19,29 +19,28 @@ namespace JellyMine.Grid
         [SerializeField] private float tileWidth = 1.562f;
         [SerializeField] private float tileHeight = 0.827f;
         [SerializeField] private Vector2 gridOriginOffset = new Vector2(0f, -0.685f);
-        [SerializeField] private float oreHeightOffset = -0.02f;
-        [SerializeField] private float oreSpriteScale = 0.96f;
+        [SerializeField] private float veinHeightOffset = 0.0f;
+        [SerializeField] private float veinSpriteScale = 1.18f;
+        [SerializeField] private float cartHeightOffset = 0.0f;
+        [SerializeField] private float cartSpriteScale = 1.0f;
         [SerializeField] private float decoHeightOffset = 0.0f;
         [SerializeField] private float decoSpriteScale = 1.0f;
-        [SerializeField] private bool showDebugTileSprites = false;
+
+        [Header("고정 작업 구역 좌표 (배치 잠금)")]
+        [SerializeField] private Vector2Int strawberryVeinCoord = new Vector2Int(0, 4);
+        [SerializeField] private Vector2Int lemonVeinCoord = new Vector2Int(2, 4);
+        [SerializeField] private Vector2Int grapeVeinCoord = new Vector2Int(4, 4);
+        [SerializeField] private Vector2Int dropoffCartCoord = new Vector2Int(2, 0);
 
         [Header("출근 고양이 슬롯 제한")]
         [SerializeField] private int maxActiveCats = MaxActiveCatSlots;
 
-        [Header("광석 스폰 설정")]
-        [SerializeField] private float spawnInterval = 2.0f;
-        [SerializeField] private int initialOreCount = 4;
-        [SerializeField] private int maxActiveOres = 8;
-        [SerializeField] private float defaultOreDurability = 1.5f;
-        [SerializeField, Range(0f, 1f)] private float goldenSpawnChance = 0.08f;
-
         [Header("픽셀 아트 스프라이트")]
-        [SerializeField] private Sprite tileSprite;
-        [SerializeField] private Sprite oreSprite;
         [SerializeField] private Sprite strawberryOreSprite;
         [SerializeField] private Sprite lemonOreSprite;
         [SerializeField] private Sprite grapeOreSprite;
         [SerializeField] private Sprite goldenOreSprite;
+        [SerializeField] private Sprite mineCartSprite;
 
         [Header("고양이 및 기능성 데코 스프라이트")]
         [SerializeField] private Sprite catCheeseSprite;
@@ -49,20 +48,22 @@ namespace JellyMine.Grid
         [SerializeField] private Sprite catBlackSprite;
         [SerializeField] private Sprite puddingTrampolineSprite;
         [SerializeField] private Sprite catnipCushionSprite;
+        [SerializeField] private Sprite snackBowlSprite;
         [SerializeField] private Sprite uiSquareSprite;
 
         [Header("계층 컨테이너")]
-        [SerializeField] private Color tileColorLight = new Color(0.86f, 0.90f, 0.96f, 0.25f);
-        [SerializeField] private Color tileColorDark = new Color(0.75f, 0.80f, 0.90f, 0.25f);
-        [SerializeField] private Transform tilesRoot;
-        [SerializeField] private Transform oresRoot;
+        [SerializeField] private Transform veinsRoot;
         [SerializeField] private Transform decosRoot;
         [SerializeField] private Transform catsRoot;
 
         private GridCell[,] _cells;
-        private readonly List<GridCell> _emptyCellsBuffer = new List<GridCell>(25);
+        private readonly List<GridCell> _veinCells = new List<GridCell>(3);
+        private GridCell _dropoffCartCell;
+        private Transform _dropoffCartTransform;
+        private Vector3 _dropoffCartBaseScale = Vector3.one;
+        private float _cartPulseTimer;
+
         private readonly List<CatAgent> _activeCats = new List<CatAgent>(MaxActiveCatSlots);
-        private float _spawnTimer;
         private Sprite _fallbackSprite;
         private bool _hasSyncedInitialCats;
 
@@ -72,6 +73,7 @@ namespace JellyMine.Grid
         public float TileHeight => tileHeight;
         public int MaxActiveCats => Mathf.Clamp(maxActiveCats, 1, MaxActiveCatSlots);
         public IReadOnlyList<CatAgent> ActiveCats => _activeCats;
+        public GridCell DropoffCartCell => _dropoffCartCell;
 
         private void Awake()
         {
@@ -84,7 +86,7 @@ namespace JellyMine.Grid
             Instance = this;
             maxActiveCats = Mathf.Clamp(maxActiveCats, 1, MaxActiveCatSlots);
             EnsureRoots();
-            BuildGrid();
+            BuildGridAndFixedWorkZones();
         }
 
         private void Start()
@@ -93,24 +95,11 @@ namespace JellyMine.Grid
             {
                 SyncCatsWithOwnedList(GameManager.Instance.OwnedCats);
             }
-
-            for (int i = 0; i < initialOreCount; i++)
-            {
-                if (!TrySpawnRandomOre())
-                {
-                    break;
-                }
-            }
         }
 
         private void Update()
         {
-            _spawnTimer += Time.deltaTime;
-            if (_spawnTimer >= spawnInterval)
-            {
-                _spawnTimer -= spawnInterval;
-                TrySpawnRandomOre();
-            }
+            UpdateDropoffCartPulse();
         }
 
         private void OnDestroy()
@@ -149,7 +138,6 @@ namespace JellyMine.Grid
                 return false;
             }
 
-            // 마름모 내부 정밀 판정
             Vector3 center = GridToIsoWorld(gx, gy);
             float normX = Mathf.Abs(worldPos.x - center.x) / halfW;
             float normY = Mathf.Abs(worldPos.y - center.y) / halfH;
@@ -160,15 +148,6 @@ namespace JellyMine.Grid
 
             cell = _cells[gx, gy];
             return true;
-        }
-
-        public Vector3 GetGridCenterWorld()
-        {
-            float cx = (columns - 1) * 0.5f;
-            float cy = (rows - 1) * 0.5f;
-            float isoX = (cx - cy) * tileWidth * 0.5f;
-            float isoY = (cx + cy) * tileHeight * 0.5f;
-            return new Vector3(isoX + gridOriginOffset.x, isoY + gridOriginOffset.y, 0f);
         }
 
         public int GetIsoSortingOrder(int x, int y, int layerOffset = 0)
@@ -185,204 +164,187 @@ namespace JellyMine.Grid
             return Mathf.Max(10, depthOrder) + layerOffset;
         }
 
-        public bool TryRegisterCat(CatAgent cat)
+        public GridCell GetCell(int x, int y)
         {
-            if (cat == null)
+            if (_cells == null || x < 0 || x >= columns || y < 0 || y >= rows)
             {
-                return false;
-            }
-
-            if (_activeCats.Contains(cat))
-            {
-                return true;
-            }
-
-            if (_activeCats.Count >= MaxActiveCats)
-            {
-                Debug.LogWarning($"[그리드매니저] 동시 출근 고양이 최대 슬롯({MaxActiveCats}마리)을 초과하여 '{cat.name}'을(를) 대기 처리했습니다.");
-                return false;
-            }
-
-            _activeCats.Add(cat);
-            return true;
-        }
-
-        public void UnregisterCat(CatAgent cat)
-        {
-            if (cat != null)
-            {
-                _activeCats.Remove(cat);
-            }
-        }
-
-        public void SyncCatsWithOwnedList(IReadOnlyList<CatType> ownedCats)
-        {
-            EnsureRoots();
-            _hasSyncedInitialCats = true;
-
-            // 기존 씬/동적 고양이 정리
-            CatAgent[] existing = FindObjectsByType<CatAgent>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-            for (int i = 0; i < existing.Length; i++)
-            {
-                if (existing[i] != null)
-                {
-                    existing[i].gameObject.SetActive(false);
-                    Destroy(existing[i].gameObject);
-                }
-            }
-
-            _activeCats.Clear();
-
-            if (ownedCats == null || ownedCats.Count == 0)
-            {
-                SpawnCat(CatType.Cheese, 0);
-                return;
-            }
-
-            int count = Mathf.Min(ownedCats.Count, MaxActiveCats);
-            for (int i = 0; i < count; i++)
-            {
-                SpawnCat(ownedCats[i], i);
-            }
-        }
-
-        public CatAgent SpawnCat(CatType type, int slotIndexHint = -1)
-        {
-            EnsureRoots();
-            CleanupDeadCats();
-
-            if (_activeCats.Count >= MaxActiveCats)
-            {
-                Debug.LogWarning($"[그리드매니저] 최대 출근 인원({MaxActiveCats}마리)에 도달해 스폰할 수 없습니다.");
                 return null;
             }
 
-            Vector2Int[] spawnCoords =
-            {
-                new Vector2Int(2, 2),
-                new Vector2Int(1, 2),
-                new Vector2Int(3, 2),
-                new Vector2Int(2, 1)
-            };
-
-            int idx = slotIndexHint >= 0 ? slotIndexHint % spawnCoords.Length : _activeCats.Count % spawnCoords.Length;
-            Vector2Int coord = spawnCoords[idx];
-            Vector3 spawnPos = GridToIsoWorld(coord.x, coord.y) + new Vector3(0f, 0.02f, 0f);
-
-            Sprite resolvedSprite = ResolveCatSprite(type, out Color tintColor);
-
-            GameObject catObj = new GameObject($"고양이_{ShopCatalog.GetCatName(type)}_{_activeCats.Count + 1}");
-            catObj.transform.SetParent(catsRoot, false);
-            catObj.transform.position = spawnPos;
-            catObj.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
-
-            SpriteRenderer sr = catObj.AddComponent<SpriteRenderer>();
-            sr.sprite = resolvedSprite != null ? resolvedSprite : GetFallbackSprite();
-            sr.color = tintColor;
-            sr.sortingOrder = GetIsoSortingOrderForWorld(spawnPos, 2);
-
-            // 머리 위 상태 말풍선 자동 생성
-            GameObject bubbleObj = new GameObject("상태말풍선", typeof(RectTransform), typeof(Canvas));
-            bubbleObj.transform.SetParent(catObj.transform, false);
-            bubbleObj.transform.localPosition = new Vector3(0f, 1.32f, 0f);
-            bubbleObj.transform.localScale = new Vector3(0.015f, 0.015f, 1f);
-
-            Canvas bubbleCanvas = bubbleObj.GetComponent<Canvas>();
-            bubbleCanvas.renderMode = RenderMode.WorldSpace;
-            bubbleCanvas.sortingOrder = sr.sortingOrder + 10;
-
-            RectTransform bubbleRect = bubbleObj.GetComponent<RectTransform>();
-            bubbleRect.sizeDelta = new Vector2(96f, 28f);
-
-            GameObject bgObj = new GameObject("말풍선배경", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-            bgObj.transform.SetParent(bubbleObj.transform, false);
-            Image bgImage = bgObj.GetComponent<Image>();
-            bgImage.sprite = uiSquareSprite != null ? uiSquareSprite : GetFallbackSprite();
-            bgImage.color = new Color(0.11f, 0.10f, 0.17f, 0.88f);
-            RectTransform bgRect = bgObj.GetComponent<RectTransform>();
-            bgRect.anchorMin = Vector2.zero;
-            bgRect.anchorMax = Vector2.one;
-            bgRect.offsetMin = Vector2.zero;
-            bgRect.offsetMax = Vector2.zero;
-
-            GameObject textObj = new GameObject("말풍선글자", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
-            textObj.transform.SetParent(bgObj.transform, false);
-            Text bubbleText = textObj.GetComponent<Text>();
-            bubbleText.font = GetDefaultRuntimeFont();
-            bubbleText.fontSize = 15;
-            bubbleText.fontStyle = FontStyle.Bold;
-            bubbleText.alignment = TextAnchor.MiddleCenter;
-            bubbleText.color = Color.white;
-            bubbleText.horizontalOverflow = HorizontalWrapMode.Overflow;
-            bubbleText.verticalOverflow = VerticalWrapMode.Overflow;
-            bubbleText.raycastTarget = false;
-            RectTransform textRect = textObj.GetComponent<RectTransform>();
-            textRect.anchorMin = Vector2.zero;
-            textRect.anchorMax = Vector2.one;
-            textRect.offsetMin = Vector2.zero;
-            textRect.offsetMax = Vector2.zero;
-
-            bubbleObj.SetActive(false);
-
-            CatAgent agent = catObj.AddComponent<CatAgent>();
-            agent.ConfigureRuntime(type, this, GameManager.Instance, bubbleObj, bubbleText, bubbleCanvas, tintColor);
-            return agent;
+            return _cells[x, y];
         }
 
-        private Sprite ResolveCatSprite(CatType type, out Color tintColor)
+        public Sprite GetJellySprite(JellyType type)
         {
             switch (type)
             {
-                case CatType.Calico:
-                    if (catCalicoSprite != null)
-                    {
-                        tintColor = Color.white;
-                        return catCalicoSprite;
-                    }
-
-                    tintColor = ShopCatalog.GetCatFallbackTint(CatType.Calico);
-                    return catCheeseSprite;
-
-                case CatType.Black:
-                    if (catBlackSprite != null)
-                    {
-                        tintColor = Color.white;
-                        return catBlackSprite;
-                    }
-
-                    tintColor = ShopCatalog.GetCatFallbackTint(CatType.Black);
-                    return catCheeseSprite;
-
-                default:
-                    tintColor = Color.white;
-                    return catCheeseSprite;
+                case JellyType.Strawberry: return strawberryOreSprite != null ? strawberryOreSprite : GetFallbackSprite();
+                case JellyType.Lemon: return lemonOreSprite != null ? lemonOreSprite : GetFallbackSprite();
+                case JellyType.Grape: return grapeOreSprite != null ? grapeOreSprite : GetFallbackSprite();
+                case JellyType.Golden: return goldenOreSprite != null ? goldenOreSprite : GetFallbackSprite();
+                default: return GetFallbackSprite();
             }
         }
 
-        public CatAgent GetRandomActiveCat()
+        public JellyType RollRandomJellyType()
         {
-            CleanupDeadCats();
-            if (_activeCats.Count == 0)
+            float bonusChance = ProductivityManager.Instance != null
+                ? ProductivityManager.Instance.GoldenDropBonus
+                : 0f;
+
+            float effectiveGoldenChance = Mathf.Clamp01(0.05f + bonusChance);
+            if (Random.value < effectiveGoldenChance)
+            {
+                return JellyType.Golden;
+            }
+
+            JellyType[] normalTypes = JellyMetadata.MarketTypes;
+            return normalTypes[Random.Range(0, normalTypes.Length)];
+        }
+
+        // 가장 작업 인원이 적은 고정 광맥을 우선 선택(동률 시 랜덤/거리 고려)
+        public GridCell PickBestOreVein(Vector3 fromPosition)
+        {
+            if (_veinCells.Count == 0)
             {
                 return null;
             }
 
-            return _activeCats[Random.Range(0, _activeCats.Count)];
+            int minMiners = int.MaxValue;
+            for (int i = 0; i < _veinCells.Count; i++)
+            {
+                if (_veinCells[i].activeMinersCount < minMiners)
+                {
+                    minMiners = _veinCells[i].activeMinersCount;
+                }
+            }
+
+            List<GridCell> candidates = new List<GridCell>(3);
+            for (int i = 0; i < _veinCells.Count; i++)
+            {
+                if (_veinCells[i].activeMinersCount == minMiners)
+                {
+                    candidates.Add(_veinCells[i]);
+                }
+            }
+
+            GridCell chosen = candidates[Random.Range(0, candidates.Count)];
+            chosen.activeMinersCount += 1;
+            return chosen;
         }
 
-        public void NotifyAllCatsAfkState(bool isAfk)
+        public void ReleaseVeinWorker(GridCell cell)
         {
-            CleanupDeadCats();
-            for (int i = 0; i < _activeCats.Count; i++)
+            if (cell != null && cell.activeMinersCount > 0)
             {
-                if (isAfk)
+                cell.activeMinersCount -= 1;
+            }
+        }
+
+        public Vector3 GetDropoffCartWorldPosition()
+        {
+            if (_dropoffCartCell != null)
+            {
+                return _dropoffCartCell.WorldPosition;
+            }
+
+            return GridToIsoWorld(dropoffCartCoord.x, dropoffCartCoord.y);
+        }
+
+        public void PlayDropoffCartPulse()
+        {
+            _cartPulseTimer = 0.28f;
+        }
+
+        private void UpdateDropoffCartPulse()
+        {
+            if (_dropoffCartTransform == null || _cartPulseTimer <= 0f)
+            {
+                return;
+            }
+
+            _cartPulseTimer -= Time.deltaTime;
+            if (_cartPulseTimer > 0f)
+            {
+                float t = _cartPulseTimer / 0.28f;
+                float bounce = Mathf.Sin(t * Mathf.PI) * 0.14f;
+                _dropoffCartTransform.localScale = new Vector3(
+                    _dropoffCartBaseScale.x * (1f + bounce),
+                    _dropoffCartBaseScale.y * (1f - bounce * 0.6f),
+                    1f);
+            }
+            else
+            {
+                _dropoffCartTransform.localScale = _dropoffCartBaseScale;
+            }
+        }
+
+        public bool TryReserveRandomAvailableDeco(out GridCell decoCell)
+        {
+            decoCell = null;
+            if (_cells == null)
+            {
+                return false;
+            }
+
+            List<GridCell> available = new List<GridCell>();
+            for (int y = 0; y < rows; y++)
+            {
+                for (int x = 0; x < columns; x++)
                 {
-                    _activeCats[i].EnterSlacking();
+                    GridCell cell = _cells[x, y];
+                    if (cell.CurrentDeco != null && !cell.isDecoOccupied)
+                    {
+                        available.Add(cell);
+                    }
                 }
-                else
+            }
+
+            if (available.Count == 0)
+            {
+                return false;
+            }
+
+            decoCell = available[Random.Range(0, available.Count)];
+            decoCell.isDecoOccupied = true;
+            return true;
+        }
+
+        public bool TryGetRandomEmptyRestCell(out GridCell restCell)
+        {
+            restCell = null;
+            if (_cells == null)
+            {
+                return false;
+            }
+
+            List<GridCell> emptyCells = new List<GridCell>(20);
+            for (int y = 0; y < rows; y++)
+            {
+                for (int x = 0; x < columns; x++)
                 {
-                    _activeCats[i].TriggerStartledRecovery();
+                    GridCell cell = _cells[x, y];
+                    if (cell.IsEmpty)
+                    {
+                        emptyCells.Add(cell);
+                    }
                 }
+            }
+
+            if (emptyCells.Count == 0)
+            {
+                return false;
+            }
+
+            restCell = emptyCells[Random.Range(0, emptyCells.Count)];
+            return true;
+        }
+
+        public void ReleaseDecoOccupation(GridCell cell)
+        {
+            if (cell != null)
+            {
+                cell.isDecoOccupied = false;
             }
         }
 
@@ -480,166 +442,201 @@ namespace JellyMine.Grid
             for (int i = 0; i < records.Count; i++)
             {
                 PlacedDecoRecord rec = records[i];
-                GridCell cell = GetCell(rec.x, rec.y);
-                if (cell == null)
-                {
-                    continue;
-                }
-
-                // 만약 해당 칸에 초기 광석이 생성돼 있었다면 치우고 데코 복원
-                if (cell.CurrentOre != null)
-                {
-                    ConsumeOre(cell);
-                }
-
                 TryPlaceDeco(rec.x, rec.y, rec.decoType);
             }
         }
 
-        public bool TryGetNearbyTrampoline(Vector3 worldPos, float radius, out GridCell trampolineCell)
+        public bool TryRegisterCat(CatAgent cat)
         {
-            trampolineCell = null;
-            if (_cells == null)
+            if (cat == null)
             {
                 return false;
             }
 
-            float radiusSqr = radius * radius;
-            for (int y = 0; y < rows; y++)
+            if (_activeCats.Contains(cat))
             {
-                for (int x = 0; x < columns; x++)
-                {
-                    GridCell cell = _cells[x, y];
-                    if (cell.CurrentDeco == null || cell.CurrentDeco.Type != DecoType.PuddingTrampoline)
-                    {
-                        continue;
-                    }
-
-                    if ((cell.WorldPosition - worldPos).sqrMagnitude <= radiusSqr)
-                    {
-                        trampolineCell = cell;
-                        return true;
-                    }
-                }
-            }
-
-            return false;
-        }
-
-        public bool TryReserveAvailableCatnipCushion(Vector3 fromPos, out GridCell cushionCell)
-        {
-            cushionCell = null;
-            if (_cells == null)
-            {
-                return false;
-            }
-
-            float bestDistSqr = float.MaxValue;
-            GridCell bestCell = null;
-
-            for (int y = 0; y < rows; y++)
-            {
-                for (int x = 0; x < columns; x++)
-                {
-                    GridCell cell = _cells[x, y];
-                    if (cell.CurrentDeco == null ||
-                        cell.CurrentDeco.Type != DecoType.CatnipCushion ||
-                        cell.isDecoOccupied)
-                    {
-                        continue;
-                    }
-
-                    float distSqr = (cell.WorldPosition - fromPos).sqrMagnitude;
-                    if (distSqr < bestDistSqr)
-                    {
-                        bestDistSqr = distSqr;
-                        bestCell = cell;
-                    }
-                }
-            }
-
-            if (bestCell != null)
-            {
-                bestCell.isDecoOccupied = true;
-                cushionCell = bestCell;
                 return true;
             }
 
-            return false;
+            if (_activeCats.Count >= MaxActiveCats)
+            {
+                Debug.LogWarning($"[그리드매니저] 동시 출근 고양이 최대 슬롯({MaxActiveCats}마리)을 초과하여 '{cat.name}'을(를) 대기 처리했습니다.");
+                return false;
+            }
+
+            _activeCats.Add(cat);
+            return true;
         }
 
-        public void ReleaseDecoOccupation(GridCell cell)
+        public void UnregisterCat(CatAgent cat)
         {
-            if (cell != null)
+            if (cat != null)
             {
-                cell.isDecoOccupied = false;
+                _activeCats.Remove(cat);
             }
         }
 
-        public List<JellyType> HarvestOresInArea(int centerX, int centerY, int radius = 1)
+        public void SyncCatsWithOwnedList(IReadOnlyList<CatType> ownedCats)
         {
-            List<JellyType> harvested = new List<JellyType>();
-            if (_cells == null)
-            {
-                return harvested;
-            }
+            EnsureRoots();
+            _hasSyncedInitialCats = true;
 
-            for (int y = centerY - radius; y <= centerY + radius; y++)
+            CatAgent[] existing = FindObjectsByType<CatAgent>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+            for (int i = 0; i < existing.Length; i++)
             {
-                for (int x = centerX - radius; x <= centerX + radius; x++)
+                if (existing[i] != null)
                 {
-                    GridCell cell = GetCell(x, y);
-                    if (cell == null || cell.CurrentOre == null)
-                    {
-                        continue;
-                    }
-
-                    harvested.Add(cell.CurrentOre.Type);
-                    ConsumeOre(cell);
+                    existing[i].gameObject.SetActive(false);
+                    Destroy(existing[i].gameObject);
                 }
             }
 
-            return harvested;
-        }
+            _activeCats.Clear();
 
-        private Sprite ResolveDecoSprite(DecoType type)
-        {
-            switch (type)
+            for (int i = 0; i < _veinCells.Count; i++)
             {
-                case DecoType.PuddingTrampoline:
-                    return puddingTrampolineSprite != null ? puddingTrampolineSprite : GetFallbackSprite();
-                case DecoType.CatnipCushion:
-                    return catnipCushionSprite != null ? catnipCushionSprite : GetFallbackSprite();
-                default:
-                    return GetFallbackSprite();
+                _veinCells[i].activeMinersCount = 0;
+            }
+
+            if (ownedCats == null || ownedCats.Count == 0)
+            {
+                SpawnCat(CatType.Cheese, 0);
+                return;
+            }
+
+            int count = Mathf.Min(ownedCats.Count, MaxActiveCats);
+            for (int i = 0; i < count; i++)
+            {
+                SpawnCat(ownedCats[i], i);
             }
         }
 
-        private void CleanupDeadCats()
+        public CatAgent SpawnCat(CatType type, int slotIndexHint = -1)
         {
-            for (int i = _activeCats.Count - 1; i >= 0; i--)
+            EnsureRoots();
+            CleanupDeadCats();
+
+            if (_activeCats.Count >= MaxActiveCats)
             {
-                if (_activeCats[i] == null)
+                Debug.LogWarning($"[그리드매니저] 최대 출근 인원({MaxActiveCats}마리)에 도달해 스폰할 수 없습니다.");
+                return null;
+            }
+
+            Vector2Int[] spawnCoords =
+            {
+                new Vector2Int(2, 2),
+                new Vector2Int(1, 2),
+                new Vector2Int(3, 2),
+                new Vector2Int(2, 1)
+            };
+
+            int idx = slotIndexHint >= 0 ? slotIndexHint % spawnCoords.Length : _activeCats.Count % spawnCoords.Length;
+            Vector2Int coord = spawnCoords[idx];
+            Vector3 spawnPos = GridToIsoWorld(coord.x, coord.y) + new Vector3(0f, 0.02f, 0f);
+
+            Sprite resolvedSprite = ResolveCatSprite(type);
+
+            GameObject catObj = new GameObject($"고양이_{ShopCatalog.GetCatName(type)}_{_activeCats.Count + 1}");
+            catObj.transform.SetParent(catsRoot, false);
+            catObj.transform.position = spawnPos;
+            catObj.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
+
+            SpriteRenderer sr = catObj.AddComponent<SpriteRenderer>();
+            sr.sprite = resolvedSprite != null ? resolvedSprite : GetFallbackSprite();
+            sr.color = Color.white;
+            sr.sortingOrder = GetIsoSortingOrderForWorld(spawnPos, 2);
+
+            // 머리 위 운반용 젤리 스프라이트
+            GameObject carryObj = new GameObject("운반젤리");
+            carryObj.transform.SetParent(catObj.transform, false);
+            carryObj.transform.localPosition = new Vector3(0f, 1.08f, 0f);
+            carryObj.transform.localScale = new Vector3(0.46f, 0.46f, 1f);
+            SpriteRenderer carrySr = carryObj.AddComponent<SpriteRenderer>();
+            carrySr.sortingOrder = sr.sortingOrder + 4;
+            carryObj.SetActive(false);
+
+            // 머리 위 상태 말풍선
+            GameObject bubbleObj = new GameObject("상태말풍선", typeof(RectTransform), typeof(Canvas));
+            bubbleObj.transform.SetParent(catObj.transform, false);
+            bubbleObj.transform.localPosition = new Vector3(0f, 1.46f, 0f);
+            bubbleObj.transform.localScale = new Vector3(0.015f, 0.015f, 1f);
+
+            Canvas bubbleCanvas = bubbleObj.GetComponent<Canvas>();
+            bubbleCanvas.renderMode = RenderMode.WorldSpace;
+            bubbleCanvas.sortingOrder = sr.sortingOrder + 10;
+
+            RectTransform bubbleRect = bubbleObj.GetComponent<RectTransform>();
+            bubbleRect.sizeDelta = new Vector2(102f, 28f);
+
+            GameObject bgObj = new GameObject("말풍선배경", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+            bgObj.transform.SetParent(bubbleObj.transform, false);
+            Image bgImage = bgObj.GetComponent<Image>();
+            bgImage.sprite = uiSquareSprite != null ? uiSquareSprite : GetFallbackSprite();
+            bgImage.color = new Color(0.11f, 0.10f, 0.17f, 0.88f);
+            RectTransform bgRect = bgObj.GetComponent<RectTransform>();
+            bgRect.anchorMin = Vector2.zero;
+            bgRect.anchorMax = Vector2.one;
+            bgRect.offsetMin = Vector2.zero;
+            bgRect.offsetMax = Vector2.zero;
+
+            GameObject textObj = new GameObject("말풍선글자", typeof(RectTransform), typeof(CanvasRenderer), typeof(Text));
+            textObj.transform.SetParent(bgObj.transform, false);
+            Text bubbleText = textObj.GetComponent<Text>();
+            bubbleText.font = GetDefaultRuntimeFont();
+            bubbleText.fontSize = 15;
+            bubbleText.fontStyle = FontStyle.Bold;
+            bubbleText.alignment = TextAnchor.MiddleCenter;
+            bubbleText.color = Color.white;
+            bubbleText.horizontalOverflow = HorizontalWrapMode.Overflow;
+            bubbleText.verticalOverflow = VerticalWrapMode.Overflow;
+            bubbleText.raycastTarget = false;
+            RectTransform textRect = textObj.GetComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = Vector2.zero;
+            textRect.offsetMax = Vector2.zero;
+
+            bubbleObj.SetActive(false);
+
+            CatAgent agent = catObj.AddComponent<CatAgent>();
+            agent.ConfigureRuntime(type, this, GameManager.Instance, bubbleObj, bubbleText, bubbleCanvas, carrySr, Color.white);
+            return agent;
+        }
+
+        public CatAgent GetRandomActiveCat()
+        {
+            CleanupDeadCats();
+            if (_activeCats.Count == 0)
+            {
+                return null;
+            }
+
+            return _activeCats[Random.Range(0, _activeCats.Count)];
+        }
+
+        public void NotifyAllCatsAfkState(bool isAfk)
+        {
+            CleanupDeadCats();
+            for (int i = 0; i < _activeCats.Count; i++)
+            {
+                if (isAfk)
                 {
-                    _activeCats.RemoveAt(i);
+                    _activeCats[i].EnterSlacking();
+                }
+                else
+                {
+                    _activeCats[i].TriggerStartledRecovery();
                 }
             }
         }
 
         private void EnsureRoots()
         {
-            if (tilesRoot == null)
+            if (veinsRoot == null)
             {
-                GameObject tilesObj = new GameObject("타일묶음");
-                tilesObj.transform.SetParent(transform, false);
-                tilesRoot = tilesObj.transform;
-            }
-
-            if (oresRoot == null)
-            {
-                GameObject oresObj = new GameObject("광석묶음");
-                oresObj.transform.SetParent(transform, false);
-                oresRoot = oresObj.transform;
+                GameObject veinsObj = new GameObject("고정작업구역묶음");
+                veinsObj.transform.SetParent(transform, false);
+                veinsRoot = veinsObj.transform;
             }
 
             if (decosRoot == null)
@@ -664,222 +661,118 @@ namespace JellyMine.Grid
             }
         }
 
-        private void BuildGrid()
+        private void BuildGridAndFixedWorkZones()
         {
             _cells = new GridCell[columns, rows];
-            Sprite resolvedTileSprite = tileSprite != null ? tileSprite : GetFallbackSprite();
+            _veinCells.Clear();
 
             for (int y = 0; y < rows; y++)
             {
                 for (int x = 0; x < columns; x++)
                 {
-                    Vector3 worldPos = GridToIsoWorld(x, y);
-                    _cells[x, y] = new GridCell(x, y, worldPos);
-
-                    if (!showDebugTileSprites)
-                    {
-                        continue;
-                    }
-
-                    GameObject tileObj = new GameObject($"타일_{x}_{y}");
-                    tileObj.transform.SetParent(tilesRoot, false);
-                    tileObj.transform.position = worldPos;
-                    tileObj.transform.localScale = Vector3.one;
-
-                    SpriteRenderer sr = tileObj.AddComponent<SpriteRenderer>();
-                    sr.sprite = resolvedTileSprite;
-                    sr.color = ((x + y) % 2 == 0) ? tileColorLight : tileColorDark;
-                    sr.sortingOrder = IslandSortingOrder + 1;
-                }
-            }
-        }
-
-        public GridCell GetCell(int x, int y)
-        {
-            if (_cells == null || x < 0 || x >= columns || y < 0 || y >= rows)
-            {
-                return null;
-            }
-
-            return _cells[x, y];
-        }
-
-        public int GetActiveOreCount()
-        {
-            if (_cells == null)
-            {
-                return 0;
-            }
-
-            int count = 0;
-            for (int y = 0; y < rows; y++)
-            {
-                for (int x = 0; x < columns; x++)
-                {
-                    if (_cells[x, y].CurrentOre != null)
-                    {
-                        count++;
-                    }
+                    _cells[x, y] = new GridCell(x, y, GridToIsoWorld(x, y));
                 }
             }
 
-            return count;
+            // 기존 에디터 프리뷰용 고정 작업 구역 오브젝트가 있다면 정리 후 런타임 재생성
+            for (int i = veinsRoot.childCount - 1; i >= 0; i--)
+            {
+                Destroy(veinsRoot.GetChild(i).gameObject);
+            }
+
+            CreateFixedVeinAt(strawberryVeinCoord, JellyType.Strawberry);
+            CreateFixedVeinAt(lemonVeinCoord, JellyType.Lemon);
+            CreateFixedVeinAt(grapeVeinCoord, JellyType.Grape);
+            CreateFixedDropoffCartAt(dropoffCartCoord);
         }
 
-        public bool TrySpawnRandomOre()
+        private void CreateFixedVeinAt(Vector2Int coord, JellyType type)
         {
-            if (_cells == null || GetActiveOreCount() >= maxActiveOres)
-            {
-                return false;
-            }
-
-            _emptyCellsBuffer.Clear();
-            for (int y = 0; y < rows; y++)
-            {
-                for (int x = 0; x < columns; x++)
-                {
-                    GridCell cell = _cells[x, y];
-                    if (cell.IsEmpty && !cell.isReserved)
-                    {
-                        _emptyCellsBuffer.Add(cell);
-                    }
-                }
-            }
-
-            if (_emptyCellsBuffer.Count == 0)
-            {
-                return false;
-            }
-
-            GridCell targetCell = _emptyCellsBuffer[Random.Range(0, _emptyCellsBuffer.Count)];
-            JellyType type = RollRandomJellyType();
-            SpawnOreAtCell(targetCell, type);
-            return true;
-        }
-
-        public JellyType RollRandomJellyType()
-        {
-            float bonusChance = ProductivityManager.Instance != null
-                ? ProductivityManager.Instance.GoldenDropBonus
-                : 0f;
-
-            float effectiveGoldenChance = Mathf.Clamp01(goldenSpawnChance + bonusChance);
-            if (Random.value < effectiveGoldenChance)
-            {
-                return JellyType.Golden;
-            }
-
-            JellyType[] normalTypes = JellyMetadata.MarketTypes;
-            return normalTypes[Random.Range(0, normalTypes.Length)];
-        }
-
-        private Sprite ResolveOreSprite(JellyType type, out bool tintWithMetadataColor)
-        {
-            Sprite dedicated = null;
-            switch (type)
-            {
-                case JellyType.Strawberry:
-                    dedicated = strawberryOreSprite;
-                    break;
-                case JellyType.Lemon:
-                    dedicated = lemonOreSprite;
-                    break;
-                case JellyType.Grape:
-                    dedicated = grapeOreSprite;
-                    break;
-                case JellyType.Golden:
-                    dedicated = goldenOreSprite;
-                    break;
-            }
-
-            if (dedicated != null)
-            {
-                tintWithMetadataColor = false;
-                return dedicated;
-            }
-
-            tintWithMetadataColor = true;
-            return oreSprite != null ? oreSprite : GetFallbackSprite();
-        }
-
-        private void SpawnOreAtCell(GridCell cell, JellyType type)
-        {
-            GameObject oreObj = new GameObject($"젤리광석_{JellyMetadata.GetDisplayName(type)}_{cell.X}_{cell.Y}");
-            oreObj.transform.SetParent(oresRoot, false);
-            oreObj.transform.position = cell.WorldPosition + new Vector3(0f, oreHeightOffset, 0f);
-
-            JellyOre ore = oreObj.AddComponent<JellyOre>();
-            Sprite resolvedOreSprite = ResolveOreSprite(type, out bool tintColor);
-            float durability = type == JellyType.Golden ? defaultOreDurability * 1.4f : defaultOreDurability;
-            int sortingOrder = GetIsoSortingOrder(cell.X, cell.Y, 0);
-            float scale = tintColor ? 0.64f : oreSpriteScale;
-
-            ore.Initialize(type, cell, resolvedOreSprite, sortingOrder, durability, tintColor, scale);
-
-            cell.CurrentOre = ore;
-            cell.isReserved = false;
-        }
-
-        public bool TryReserveNearestAvailableOre(Vector3 fromPosition, out GridCell reservedCell)
-        {
-            reservedCell = null;
-            if (_cells == null)
-            {
-                return false;
-            }
-
-            float bestDistSqr = float.MaxValue;
-            GridCell bestCell = null;
-
-            for (int y = 0; y < rows; y++)
-            {
-                for (int x = 0; x < columns; x++)
-                {
-                    GridCell cell = _cells[x, y];
-                    if (!cell.HasAvailableOre)
-                    {
-                        continue;
-                    }
-
-                    float distSqr = (cell.WorldPosition - fromPosition).sqrMagnitude;
-                    if (distSqr < bestDistSqr)
-                    {
-                        bestDistSqr = distSqr;
-                        bestCell = cell;
-                    }
-                }
-            }
-
-            if (bestCell != null && bestCell.TryReserve())
-            {
-                reservedCell = bestCell;
-                return true;
-            }
-
-            return false;
-        }
-
-        public void ReleaseReservation(GridCell cell)
-        {
-            if (cell != null)
-            {
-                cell.ReleaseReservation();
-            }
-        }
-
-        public void ConsumeOre(GridCell cell)
-        {
+            GridCell cell = GetCell(coord.x, coord.y);
             if (cell == null)
             {
                 return;
             }
 
-            if (cell.CurrentOre != null)
+            cell.isLockedWorkZone = true;
+
+            GameObject veinObj = new GameObject($"고정광맥_{JellyMetadata.GetDisplayName(type)}_{coord.x}_{coord.y}");
+            veinObj.transform.SetParent(veinsRoot, false);
+            veinObj.transform.position = cell.WorldPosition + new Vector3(0f, veinHeightOffset, 0f);
+
+            JellyOre vein = veinObj.AddComponent<JellyOre>();
+            Sprite sprite = GetJellySprite(type);
+            bool tint = sprite == _fallbackSprite;
+            int sortingOrder = GetIsoSortingOrder(coord.x, coord.y, 0);
+            vein.InitializeVein(type, cell, sprite, sortingOrder, tint, veinSpriteScale);
+
+            cell.CurrentOre = vein;
+            _veinCells.Add(cell);
+        }
+
+        private void CreateFixedDropoffCartAt(Vector2Int coord)
+        {
+            GridCell cell = GetCell(coord.x, coord.y);
+            if (cell == null)
             {
-                Destroy(cell.CurrentOre.gameObject);
+                return;
             }
 
-            cell.ClearOre();
+            cell.isLockedWorkZone = true;
+            cell.isDropoffCart = true;
+            _dropoffCartCell = cell;
+
+            GameObject cartObj = new GameObject($"젤리광차_{coord.x}_{coord.y}");
+            cartObj.transform.SetParent(veinsRoot, false);
+            cartObj.transform.position = cell.WorldPosition + new Vector3(0f, cartHeightOffset, 0f);
+            _dropoffCartBaseScale = new Vector3(cartSpriteScale, cartSpriteScale, 1f);
+            cartObj.transform.localScale = _dropoffCartBaseScale;
+
+            SpriteRenderer sr = cartObj.AddComponent<SpriteRenderer>();
+            sr.sprite = mineCartSprite != null ? mineCartSprite : GetFallbackSprite();
+            sr.color = mineCartSprite != null ? Color.white : new Color(0.65f, 0.45f, 0.25f, 1f);
+            sr.sortingOrder = GetIsoSortingOrder(coord.x, coord.y, 1);
+
+            _dropoffCartTransform = cartObj.transform;
+        }
+
+        private Sprite ResolveCatSprite(CatType type)
+        {
+            switch (type)
+            {
+                case CatType.Calico:
+                    return catCalicoSprite != null ? catCalicoSprite : catCheeseSprite;
+                case CatType.Black:
+                    return catBlackSprite != null ? catBlackSprite : catCheeseSprite;
+                default:
+                    return catCheeseSprite;
+            }
+        }
+
+        private Sprite ResolveDecoSprite(DecoType type)
+        {
+            switch (type)
+            {
+                case DecoType.PuddingTrampoline:
+                    return puddingTrampolineSprite != null ? puddingTrampolineSprite : GetFallbackSprite();
+                case DecoType.CatnipCushion:
+                    return catnipCushionSprite != null ? catnipCushionSprite : GetFallbackSprite();
+                case DecoType.SnackBowl:
+                    return snackBowlSprite != null ? snackBowlSprite : GetFallbackSprite();
+                default:
+                    return GetFallbackSprite();
+            }
+        }
+
+        private void CleanupDeadCats()
+        {
+            for (int i = _activeCats.Count - 1; i >= 0; i--)
+            {
+                if (_activeCats[i] == null)
+                {
+                    _activeCats.RemoveAt(i);
+                }
+            }
         }
 
         private static Font GetDefaultRuntimeFont()

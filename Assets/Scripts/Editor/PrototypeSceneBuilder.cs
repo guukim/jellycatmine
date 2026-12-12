@@ -30,11 +30,15 @@ namespace JellyMine.Editor
         private const string TruckArtPath = ArtFolder + "/golden_truck.png";
         private const string PuddingArtPath = ArtFolder + "/pudding_trampoline.png";
         private const string CatnipArtPath = ArtFolder + "/catnip_cushion.png";
+        private const string MineCartArtPath = ArtFolder + "/mine_cart.png";
+        private const string SnackBowlArtPath = ArtFolder + "/snack_bowl.png";
 
         private const string SpriteFolder = "Assets/Sprites/Prototype";
         private const string UiSquarePath = SpriteFolder + "/ProtoUISquare.png";
         private const string PuddingFallbackPath = SpriteFolder + "/ProtoPuddingTrampoline.png";
         private const string CatnipFallbackPath = SpriteFolder + "/ProtoCatnipCushion.png";
+        private const string MineCartFallbackPath = SpriteFolder + "/ProtoMineCart.png";
+        private const string SnackBowlFallbackPath = SpriteFolder + "/ProtoSnackBowl.png";
         private const string IsoHighlightPath = SpriteFolder + "/ProtoIsoHighlight.png";
 
         private const string SliceNameStrawberry = "Jelly_Strawberry";
@@ -74,6 +78,8 @@ namespace JellyMine.Editor
                 out Sprite truckSprite,
                 out Sprite puddingSprite,
                 out Sprite catnipSprite,
+                out Sprite mineCartSprite,
+                out Sprite snackBowlSprite,
                 out Dictionary<JellyType, Sprite> oreSprites);
 
             CleanupExistingPrototypeObjects();
@@ -92,21 +98,27 @@ namespace JellyMine.Editor
             PlacementController placementController = CreateManager<PlacementController>("꾸미기배치매니저", managersRoot.transform);
 
             GameObject catsRoot = new GameObject(CatsRootName);
+            GameObject veinsRoot = new GameObject("고정작업구역묶음");
+            veinsRoot.transform.SetParent(gridManager.transform, false);
 
             ConfigureSaveSystem(saveSystem, gameManager, marketManager, gridManager);
             ConfigureGridManager(
                 gridManager,
                 oreSprites,
+                mineCartSprite,
                 catCheeseSprite,
                 catCalicoSprite,
                 catBlackSprite,
                 puddingSprite,
                 catnipSprite,
+                snackBowlSprite,
                 uiSquareSprite,
-                catsRoot.transform);
+                catsRoot.transform,
+                veinsRoot.transform);
             ConfigureInputWatcher(inputWatcher, gridManager, gameManager);
 
             CreateDioramaIsland(islandSprite);
+            CreateFixedWorkZonePreview(veinsRoot.transform, gridManager, oreSprites, mineCartSprite);
             CreatePreviewStarterCat(catsRoot.transform, gridManager, gameManager, catCheeseSprite, uiSquareSprite);
 
             MarketPopupUI marketPopupUI = CreateMinimalHudCanvas(
@@ -124,7 +136,7 @@ namespace JellyMine.Editor
 
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log(
-                "[씬 자동 배치] 젤리 광산 고양이 Step 4(상점·개성 고양이·5x5 꾸미기·기능성 데코·세이브 확장) 배치가 완료되었습니다! " +
+                "[씬 자동 배치] 젤리 광산 고양이 — 고정 광맥·젤리 운반·고양이 일상 루틴 씬 배치가 완료되었습니다! " +
                 "단축키: F1(시세), F2(황금트럭), F3(+1000G), F4(초기화), F5(자리비움), F6(피버).");
         }
 
@@ -136,6 +148,8 @@ namespace JellyMine.Editor
             out Sprite truckSprite,
             out Sprite puddingSprite,
             out Sprite catnipSprite,
+            out Sprite mineCartSprite,
+            out Sprite snackBowlSprite,
             out Dictionary<JellyType, Sprite> oreSprites)
         {
             // 기본 4종 픽셀 아트
@@ -144,7 +158,7 @@ namespace JellyMine.Editor
             truckSprite = ConfigureSinglePixelSprite(TruckArtPath, 920f, new Vector2(0.5f, 0.48f));
             oreSprites = ConfigureAndLoadJellyOreSprites(JellyOresArtPath);
 
-            // Step 4 신규 픽셀 아트 4종 (Sprite 2D and UI, Point, Compression = None)
+            // 고양이·데코 픽셀 아트
             catCalicoSprite = ConfigureSinglePixelSprite(
                 CatCalicoArtPath,
                 pixelsPerUnit: 1024f,
@@ -168,6 +182,20 @@ namespace JellyMine.Editor
                     pixelsPerUnit: 1250f,
                     pivot: new Vector2(0.50f, 0.44f))
                 : EnsureFallbackDecoSprite(CatnipFallbackPath, GenerateCatnipCushionTexture, new Vector2(0.5f, 0.25f));
+
+            mineCartSprite = File.Exists(MineCartArtPath)
+                ? ConfigureSinglePixelSprite(
+                    MineCartArtPath,
+                    pixelsPerUnit: 920f,
+                    pivot: new Vector2(0.50f, 0.30f))
+                : EnsureFallbackDecoSprite(MineCartFallbackPath, GenerateMineCartTexture, new Vector2(0.5f, 0.30f));
+
+            snackBowlSprite = File.Exists(SnackBowlArtPath)
+                ? ConfigureSinglePixelSprite(
+                    SnackBowlArtPath,
+                    pixelsPerUnit: 1020f,
+                    pivot: new Vector2(0.50f, 0.38f))
+                : EnsureFallbackDecoSprite(SnackBowlFallbackPath, GenerateSnackBowlTexture, new Vector2(0.5f, 0.38f));
         }
 
         private static Sprite ConfigureSinglePixelSprite(string assetPath, float pixelsPerUnit, Vector2 pivot)
@@ -530,13 +558,16 @@ namespace JellyMine.Editor
         private static void ConfigureGridManager(
             GridManager gridManager,
             Dictionary<JellyType, Sprite> oreSprites,
+            Sprite mineCartSprite,
             Sprite catCheeseSprite,
             Sprite catCalicoSprite,
             Sprite catBlackSprite,
             Sprite puddingSprite,
             Sprite catnipSprite,
+            Sprite snackBowlSprite,
             Sprite uiSquareSprite,
-            Transform catsRoot)
+            Transform catsRoot,
+            Transform veinsRoot)
         {
             SerializedObject so = new SerializedObject(gridManager);
             so.FindProperty("columns").intValue = 5;
@@ -544,19 +575,28 @@ namespace JellyMine.Editor
             so.FindProperty("tileWidth").floatValue = 1.562f;
             so.FindProperty("tileHeight").floatValue = 0.827f;
             so.FindProperty("gridOriginOffset").vector2Value = new Vector2(0f, -0.685f);
-            so.FindProperty("oreHeightOffset").floatValue = -0.02f;
-            so.FindProperty("oreSpriteScale").floatValue = 0.96f;
+            so.FindProperty("veinHeightOffset").floatValue = 0.0f;
+            so.FindProperty("veinSpriteScale").floatValue = 1.18f;
+            so.FindProperty("cartHeightOffset").floatValue = 0.0f;
+            so.FindProperty("cartSpriteScale").floatValue = 1.0f;
             so.FindProperty("decoHeightOffset").floatValue = 0.0f;
             so.FindProperty("decoSpriteScale").floatValue = 1.0f;
-            so.FindProperty("showDebugTileSprites").boolValue = false;
 
+            so.FindProperty("strawberryVeinCoord").vector2IntValue = new Vector2Int(0, 4);
+            so.FindProperty("lemonVeinCoord").vector2IntValue = new Vector2Int(2, 4);
+            so.FindProperty("grapeVeinCoord").vector2IntValue = new Vector2Int(4, 4);
+            so.FindProperty("dropoffCartCoord").vector2IntValue = new Vector2Int(2, 0);
+
+            so.FindProperty("mineCartSprite").objectReferenceValue = mineCartSprite;
             so.FindProperty("catCheeseSprite").objectReferenceValue = catCheeseSprite;
             so.FindProperty("catCalicoSprite").objectReferenceValue = catCalicoSprite;
             so.FindProperty("catBlackSprite").objectReferenceValue = catBlackSprite;
             so.FindProperty("puddingTrampolineSprite").objectReferenceValue = puddingSprite;
             so.FindProperty("catnipCushionSprite").objectReferenceValue = catnipSprite;
+            so.FindProperty("snackBowlSprite").objectReferenceValue = snackBowlSprite;
             so.FindProperty("uiSquareSprite").objectReferenceValue = uiSquareSprite;
             so.FindProperty("catsRoot").objectReferenceValue = catsRoot;
+            so.FindProperty("veinsRoot").objectReferenceValue = veinsRoot;
 
             if (oreSprites != null)
             {
@@ -582,6 +622,48 @@ namespace JellyMine.Editor
             }
 
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void CreateFixedWorkZonePreview(
+            Transform veinsRoot,
+            GridManager gridManager,
+            Dictionary<JellyType, Sprite> oreSprites,
+            Sprite mineCartSprite)
+        {
+            CreatePreviewVein(veinsRoot, gridManager, new Vector2Int(0, 4), JellyType.Strawberry, oreSprites);
+            CreatePreviewVein(veinsRoot, gridManager, new Vector2Int(2, 4), JellyType.Lemon, oreSprites);
+            CreatePreviewVein(veinsRoot, gridManager, new Vector2Int(4, 4), JellyType.Grape, oreSprites);
+
+            Vector2Int cartCoord = new Vector2Int(2, 0);
+            GameObject cartObj = new GameObject("프리뷰_젤리광차");
+            cartObj.transform.SetParent(veinsRoot, false);
+            cartObj.transform.position = gridManager.GridToIsoWorld(cartCoord.x, cartCoord.y);
+            cartObj.transform.localScale = Vector3.one;
+            SpriteRenderer cartSr = cartObj.AddComponent<SpriteRenderer>();
+            cartSr.sprite = mineCartSprite;
+            cartSr.color = Color.white;
+            cartSr.sortingOrder = gridManager.GetIsoSortingOrder(cartCoord.x, cartCoord.y, 1);
+        }
+
+        private static void CreatePreviewVein(
+            Transform veinsRoot,
+            GridManager gridManager,
+            Vector2Int coord,
+            JellyType type,
+            Dictionary<JellyType, Sprite> oreSprites)
+        {
+            GameObject obj = new GameObject($"프리뷰_고정광맥_{JellyMetadata.GetDisplayName(type)}");
+            obj.transform.SetParent(veinsRoot, false);
+            obj.transform.position = gridManager.GridToIsoWorld(coord.x, coord.y);
+            obj.transform.localScale = new Vector3(1.18f, 1.18f, 1f);
+
+            SpriteRenderer sr = obj.AddComponent<SpriteRenderer>();
+            if (oreSprites != null && oreSprites.TryGetValue(type, out Sprite sprite))
+            {
+                sr.sprite = sprite;
+            }
+            sr.color = Color.white;
+            sr.sortingOrder = gridManager.GetIsoSortingOrder(coord.x, coord.y, 0);
         }
 
         private static void ConfigureInputWatcher(
@@ -627,9 +709,17 @@ namespace JellyMine.Editor
             sr.color = Color.white;
             sr.sortingOrder = gridManager.GetIsoSortingOrderForWorld(position, 2);
 
+            GameObject carryObj = new GameObject("운반젤리");
+            carryObj.transform.SetParent(catObj.transform, false);
+            carryObj.transform.localPosition = new Vector3(0f, 1.08f, 0f);
+            carryObj.transform.localScale = new Vector3(0.46f, 0.46f, 1f);
+            SpriteRenderer carrySr = carryObj.AddComponent<SpriteRenderer>();
+            carrySr.sortingOrder = sr.sortingOrder + 4;
+            carryObj.SetActive(false);
+
             GameObject bubbleObj = new GameObject("상태말풍선", typeof(RectTransform), typeof(Canvas));
             bubbleObj.transform.SetParent(catObj.transform, false);
-            bubbleObj.transform.localPosition = new Vector3(0f, 1.32f, 0f);
+            bubbleObj.transform.localPosition = new Vector3(0f, 1.46f, 0f);
             bubbleObj.transform.localScale = new Vector3(0.015f, 0.015f, 1f);
 
             Canvas bubbleCanvas = bubbleObj.GetComponent<Canvas>();
@@ -675,6 +765,7 @@ namespace JellyMine.Editor
             so.FindProperty("statusBubbleRoot").objectReferenceValue = bubbleObj;
             so.FindProperty("statusBubbleText").objectReferenceValue = bubbleText;
             so.FindProperty("statusBubbleCanvas").objectReferenceValue = bubbleCanvas;
+            so.FindProperty("carriedJellyRenderer").objectReferenceValue = carrySr;
             so.FindProperty("footStandOffsetY").floatValue = 0.02f;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
@@ -1082,7 +1173,7 @@ namespace JellyMine.Editor
                 palettePanel.transform,
                 uiSquareSprite,
                 defaultFont,
-                "푸딩트램펄린 (0)",
+                "푸딩 (0)",
                 10,
                 new Color(0.90f, 0.62f, 0.22f, 1f),
                 out Text puddingBtnText,
@@ -1092,7 +1183,7 @@ namespace JellyMine.Editor
             pRect.anchorMax = new Vector2(0f, 0f);
             pRect.pivot = new Vector2(0f, 0f);
             pRect.anchoredPosition = new Vector2(8f, 6f);
-            pRect.sizeDelta = new Vector2(158f, 26f);
+            pRect.sizeDelta = new Vector2(104f, 26f);
 
             Button catnipBtn = CreateUiButton(
                 "캣닙선택버튼",
@@ -1108,8 +1199,25 @@ namespace JellyMine.Editor
             cRect.anchorMin = new Vector2(0f, 0f);
             cRect.anchorMax = new Vector2(0f, 0f);
             cRect.pivot = new Vector2(0f, 0f);
-            cRect.anchoredPosition = new Vector2(172f, 6f);
-            cRect.sizeDelta = new Vector2(158f, 26f);
+            cRect.anchoredPosition = new Vector2(116f, 6f);
+            cRect.sizeDelta = new Vector2(108f, 26f);
+
+            Button snackBtn = CreateUiButton(
+                "밥그릇선택버튼",
+                palettePanel.transform,
+                uiSquareSprite,
+                defaultFont,
+                "밥그릇 (0)",
+                10,
+                new Color(0.24f, 0.23f, 0.34f, 1f),
+                out Text snackBtnText,
+                out Image snackBtnImage);
+            RectTransform sRect = snackBtn.GetComponent<RectTransform>();
+            sRect.anchorMin = new Vector2(0f, 0f);
+            sRect.anchorMax = new Vector2(0f, 0f);
+            sRect.pivot = new Vector2(0f, 0f);
+            sRect.anchoredPosition = new Vector2(228f, 6f);
+            sRect.sizeDelta = new Vector2(104f, 26f);
 
             Button exitBtn = CreateUiButton(
                 "꾸미기완료버튼",
@@ -1126,7 +1234,7 @@ namespace JellyMine.Editor
             eRect.anchorMax = new Vector2(1f, 0f);
             eRect.pivot = new Vector2(1f, 0f);
             eRect.anchoredPosition = new Vector2(-8f, 6f);
-            eRect.sizeDelta = new Vector2(60f, 26f);
+            eRect.sizeDelta = new Vector2(58f, 26f);
 
             SerializedObject pcSo = new SerializedObject(placementController);
             pcSo.FindProperty("gridManager").objectReferenceValue = gridManager;
@@ -1139,6 +1247,9 @@ namespace JellyMine.Editor
             pcSo.FindProperty("catnipSelectButton").objectReferenceValue = catnipBtn;
             pcSo.FindProperty("catnipSelectButtonText").objectReferenceValue = catnipBtnText;
             pcSo.FindProperty("catnipSelectButtonImage").objectReferenceValue = catnipBtnImage;
+            pcSo.FindProperty("snackBowlSelectButton").objectReferenceValue = snackBtn;
+            pcSo.FindProperty("snackBowlSelectButtonText").objectReferenceValue = snackBtnText;
+            pcSo.FindProperty("snackBowlSelectButtonImage").objectReferenceValue = snackBtnImage;
             pcSo.FindProperty("exitPlacementButton").objectReferenceValue = exitBtn;
             pcSo.FindProperty("helperStatusText").objectReferenceValue = helperText;
             pcSo.ApplyModifiedPropertiesWithoutUndo();
@@ -1380,8 +1491,8 @@ namespace JellyMine.Editor
                 rRect.anchorMin = new Vector2(0f, 1f);
                 rRect.anchorMax = new Vector2(1f, 1f);
                 rRect.pivot = new Vector2(0.5f, 1f);
-                rRect.anchoredPosition = new Vector2(0f, -8f - i * 74f);
-                rRect.sizeDelta = new Vector2(-12f, 66f);
+                rRect.anchoredPosition = new Vector2(0f, -6f - i * 60f);
+                rRect.sizeDelta = new Vector2(-12f, 54f);
 
                 Text rowTitle = CreateUiText(
                     "데코이름가격",
@@ -1392,7 +1503,7 @@ namespace JellyMine.Editor
                     FontStyle.Bold,
                     TextAnchor.MiddleLeft,
                     Color.white);
-                SetTopLeftRect(rowTitle.GetComponent<RectTransform>(), 10f, -8f, 290f, 20f);
+                SetTopLeftRect(rowTitle.GetComponent<RectTransform>(), 10f, -5f, 290f, 18f);
 
                 Text rowDesc = CreateUiText(
                     "데코설명",
@@ -1403,7 +1514,7 @@ namespace JellyMine.Editor
                     FontStyle.Normal,
                     TextAnchor.MiddleLeft,
                     new Color(0.76f, 0.76f, 0.88f, 1f));
-                SetTopLeftRect(rowDesc.GetComponent<RectTransform>(), 10f, -34f, 295f, 22f);
+                SetTopLeftRect(rowDesc.GetComponent<RectTransform>(), 10f, -27f, 295f, 20f);
 
                 Button buyBtn = CreateUiButton(
                     "데코구매버튼",
@@ -1420,7 +1531,7 @@ namespace JellyMine.Editor
                 bRect.anchorMax = new Vector2(1f, 0.5f);
                 bRect.pivot = new Vector2(1f, 0.5f);
                 bRect.anchoredPosition = new Vector2(-8f, 0f);
-                bRect.sizeDelta = new Vector2(68f, 38f);
+                bRect.sizeDelta = new Vector2(68f, 34f);
 
                 SerializedProperty rowProp = decoRowsProp.GetArrayElementAtIndex(i);
                 rowProp.FindPropertyRelative("decoType").enumValueIndex = (int)type;
@@ -2047,6 +2158,78 @@ namespace JellyMine.Editor
                         bool leafMark = Mathf.Abs(x - cx) < 6 && Mathf.Abs(y - (cy + 2)) < 4;
                         Color c = edge ? outline : (leafMark ? leaf : (y > cy ? mintLight : mintDark));
                         tex.SetPixel(x, y, c);
+                    }
+                    else
+                    {
+                        tex.SetPixel(x, y, Color.clear);
+                    }
+                }
+            }
+
+            tex.Apply();
+            return tex;
+        }
+
+        private static Texture2D GenerateMineCartTexture(int size)
+        {
+            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            Color wood = new Color(0.64f, 0.42f, 0.24f, 1f);
+            Color metal = new Color(0.32f, 0.32f, 0.38f, 1f);
+            Color outline = new Color(0.18f, 0.12f, 0.10f, 1f);
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    bool inBody = x >= 12 && x <= 51 && y >= 16 && y <= 44;
+                    bool inWheelL = (x - 22) * (x - 22) + (y - 14) * (y - 14) <= 36;
+                    bool inWheelR = (x - 42) * (x - 42) + (y - 14) * (y - 14) <= 36;
+
+                    if (inWheelL || inWheelR)
+                    {
+                        tex.SetPixel(x, y, metal);
+                    }
+                    else if (inBody)
+                    {
+                        bool edge = x <= 14 || x >= 49 || y <= 18 || y >= 42;
+                        tex.SetPixel(x, y, edge ? outline : wood);
+                    }
+                    else
+                    {
+                        tex.SetPixel(x, y, Color.clear);
+                    }
+                }
+            }
+
+            tex.Apply();
+            return tex;
+        }
+
+        private static Texture2D GenerateSnackBowlTexture(int size)
+        {
+            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
+            Color bowl = new Color(0.96f, 0.72f, 0.76f, 1f);
+            Color food = new Color(0.76f, 0.50f, 0.24f, 1f);
+            Color outline = new Color(0.34f, 0.18f, 0.16f, 1f);
+            float cx = (size - 1) * 0.5f;
+
+            for (int y = 0; y < size; y++)
+            {
+                for (int x = 0; x < size; x++)
+                {
+                    float dx = (x - cx) / 22f;
+                    float dy = (y - 24f) / 12f;
+                    float dist = dx * dx + dy * dy;
+                    float dxFood = (x - cx) / 14f;
+                    float dyFood = (y - 29f) / 6f;
+
+                    if (dxFood * dxFood + dyFood * dyFood <= 1f)
+                    {
+                        tex.SetPixel(x, y, food);
+                    }
+                    else if (dist <= 1f)
+                    {
+                        tex.SetPixel(x, y, dist > 0.82f ? outline : bowl);
                     }
                     else
                     {

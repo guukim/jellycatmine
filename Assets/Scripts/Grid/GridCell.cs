@@ -5,8 +5,9 @@ namespace JellyMine.Grid
     public enum GridCellState
     {
         Empty = 0,
-        Ore = 1,
-        Deco = 2
+        OreVein = 1,
+        DropoffCart = 2,
+        Deco = 3
     }
 
     public class GridCell
@@ -18,30 +19,38 @@ namespace JellyMine.Grid
         public DecoObject CurrentDeco { get; set; }
 
         public bool isReserved;
+        public bool isLockedWorkZone;
+        public bool isDropoffCart;
         public bool isDecoOccupied;
+        public int activeMinersCount;
 
         public GridCellState State
         {
             get
             {
-                if (CurrentDeco != null)
+                if (isDropoffCart)
                 {
-                    return GridCellState.Deco;
+                    return GridCellState.DropoffCart;
                 }
 
                 if (CurrentOre != null)
                 {
-                    return GridCellState.Ore;
+                    return GridCellState.OreVein;
+                }
+
+                if (CurrentDeco != null)
+                {
+                    return GridCellState.Deco;
                 }
 
                 return GridCellState.Empty;
             }
         }
 
-        public bool IsEmpty => CurrentOre == null && CurrentDeco == null;
-        public bool HasAvailableOre => CurrentOre != null && !isReserved;
+        public bool IsEmpty => !isLockedWorkZone && CurrentOre == null && CurrentDeco == null;
+        public bool HasOreVein => CurrentOre != null;
         public bool HasDeco => CurrentDeco != null;
-        public bool CanPlaceDeco => CurrentOre == null && CurrentDeco == null && !isReserved;
+        public bool CanPlaceDeco => !isLockedWorkZone && CurrentOre == null && CurrentDeco == null;
 
         public GridCell(int x, int y, Vector3 worldPosition)
         {
@@ -51,42 +60,15 @@ namespace JellyMine.Grid
             CurrentOre = null;
             CurrentDeco = null;
             isReserved = false;
+            isLockedWorkZone = false;
+            isDropoffCart = false;
             isDecoOccupied = false;
-        }
-
-        public bool TryReserve()
-        {
-            if (!HasAvailableOre)
-            {
-                return false;
-            }
-
-            isReserved = true;
-            return true;
-        }
-
-        public void ReleaseReservation()
-        {
-            isReserved = false;
-        }
-
-        public void ClearOre()
-        {
-            CurrentOre = null;
-            isReserved = false;
+            activeMinersCount = 0;
         }
 
         public void ClearDeco()
         {
             CurrentDeco = null;
-            isDecoOccupied = false;
-        }
-
-        public void Clear()
-        {
-            CurrentOre = null;
-            CurrentDeco = null;
-            isReserved = false;
             isDecoOccupied = false;
         }
     }

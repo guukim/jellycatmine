@@ -1,0 +1,2054 @@
+fileFormatVersion: 2
+guid: 6e7535f26d82f604983a523b66e881ed
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6678939659756466471
+    second: snack_bowl_0
+  - first:
+      213: -4996379285775689476
+    second: snack_bowl_1
+  - first:
+      213: -1523264358033193763
+    second: snack_bowl_2
+  - first:
+      213: -4542182996311398635
+    second: snack_bowl_3
+  - first:
+      213: 349348013428916699
+    second: snack_bowl_4
+  - first:
+      213: -3624233392981553690
+    second: snack_bowl_5
+  - first:
+      213: -9146476766935083958
+    second: snack_bowl_6
+  - first:
+      213: 5433689591176249221
+    second: snack_bowl_7
+  - first:
+      213: 3385856761374579690
+    second: snack_bowl_8
+  - first:
+      213: 8770791173419803041
+    second: snack_bowl_9
+  - first:
+      213: -3504835710047637245
+    second: snack_bowl_10
+  - first:
+      213: -1539496339979613045
+    second: snack_bowl_11
+  - first:
+      213: 2870805383288204099
+    second: snack_bowl_12
+  - first:
+      213: 2497927181428813608
+    second: snack_bowl_13
+  - first:
+      213: -1236757127934106065
+    second: snack_bowl_14
+  - first:
+      213: -8259156816685443957
+    second: snack_bowl_15
+  - first:
+      213: -8992929549798510152
+    second: snack_bowl_16
+  - first:
+      213: -6399999187911901311
+    second: snack_bowl_17
+  - first:
+      213: -2010206049909606015
+    second: snack_bowl_18
+  - first:
+      213: -3605808244450105326
+    second: snack_bowl_19
+  - first:
+      213: -6754501329223728337
+    second: snack_bowl_20
+  - first:
+      213: -5685606006111881075
+    second: snack_bowl_21
+  - first:
+      213: -2350327945118393843
+    second: snack_bowl_22
+  - first:
+      213: 807449241595085112
+    second: snack_bowl_23
+  - first:
+      213: -4725902060576029188
+    second: snack_bowl_24
+  - first:
+      213: -3163067168445809702
+    second: snack_bowl_25
+  - first:
+      213: -4093337173840362524
+    second: snack_bowl_26
+  - first:
+      213: 7331355439443754809
+    second: snack_bowl_27
+  - first:
+      213: -8939791371887494113
+    second: snack_bowl_28
+  - first:
+      213: -1481573196007853249
+    second: snack_bowl_29
+  - first:
+      213: 6907309439360291063
+    second: snack_bowl_30
+  - first:
+      213: 4585911976964425400
+    second: snack_bowl_31
+  - first:
+      213: -4526767998411407474
+    second: snack_bowl_32
+  - first:
+      213: 3964394299751791059
+    second: snack_bowl_33
+  - first:
+      213: 8283814047298957127
+    second: snack_bowl_34
+  - first:
+      213: -6350102610370221896
+    second: snack_bowl_35
+  - first:
+      213: -5686938552468093695
+    second: snack_bowl_36
+  - first:
+      213: 8167442614704843372
+    second: snack_bowl_37
+  - first:
+      213: -8109029435789032254
+    second: snack_bowl_38
+  - first:
+      213: 8294398319413345359
+    second: snack_bowl_39
+  - first:
+      213: 8784912325033743425
+    second: snack_bowl_40
+  - first:
+      213: -2583264073873305984
+    second: snack_bowl_41
+  - first:
+      213: -2801074355131447778
+    second: snack_bowl_42
+  - first:
+      213: 6944017596772390411
+    second: snack_bowl_43
+  - first:
+      213: -6369154831941628811
+    second: snack_bowl_44
+  - first:
+      213: 9153747742996178688
+    second: snack_bowl_45
+  - first:
+      213: -7800408907156990684
+    second: snack_bowl_46
+  - first:
+      213: -1177284964625480086
+    second: snack_bowl_47
+  - first:
+      213: 6128307024373509837
+    second: snack_bowl_48
+  - first:
+      213: -1172543374368399461
+    second: snack_bowl_49
+  - first:
+      213: 6502043352979473191
+    second: snack_bowl_50
+  - first:
+      213: 2194206514089172177
+    second: snack_bowl_51
+  - first:
+      213: -334958598741960755
+    second: snack_bowl_52
+  - first:
+      213: 1479844233268488683
+    second: snack_bowl_53
+  - first:
+      213: 3396749140961206517
+    second: snack_bowl_54
+  - first:
+      213: 8504969268362318321
+    second: snack_bowl_55
+  - first:
+      213: -5947931393643166855
+    second: snack_bowl_56
+  - first:
+      213: -4710143317892269017
+    second: snack_bowl_57
+  - first:
+      213: 4600201025323565712
+    second: snack_bowl_58
+  - first:
+      213: 2492929688692228511
+    second: snack_bowl_59
+  - first:
+      213: -4905602578514165714
+    second: snack_bowl_60
+  - first:
+      213: -236979449577400771
+    second: snack_bowl_61
+  - first:
+      213: 315890910602624225
+    second: snack_bowl_62
+  - first:
+      213: 5521568474808036302
+    second: snack_bowl_63
+  - first:
+      213: -1697355274975225184
+    second: snack_bowl_64
+  - first:
+      213: 7344237982737713185
+    second: snack_bowl_65
+  - first:
+      213: -3153923493402408901
+    second: snack_bowl_66
+  - first:
+      213: 8384063109180261630
+    second: snack_bowl_67
+  - first:
+      213: 466785697782092795
+    second: snack_bowl_68
+  - first:
+      213: 2820422475747180545
+    second: snack_bowl_69
+  - first:
+      213: -6298694275945393536
+    second: snack_bowl_70
+  - first:
+      213: 1554889898322463621
+    second: snack_bowl_71
+  - first:
+      213: -1974426073562404702
+    second: snack_bowl_72
+  - first:
+      213: 169122182378019094
+    second: snack_bowl_73
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: snack_bowl_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2047
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de82f714c3af43a0800000000000000
+      internalID: -6678939659756466471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_1
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 42
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf85834f28b49aab0800000000000000
+      internalID: -4996379285775689476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_2
+      rect:
+        serializedVersion: 2
+        x: 1068
+        y: 60
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd40b6013274cdae0800000000000000
+      internalID: -1523264358033193763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_3
+      rect:
+        serializedVersion: 2
+        x: 1169
+        y: 64
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5172a0061ace6f0c0800000000000000
+      internalID: -4542182996311398635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_4
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 63
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd14b63da2229d400800000000000000
+      internalID: 349348013428916699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_5
+      rect:
+        serializedVersion: 2
+        x: 1201
+        y: 95
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edc93c5ee224bdc0800000000000000
+      internalID: -3624233392981553690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_6
+      rect:
+        serializedVersion: 2
+        x: 1210
+        y: 99
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a44987037df211180800000000000000
+      internalID: -9146476766935083958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_7
+      rect:
+        serializedVersion: 2
+        x: 1215
+        y: 100
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f3ccde4e7586b40800000000000000
+      internalID: 5433689591176249221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_8
+      rect:
+        serializedVersion: 2
+        x: 1218
+        y: 52
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeb161219cafcfe20800000000000000
+      internalID: 3385856761374579690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_9
+      rect:
+        serializedVersion: 2
+        x: 1226
+        y: 62
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a1a1d24a1c18b970800000000000000
+      internalID: 8770791173419803041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_10
+      rect:
+        serializedVersion: 2
+        x: 1265
+        y: 31
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 301b18abd725c5fc0800000000000000
+      internalID: -3504835710047637245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_11
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 199
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c40824c3c92aae0800000000000000
+      internalID: -1539496339979613045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_12
+      rect:
+        serializedVersion: 2
+        x: 1339
+        y: 11
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34b2c22394627d720800000000000000
+      internalID: 2870805383288204099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_13
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 8
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82f6bd3798b6aa220800000000000000
+      internalID: 2497927181428813608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_14
+      rect:
+        serializedVersion: 2
+        x: 1376
+        y: 21
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f262e0cd1f726dee0800000000000000
+      internalID: -1236757127934106065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_15
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 127
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b84d73552a4916d80800000000000000
+      internalID: -8259156816685443957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_16
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 165
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b175269832b23380800000000000000
+      internalID: -8992929549798510152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_17
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 135
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18ff8b1b5a2ae27a0800000000000000
+      internalID: -6399999187911901311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_18
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 105
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189fbc58f305a14e0800000000000000
+      internalID: -2010206049909606015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_19
+      rect:
+        serializedVersion: 2
+        x: 1537
+        y: 39
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 218606d818895fdc0800000000000000
+      internalID: -3605808244450105326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_20
+      rect:
+        serializedVersion: 2
+        x: 1539
+        y: 76
+        width: 23
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2347b4f3d03342a0800000000000000
+      internalID: -6754501329223728337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_21
+      rect:
+        serializedVersion: 2
+        x: 1545
+        y: 124
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d88bfd8067ba811b0800000000000000
+      internalID: -5685606006111881075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_22
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 123
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0a5b8dbf25f16fd0800000000000000
+      internalID: -2350327945118393843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_23
+      rect:
+        serializedVersion: 2
+        x: 1548
+        y: 94
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8310f63aec2a43b00800000000000000
+      internalID: 807449241595085112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_24
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 196
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf544146d193a6eb0800000000000000
+      internalID: -4725902060576029188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_25
+      rect:
+        serializedVersion: 2
+        x: 1577
+        y: 96
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb36104b278a14d0800000000000000
+      internalID: -3163067168445809702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_26
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 576
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e3085f178b8137c0800000000000000
+      internalID: -4093337173840362524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_27
+      rect:
+        serializedVersion: 2
+        x: 1687
+        y: 6
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f3c22dde43eb560800000000000000
+      internalID: 7331355439443754809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_28
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 13
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1c3b80cc1b7fe380800000000000000
+      internalID: -8939791371887494113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_29
+      rect:
+        serializedVersion: 2
+        x: 1722
+        y: 5
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3336372705607be0800000000000000
+      internalID: -1481573196007853249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_30
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 179
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f0d5cea651bbdf50800000000000000
+      internalID: 6907309439360291063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_31
+      rect:
+        serializedVersion: 2
+        x: 1726
+        y: 32
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b68c2655ae64af30800000000000000
+      internalID: 4585911976964425400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_32
+      rect:
+        serializedVersion: 2
+        x: 1729
+        y: 16
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ff4124d70bd21c0800000000000000
+      internalID: -4526767998411407474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_33
+      rect:
+        serializedVersion: 2
+        x: 1783
+        y: 127
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d9f9428c9b540730800000000000000
+      internalID: 3964394299751791059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_34
+      rect:
+        serializedVersion: 2
+        x: 1787
+        y: 95
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f25aa8cf406f270800000000000000
+      internalID: 8283814047298957127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_35
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 132
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b82a95f157efd7a0800000000000000
+      internalID: -6350102610370221896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_36
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 129
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1054aa8648fe311b0800000000000000
+      internalID: -5686938552468093695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_37
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 108
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6aaedcf8c5985170800000000000000
+      internalID: 8167442614704843372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_38
+      rect:
+        serializedVersion: 2
+        x: 1867
+        y: 166
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4cb9e01b0f67f80800000000000000
+      internalID: -8109029435789032254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_39
+      rect:
+        serializedVersion: 2
+        x: 1868
+        y: 175
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4cba3e635f9b1370800000000000000
+      internalID: 8294398319413345359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_40
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 146
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 144569417374ae970800000000000000
+      internalID: 8784912325033743425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_41
+      rect:
+        serializedVersion: 2
+        x: 1873
+        y: 129
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08ec0c3f207662cd0800000000000000
+      internalID: -2583264073873305984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_42
+      rect:
+        serializedVersion: 2
+        x: 1874
+        y: 234
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e160fe8f6b59029d0800000000000000
+      internalID: -2801074355131447778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_43
+      rect:
+        serializedVersion: 2
+        x: 1877
+        y: 160
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b061ea9963b1e5060800000000000000
+      internalID: 6944017596772390411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_44
+      rect:
+        serializedVersion: 2
+        x: 1878
+        y: 166
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c08a2fc673c97a0800000000000000
+      internalID: -6369154831941628811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_45
+      rect:
+        serializedVersion: 2
+        x: 1878
+        y: 150
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00722d8d215a80f70800000000000000
+      internalID: 9153747742996178688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_46
+      rect:
+        serializedVersion: 2
+        x: 1879
+        y: 153
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4255d126d616fb390800000000000000
+      internalID: -7800408907156990684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_47
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 158
+        width: 18
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66071cef8179afe0800000000000000
+      internalID: -1177284964625480086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_48
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 174
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce605ef4ce1c0550800000000000000
+      internalID: 6128307024373509837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_49
+      rect:
+        serializedVersion: 2
+        x: 1887
+        y: 167
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f980f630a4abfe0800000000000000
+      internalID: -1172543374368399461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_50
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 147
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7230880faf5eb3a50800000000000000
+      internalID: 6502043352979473191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_51
+      rect:
+        serializedVersion: 2
+        x: 1897
+        y: 150
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc122cf233637e10800000000000000
+      internalID: 2194206514089172177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_52
+      rect:
+        serializedVersion: 2
+        x: 1900
+        y: 95
+        width: 59
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc7d58bddecf95bf0800000000000000
+      internalID: -334958598741960755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_53
+      rect:
+        serializedVersion: 2
+        x: 1901
+        y: 176
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be9e0e65d76798410800000000000000
+      internalID: 1479844233268488683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_54
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 186
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f02b12d85da32f20800000000000000
+      internalID: 3396749140961206517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_55
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 185
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f199520d78b70670800000000000000
+      internalID: 8504969268362318321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_56
+      rect:
+        serializedVersion: 2
+        x: 1913
+        y: 175
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 973418539e3b47da0800000000000000
+      internalID: -5947931393643166855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_57
+      rect:
+        serializedVersion: 2
+        x: 1914
+        y: 157
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72cf9d79b9532aeb0800000000000000
+      internalID: -4710143317892269017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_58
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 216
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0928cc9a57237df30800000000000000
+      internalID: 4600201025323565712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_59
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 177
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f918680085aa89220800000000000000
+      internalID: 2492929688692228511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_60
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 207
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e204c62227ccbebb0800000000000000
+      internalID: -4905602578514165714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_61
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 159
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d361fd8327416bcf0800000000000000
+      internalID: -236979449577400771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_62
+      rect:
+        serializedVersion: 2
+        x: 1945
+        y: 229
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ec7e3a0c15426400800000000000000
+      internalID: 315890910602624225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_63
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 140
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecbade7f54d80ac40800000000000000
+      internalID: 5521568474808036302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_64
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 164
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0aa5771de58c178e0800000000000000
+      internalID: -1697355274975225184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_65
+      rect:
+        serializedVersion: 2
+        x: 1971
+        y: 227
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128430ba889fbe560800000000000000
+      internalID: 7344237982737713185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_66
+      rect:
+        serializedVersion: 2
+        x: 1975
+        y: 232
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b388dfefa430b34d0800000000000000
+      internalID: -3153923493402408901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_67
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 208
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef485252afc2a5470800000000000000
+      internalID: 8384063109180261630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_68
+      rect:
+        serializedVersion: 2
+        x: 1980
+        y: 249
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3d8867e1b5a7600800000000000000
+      internalID: 466785697782092795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_69
+      rect:
+        serializedVersion: 2
+        x: 1981
+        y: 161
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10040776c47242720800000000000000
+      internalID: 2820422475747180545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_70
+      rect:
+        serializedVersion: 2
+        x: 1989
+        y: 224
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0821d7d8dea8698a0800000000000000
+      internalID: -6298694275945393536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_71
+      rect:
+        serializedVersion: 2
+        x: 2007
+        y: 226
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b8a56df14149510800000000000000
+      internalID: 1554889898322463621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_72
+      rect:
+        serializedVersion: 2
+        x: 2008
+        y: 190
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a82b0272fd6994e0800000000000000
+      internalID: -1974426073562404702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: snack_bowl_73
+      rect:
+        serializedVersion: 2
+        x: 2022
+        y: 195
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619d7449ab7d85200800000000000000
+      internalID: 169122182378019094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      snack_bowl_0: -6678939659756466471
+      snack_bowl_1: -4996379285775689476
+      snack_bowl_10: -3504835710047637245
+      snack_bowl_11: -1539496339979613045
+      snack_bowl_12: 2870805383288204099
+      snack_bowl_13: 2497927181428813608
+      snack_bowl_14: -1236757127934106065
+      snack_bowl_15: -8259156816685443957
+      snack_bowl_16: -8992929549798510152
+      snack_bowl_17: -6399999187911901311
+      snack_bowl_18: -2010206049909606015
+      snack_bowl_19: -3605808244450105326
+      snack_bowl_2: -1523264358033193763
+      snack_bowl_20: -6754501329223728337
+      snack_bowl_21: -5685606006111881075
+      snack_bowl_22: -2350327945118393843
+      snack_bowl_23: 807449241595085112
+      snack_bowl_24: -4725902060576029188
+      snack_bowl_25: -3163067168445809702
+      snack_bowl_26: -4093337173840362524
+      snack_bowl_27: 7331355439443754809
+      snack_bowl_28: -8939791371887494113
+      snack_bowl_29: -1481573196007853249
+      snack_bowl_3: -4542182996311398635
+      snack_bowl_30: 6907309439360291063
+      snack_bowl_31: 4585911976964425400
+      snack_bowl_32: -4526767998411407474
+      snack_bowl_33: 3964394299751791059
+      snack_bowl_34: 8283814047298957127
+      snack_bowl_35: -6350102610370221896
+      snack_bowl_36: -5686938552468093695
+      snack_bowl_37: 8167442614704843372
+      snack_bowl_38: -8109029435789032254
+      snack_bowl_39: 8294398319413345359
+      snack_bowl_4: 349348013428916699
+      snack_bowl_40: 8784912325033743425
+      snack_bowl_41: -2583264073873305984
+      snack_bowl_42: -2801074355131447778
+      snack_bowl_43: 6944017596772390411
+      snack_bowl_44: -6369154831941628811
+      snack_bowl_45: 9153747742996178688
+      snack_bowl_46: -7800408907156990684
+      snack_bowl_47: -1177284964625480086
+      snack_bowl_48: 6128307024373509837
+      snack_bowl_49: -1172543374368399461
+      snack_bowl_5: -3624233392981553690
+      snack_bowl_50: 6502043352979473191
+      snack_bowl_51: 2194206514089172177
+      snack_bowl_52: -334958598741960755
+      snack_bowl_53: 1479844233268488683
+      snack_bowl_54: 3396749140961206517
+      snack_bowl_55: 8504969268362318321
+      snack_bowl_56: -5947931393643166855
+      snack_bowl_57: -4710143317892269017
+      snack_bowl_58: 4600201025323565712
+      snack_bowl_59: 2492929688692228511
+      snack_bowl_6: -9146476766935083958
+      snack_bowl_60: -4905602578514165714
+      snack_bowl_61: -236979449577400771
+      snack_bowl_62: 315890910602624225
+      snack_bowl_63: 5521568474808036302
+      snack_bowl_64: -1697355274975225184
+      snack_bowl_65: 7344237982737713185
+      snack_bowl_66: -3153923493402408901
+      snack_bowl_67: 8384063109180261630
+      snack_bowl_68: 466785697782092795
+      snack_bowl_69: 2820422475747180545
+      snack_bowl_7: 5433689591176249221
+      snack_bowl_70: -6298694275945393536
+      snack_bowl_71: 1554889898322463621
+      snack_bowl_72: -1974426073562404702
+      snack_bowl_73: 169122182378019094
+      snack_bowl_8: 3385856761374579690
+      snack_bowl_9: 8770791173419803041
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

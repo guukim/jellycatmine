@@ -1,0 +1,5486 @@
+fileFormatVersion: 2
+guid: 3348e56a5fc9ae643a2f2ee7b659c0e9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5817873628804831107
+    second: mine_cart_0
+  - first:
+      213: -3750333420804450099
+    second: mine_cart_1
+  - first:
+      213: 9155537995279241694
+    second: mine_cart_2
+  - first:
+      213: -8631654440307084231
+    second: mine_cart_3
+  - first:
+      213: 2887520769670702661
+    second: mine_cart_4
+  - first:
+      213: -8813687404454284603
+    second: mine_cart_5
+  - first:
+      213: -6798792997759417795
+    second: mine_cart_6
+  - first:
+      213: 6446305651710130125
+    second: mine_cart_7
+  - first:
+      213: -8675675327320125057
+    second: mine_cart_8
+  - first:
+      213: 4019276753673385655
+    second: mine_cart_9
+  - first:
+      213: -4410088199191961132
+    second: mine_cart_10
+  - first:
+      213: -5700054226658933133
+    second: mine_cart_11
+  - first:
+      213: -8398159789657923178
+    second: mine_cart_12
+  - first:
+      213: -2602861033195188333
+    second: mine_cart_13
+  - first:
+      213: 289990420489689676
+    second: mine_cart_14
+  - first:
+      213: -5441312992544854236
+    second: mine_cart_15
+  - first:
+      213: 4101465002269712032
+    second: mine_cart_16
+  - first:
+      213: -6666566729891981323
+    second: mine_cart_17
+  - first:
+      213: 2077609151756421019
+    second: mine_cart_18
+  - first:
+      213: -6433311864658107721
+    second: mine_cart_19
+  - first:
+      213: 2517665116752426178
+    second: mine_cart_20
+  - first:
+      213: -7545360101763384826
+    second: mine_cart_21
+  - first:
+      213: -6517879229658977576
+    second: mine_cart_22
+  - first:
+      213: -9088074209108192899
+    second: mine_cart_23
+  - first:
+      213: -9051842942010333509
+    second: mine_cart_24
+  - first:
+      213: 645341073887109058
+    second: mine_cart_25
+  - first:
+      213: -414668008144814539
+    second: mine_cart_26
+  - first:
+      213: 6883279884085213129
+    second: mine_cart_27
+  - first:
+      213: -5784512166906913677
+    second: mine_cart_28
+  - first:
+      213: -8156505454633052320
+    second: mine_cart_29
+  - first:
+      213: -352640176714596650
+    second: mine_cart_30
+  - first:
+      213: 4800849898696515814
+    second: mine_cart_31
+  - first:
+      213: -2447263631919072527
+    second: mine_cart_32
+  - first:
+      213: 3580700101384044882
+    second: mine_cart_33
+  - first:
+      213: 8889488563867488038
+    second: mine_cart_34
+  - first:
+      213: -2319480294654858580
+    second: mine_cart_35
+  - first:
+      213: -7077596054680394093
+    second: mine_cart_36
+  - first:
+      213: -205201172514752898
+    second: mine_cart_37
+  - first:
+      213: 8514049792950287433
+    second: mine_cart_38
+  - first:
+      213: -2714768181445382832
+    second: mine_cart_39
+  - first:
+      213: 6623644797908288003
+    second: mine_cart_40
+  - first:
+      213: -7366877969805703652
+    second: mine_cart_41
+  - first:
+      213: 604064241376216084
+    second: mine_cart_42
+  - first:
+      213: -8952082143263368141
+    second: mine_cart_43
+  - first:
+      213: 971093642847617715
+    second: mine_cart_44
+  - first:
+      213: 6954096934348185590
+    second: mine_cart_45
+  - first:
+      213: -7733328288327325111
+    second: mine_cart_46
+  - first:
+      213: 1810399861975364199
+    second: mine_cart_47
+  - first:
+      213: 375487125111367031
+    second: mine_cart_48
+  - first:
+      213: 1387574871275147984
+    second: mine_cart_49
+  - first:
+      213: -5116989111755198176
+    second: mine_cart_50
+  - first:
+      213: -1799558737030975614
+    second: mine_cart_51
+  - first:
+      213: -8883194286811049447
+    second: mine_cart_52
+  - first:
+      213: -3889600396773094633
+    second: mine_cart_53
+  - first:
+      213: 2280756622523050724
+    second: mine_cart_54
+  - first:
+      213: -8579545543882856810
+    second: mine_cart_55
+  - first:
+      213: -5436806765764523695
+    second: mine_cart_56
+  - first:
+      213: 5503490810114975788
+    second: mine_cart_57
+  - first:
+      213: -6560232625714482459
+    second: mine_cart_58
+  - first:
+      213: -1672127360872398836
+    second: mine_cart_59
+  - first:
+      213: 2473952256687186633
+    second: mine_cart_60
+  - first:
+      213: 7053728459152373019
+    second: mine_cart_61
+  - first:
+      213: 2309310935442010271
+    second: mine_cart_62
+  - first:
+      213: 8646452031833491904
+    second: mine_cart_63
+  - first:
+      213: 3221620452885306260
+    second: mine_cart_64
+  - first:
+      213: -5116942109942029914
+    second: mine_cart_65
+  - first:
+      213: 2896642040916852736
+    second: mine_cart_66
+  - first:
+      213: -5988367713655299682
+    second: mine_cart_67
+  - first:
+      213: 7796909288704165351
+    second: mine_cart_68
+  - first:
+      213: -1625347328718863452
+    second: mine_cart_69
+  - first:
+      213: -1229024465266185247
+    second: mine_cart_70
+  - first:
+      213: -1603164386523091560
+    second: mine_cart_71
+  - first:
+      213: 2303909615535540200
+    second: mine_cart_72
+  - first:
+      213: -7759768950955105816
+    second: mine_cart_73
+  - first:
+      213: -3655835214657839982
+    second: mine_cart_74
+  - first:
+      213: 2436384907345383895
+    second: mine_cart_75
+  - first:
+      213: -4939180220229332323
+    second: mine_cart_76
+  - first:
+      213: 3059319820278629809
+    second: mine_cart_77
+  - first:
+      213: 6442048367319525547
+    second: mine_cart_78
+  - first:
+      213: 6284126684806536909
+    second: mine_cart_79
+  - first:
+      213: -2564509091964793691
+    second: mine_cart_80
+  - first:
+      213: -1769973549830926532
+    second: mine_cart_81
+  - first:
+      213: 4034012899015965271
+    second: mine_cart_82
+  - first:
+      213: 5582532834117558246
+    second: mine_cart_83
+  - first:
+      213: -2747518366616748146
+    second: mine_cart_84
+  - first:
+      213: 6515062354995637670
+    second: mine_cart_85
+  - first:
+      213: -1542404360432235785
+    second: mine_cart_86
+  - first:
+      213: 290414627767610836
+    second: mine_cart_87
+  - first:
+      213: 7525017880090091847
+    second: mine_cart_88
+  - first:
+      213: -4194853336955246220
+    second: mine_cart_89
+  - first:
+      213: 6490020168121379878
+    second: mine_cart_90
+  - first:
+      213: -1558514775557630238
+    second: mine_cart_91
+  - first:
+      213: -2371859018579531780
+    second: mine_cart_92
+  - first:
+      213: -1553024106048870252
+    second: mine_cart_93
+  - first:
+      213: -4421322365093857748
+    second: mine_cart_94
+  - first:
+      213: -6185084601956095396
+    second: mine_cart_95
+  - first:
+      213: 3312065352026015767
+    second: mine_cart_96
+  - first:
+      213: -7270516958620506563
+    second: mine_cart_97
+  - first:
+      213: 8550184588702088622
+    second: mine_cart_98
+  - first:
+      213: 2600383070507783952
+    second: mine_cart_99
+  - first:
+      213: -2918631686749457905
+    second: mine_cart_100
+  - first:
+      213: 6310554984635684556
+    second: mine_cart_101
+  - first:
+      213: 8413487372613815152
+    second: mine_cart_102
+  - first:
+      213: -6852381491085073927
+    second: mine_cart_103
+  - first:
+      213: -9112155655432245813
+    second: mine_cart_104
+  - first:
+      213: -2586684969340602371
+    second: mine_cart_105
+  - first:
+      213: -166366458596253006
+    second: mine_cart_106
+  - first:
+      213: -8485950680264549462
+    second: mine_cart_107
+  - first:
+      213: 5209859955165669293
+    second: mine_cart_108
+  - first:
+      213: -6582924009265049078
+    second: mine_cart_109
+  - first:
+      213: -5042347867214899098
+    second: mine_cart_110
+  - first:
+      213: 3889229333180110859
+    second: mine_cart_111
+  - first:
+      213: 870092154942958564
+    second: mine_cart_112
+  - first:
+      213: -8751942538340353227
+    second: mine_cart_113
+  - first:
+      213: 2385063686206626044
+    second: mine_cart_114
+  - first:
+      213: -2394874189956175474
+    second: mine_cart_115
+  - first:
+      213: 5287614978428380161
+    second: mine_cart_116
+  - first:
+      213: -5458076202819358562
+    second: mine_cart_117
+  - first:
+      213: -4555501049318307987
+    second: mine_cart_118
+  - first:
+      213: 6808869867362138504
+    second: mine_cart_119
+  - first:
+      213: 9145283173055797964
+    second: mine_cart_120
+  - first:
+      213: 3652544868341207758
+    second: mine_cart_121
+  - first:
+      213: 1755377234386113801
+    second: mine_cart_122
+  - first:
+      213: -3388431653561312038
+    second: mine_cart_123
+  - first:
+      213: -4136760428098789803
+    second: mine_cart_124
+  - first:
+      213: 6765628187795360968
+    second: mine_cart_125
+  - first:
+      213: 5407881365762847197
+    second: mine_cart_126
+  - first:
+      213: -3120212689346716366
+    second: mine_cart_127
+  - first:
+      213: 4158223568754616108
+    second: mine_cart_128
+  - first:
+      213: 4647615720883539779
+    second: mine_cart_129
+  - first:
+      213: 6324592734470647188
+    second: mine_cart_130
+  - first:
+      213: 2110749506323517707
+    second: mine_cart_131
+  - first:
+      213: 3278208774298800191
+    second: mine_cart_132
+  - first:
+      213: 2621561763588044644
+    second: mine_cart_133
+  - first:
+      213: -1590422233021037306
+    second: mine_cart_134
+  - first:
+      213: -2320964735569473226
+    second: mine_cart_135
+  - first:
+      213: -1281117009508975966
+    second: mine_cart_136
+  - first:
+      213: -4750193953084641502
+    second: mine_cart_137
+  - first:
+      213: -2132178444011539826
+    second: mine_cart_138
+  - first:
+      213: 3494304474859320456
+    second: mine_cart_139
+  - first:
+      213: 6996830776383256964
+    second: mine_cart_140
+  - first:
+      213: 4512502972558722501
+    second: mine_cart_141
+  - first:
+      213: -444782047706981925
+    second: mine_cart_142
+  - first:
+      213: 4328570705720475245
+    second: mine_cart_143
+  - first:
+      213: -6491415769491864468
+    second: mine_cart_144
+  - first:
+      213: 3835601320231446016
+    second: mine_cart_145
+  - first:
+      213: 3500985172311935268
+    second: mine_cart_146
+  - first:
+      213: 8241359690103635747
+    second: mine_cart_147
+  - first:
+      213: -8627880239895854878
+    second: mine_cart_148
+  - first:
+      213: -566065104018477060
+    second: mine_cart_149
+  - first:
+      213: -4916006886064197225
+    second: mine_cart_150
+  - first:
+      213: -2122416198537960898
+    second: mine_cart_151
+  - first:
+      213: -8775475579182395450
+    second: mine_cart_152
+  - first:
+      213: -5308722780820962570
+    second: mine_cart_153
+  - first:
+      213: 1353070984918012748
+    second: mine_cart_154
+  - first:
+      213: 4415386237702929640
+    second: mine_cart_155
+  - first:
+      213: 5991826794356104798
+    second: mine_cart_156
+  - first:
+      213: -770830330278395287
+    second: mine_cart_157
+  - first:
+      213: -5696986858638640071
+    second: mine_cart_158
+  - first:
+      213: -2742315731470757737
+    second: mine_cart_159
+  - first:
+      213: -4405551304111243774
+    second: mine_cart_160
+  - first:
+      213: 6859924322621847894
+    second: mine_cart_161
+  - first:
+      213: -257538436390278752
+    second: mine_cart_162
+  - first:
+      213: 8183995846582160994
+    second: mine_cart_163
+  - first:
+      213: 8092514709030997281
+    second: mine_cart_164
+  - first:
+      213: 9060728598957958342
+    second: mine_cart_165
+  - first:
+      213: 4357075863177252636
+    second: mine_cart_166
+  - first:
+      213: 1064104998769000415
+    second: mine_cart_167
+  - first:
+      213: 6926647688757931438
+    second: mine_cart_168
+  - first:
+      213: -9079919031622592841
+    second: mine_cart_169
+  - first:
+      213: 3200133565979292243
+    second: mine_cart_170
+  - first:
+      213: 7787910412890053899
+    second: mine_cart_171
+  - first:
+      213: 5474783605570850989
+    second: mine_cart_172
+  - first:
+      213: -6877980276422002575
+    second: mine_cart_173
+  - first:
+      213: -5403253973173640227
+    second: mine_cart_174
+  - first:
+      213: -5482900557530868075
+    second: mine_cart_175
+  - first:
+      213: 2947317769020545614
+    second: mine_cart_176
+  - first:
+      213: 898193492057448956
+    second: mine_cart_177
+  - first:
+      213: -5756918293385882156
+    second: mine_cart_178
+  - first:
+      213: 4661355040160295752
+    second: mine_cart_179
+  - first:
+      213: -3077102711057642504
+    second: mine_cart_180
+  - first:
+      213: -6948158196511650613
+    second: mine_cart_181
+  - first:
+      213: -2300042394207682219
+    second: mine_cart_182
+  - first:
+      213: -1553803526085078096
+    second: mine_cart_183
+  - first:
+      213: 3122779165675500594
+    second: mine_cart_184
+  - first:
+      213: 6303366097402429597
+    second: mine_cart_185
+  - first:
+      213: -2708379255530757019
+    second: mine_cart_186
+  - first:
+      213: 7156031421315040085
+    second: mine_cart_187
+  - first:
+      213: -1982570468266138404
+    second: mine_cart_188
+  - first:
+      213: -6113846126189397758
+    second: mine_cart_189
+  - first:
+      213: 6975485397076233272
+    second: mine_cart_190
+  - first:
+      213: -2296010243024402675
+    second: mine_cart_191
+  - first:
+      213: -2715327560943449393
+    second: mine_cart_192
+  - first:
+      213: -1972257835186499327
+    second: mine_cart_193
+  - first:
+      213: 1303175158667671957
+    second: mine_cart_194
+  - first:
+      213: -1219010582015991292
+    second: mine_cart_195
+  - first:
+      213: 5360787837501690610
+    second: mine_cart_196
+  - first:
+      213: 1575901371582333471
+    second: mine_cart_197
+  - first:
+      213: -7790505541211549190
+    second: mine_cart_198
+  - first:
+      213: -3084158576344634347
+    second: mine_cart_199
+  - first:
+      213: -2542044555003296472
+    second: mine_cart_200
+  - first:
+      213: 187502123587817760
+    second: mine_cart_201
+  - first:
+      213: 6749856162142518296
+    second: mine_cart_202
+  - first:
+      213: -5542899733876921967
+    second: mine_cart_203
+  - first:
+      213: 2475585166793546732
+    second: mine_cart_204
+  - first:
+      213: 8540692266152471713
+    second: mine_cart_205
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: mine_cart_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2048
+        height: 2028
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d78a9fe42c2c24fa0800000000000000
+      internalID: -5817873628804831107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_1
+      rect:
+        serializedVersion: 2
+        x: 743
+        y: 2024
+        width: 71
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc8dca7bf9324fbc0800000000000000
+      internalID: -3750333420804450099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_2
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 2030
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed116307c410f0f70800000000000000
+      internalID: 9155537995279241694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_3
+      rect:
+        serializedVersion: 2
+        x: 842
+        y: 2024
+        width: 61
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 934b29dd404363880800000000000000
+      internalID: -8631654440307084231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_4
+      rect:
+        serializedVersion: 2
+        x: 897
+        y: 2034
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 546e8cd57d8821820800000000000000
+      internalID: 2887520769670702661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_5
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 2024
+        width: 39
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c2fa28a00e7fa580800000000000000
+      internalID: -8813687404454284603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_6
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 2015
+        width: 19
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3203234ac5d5a1a0800000000000000
+      internalID: -6798792997759417795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_7
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 2034
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc776c316d0e57950800000000000000
+      internalID: 6446305651710130125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_8
+      rect:
+        serializedVersion: 2
+        x: 939
+        y: 2040
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f719678614fc99780800000000000000
+      internalID: -8675675327320125057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_9
+      rect:
+        serializedVersion: 2
+        x: 942
+        y: 2024
+        width: 322
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6ffa499e657c730800000000000000
+      internalID: 4019276753673385655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_10
+      rect:
+        serializedVersion: 2
+        x: 1395
+        y: 2023
+        width: 65
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1650306283cc2c0800000000000000
+      internalID: -4410088199191961132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_11
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 2039
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 376c78b81e655e0b0800000000000000
+      internalID: -5700054226658933133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_12
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 2032
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691687aaa2eb37b80800000000000000
+      internalID: -8398159789657923178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_13
+      rect:
+        serializedVersion: 2
+        x: 1456
+        y: 2024
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fc1bc4ea7c0ebd0800000000000000
+      internalID: -2602861033195188333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_14
+      rect:
+        serializedVersion: 2
+        x: 1463
+        y: 2028
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4add8140c0460400800000000000000
+      internalID: 289990420489689676
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_15
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 2038
+        width: 19
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42f65af99a29c74b0800000000000000
+      internalID: -5441312992544854236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_16
+      rect:
+        serializedVersion: 2
+        x: 1467
+        y: 2039
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ae9bf660b45be830800000000000000
+      internalID: 4101465002269712032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_17
+      rect:
+        serializedVersion: 2
+        x: 1468
+        y: 2024
+        width: 19
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f7d95151e89b73a0800000000000000
+      internalID: -6666566729891981323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_18
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 2033
+        width: 28
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b97ca80148625dc10800000000000000
+      internalID: 2077609151756421019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_19
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 2021
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b26fb9b1f848b6a0800000000000000
+      internalID: -6433311864658107721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_20
+      rect:
+        serializedVersion: 2
+        x: 1491
+        y: 2032
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c4bb63a51b80f220800000000000000
+      internalID: 2517665116752426178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_21
+      rect:
+        serializedVersion: 2
+        x: 1495
+        y: 2030
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60afcf7e6fe794790800000000000000
+      internalID: -7545360101763384826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_22
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 2039
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8daa743bf57db85a0800000000000000
+      internalID: -6517879229658977576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_23
+      rect:
+        serializedVersion: 2
+        x: 1497
+        y: 2009
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7197b158aca0e180800000000000000
+      internalID: -9088074209108192899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_24
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 2033
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6e8de8dc4616280800000000000000
+      internalID: -9051842942010333509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_25
+      rect:
+        serializedVersion: 2
+        x: 1503
+        y: 2030
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf920c9946b4f800800000000000000
+      internalID: 645341073887109058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_26
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 2019
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53e3fc2c4adce3af0800000000000000
+      internalID: -414668008144814539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_27
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 2032
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c7bd7cd592568f50800000000000000
+      internalID: 6883279884085213129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_28
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 2030
+        width: 28
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37c9694f4d849bfa0800000000000000
+      internalID: -5784512166906913677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_29
+      rect:
+        serializedVersion: 2
+        x: 1525
+        y: 2022
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0679f0801854ece80800000000000000
+      internalID: -8156505454633052320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_30
+      rect:
+        serializedVersion: 2
+        x: 1542
+        y: 2016
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6de356da0ab2b1bf0800000000000000
+      internalID: -352640176714596650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_31
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 2021
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e0a6cffb8b00a240800000000000000
+      internalID: 4800849898696515814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_32
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 1936
+        width: 202
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa3bb361b2990ed0800000000000000
+      internalID: -2447263631919072527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_33
+      rect:
+        serializedVersion: 2
+        x: 1876
+        y: 1985
+        width: 142
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251833655c331b130800000000000000
+      internalID: 3580700101384044882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_34
+      rect:
+        serializedVersion: 2
+        x: 2009
+        y: 2038
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62f083410cecd5b70800000000000000
+      internalID: 8889488563867488038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_35
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 2019
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caa249d06fc8fcfd0800000000000000
+      internalID: -2319480294654858580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_36
+      rect:
+        serializedVersion: 2
+        x: 2011
+        y: 2024
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 396a11113e357cd90800000000000000
+      internalID: -7077596054680394093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_37
+      rect:
+        serializedVersion: 2
+        x: 2012
+        y: 1713
+        width: 36
+        height: 320
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76b3ccee9af62df0800000000000000
+      internalID: -205201172514752898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_38
+      rect:
+        serializedVersion: 2
+        x: 2013
+        y: 2030
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c3ac46d2bf72670800000000000000
+      internalID: 8514049792950287433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_39
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 2020
+        width: 26
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d2a61f8b4335ad0800000000000000
+      internalID: -2714768181445382832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_40
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 2015
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30200b1a9d9ebeb50800000000000000
+      internalID: 6623644797908288003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_41
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 2015
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c168412948793c990800000000000000
+      internalID: -7366877969805703652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_42
+      rect:
+        serializedVersion: 2
+        x: 1511
+        y: 2008
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 414ceb02a31126800800000000000000
+      internalID: 604064241376216084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_43
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 2016
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33c5baa88b0d3c380800000000000000
+      internalID: -8952082143263368141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_44
+      rect:
+        serializedVersion: 2
+        x: 2004
+        y: 2005
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b28299e5840a7d00800000000000000
+      internalID: 971093642847617715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_45
+      rect:
+        serializedVersion: 2
+        x: 2011
+        y: 2013
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ffd471415ae18060800000000000000
+      internalID: 6954096934348185590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_46
+      rect:
+        serializedVersion: 2
+        x: 1459
+        y: 2002
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94a25ca05e2bda490800000000000000
+      internalID: -7733328288327325111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_47
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 2004
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76235722515df1910800000000000000
+      internalID: 1810399861975364199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_48
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 2006
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 775eef50d8ff53500800000000000000
+      internalID: 375487125111367031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_49
+      rect:
+        serializedVersion: 2
+        x: 1491
+        y: 2005
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d21d956ef7a14310800000000000000
+      internalID: 1387574871275147984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_50
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 2008
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0213a4a838dccf8b0800000000000000
+      internalID: -5116989111755198176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_51
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 2000
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f61d6fcdea607e0800000000000000
+      internalID: -1799558737030975614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_52
+      rect:
+        serializedVersion: 2
+        x: 1544
+        y: 2001
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91219df7cdd88b480800000000000000
+      internalID: -8883194286811049447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_53
+      rect:
+        serializedVersion: 2
+        x: 874
+        y: 2001
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b0f101c0d550ac0800000000000000
+      internalID: -3889600396773094633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_54
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 1995
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea2b907010e6af10800000000000000
+      internalID: 2280756622523050724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_55
+      rect:
+        serializedVersion: 2
+        x: 1520
+        y: 1978
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 696a392c8c45fe880800000000000000
+      internalID: -8579545543882856810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_56
+      rect:
+        serializedVersion: 2
+        x: 1532
+        y: 1988
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1594a2e4d059c84b0800000000000000
+      internalID: -5436806765764523695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_57
+      rect:
+        serializedVersion: 2
+        x: 1451
+        y: 1993
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c28a789abb3506c40800000000000000
+      internalID: 5503490810114975788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_58
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 1984
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e23c5c3f2f55f4a0800000000000000
+      internalID: -6560232625714482459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_59
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 1982
+        width: 21
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c004dfb46096bc8e0800000000000000
+      internalID: -1672127360872398836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_60
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 1988
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2ad1b487e355220800000000000000
+      internalID: 2473952256687186633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_61
+      rect:
+        serializedVersion: 2
+        x: 875
+        y: 1984
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1537dd49a0e3e160800000000000000
+      internalID: 7053728459152373019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_62
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 1983
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9032fe7f025c0020800000000000000
+      internalID: 2309310935442010271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_63
+      rect:
+        serializedVersion: 2
+        x: 1495
+        y: 1976
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c9c3e4ef4e5ef770800000000000000
+      internalID: 8646452031833491904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_64
+      rect:
+        serializedVersion: 2
+        x: 1487
+        y: 1968
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b9c57abbe75bc20800000000000000
+      internalID: 3221620452885306260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_65
+      rect:
+        serializedVersion: 2
+        x: 1510
+        y: 1968
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a1eaa00348fcf8b0800000000000000
+      internalID: -5116942109942029914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_66
+      rect:
+        serializedVersion: 2
+        x: 1524
+        y: 1972
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 000cf42d690f23820800000000000000
+      internalID: 2896642040916852736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_67
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 1968
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91682bca4b05eca0800000000000000
+      internalID: -5988367713655299682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_68
+      rect:
+        serializedVersion: 2
+        x: 1499
+        y: 1956
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e5c72330bf243c60800000000000000
+      internalID: 7796909288704165351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_69
+      rect:
+        serializedVersion: 2
+        x: 1505
+        y: 1955
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a3051b473b9179e0800000000000000
+      internalID: -1625347328718863452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_70
+      rect:
+        serializedVersion: 2
+        x: 1517
+        y: 1952
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb6b8fa2c0a1fee0800000000000000
+      internalID: -1229024465266185247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_71
+      rect:
+        serializedVersion: 2
+        x: 1519
+        y: 1963
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89debb00c7a60c9e0800000000000000
+      internalID: -1603164386523091560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_72
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 1951
+        width: 18
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e74a94b69129ff10800000000000000
+      internalID: 2303909615535540200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_73
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 1952
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e1273b8043cf4490800000000000000
+      internalID: -7759768950955105816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_74
+      rect:
+        serializedVersion: 2
+        x: 1514
+        y: 1939
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c94f0ed3dd34dc0800000000000000
+      internalID: -3655835214657839982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_75
+      rect:
+        serializedVersion: 2
+        x: 1530
+        y: 1924
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d1d17a2a27cfc120800000000000000
+      internalID: 2436384907345383895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_76
+      rect:
+        serializedVersion: 2
+        x: 1479
+        y: 1904
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92589332c1847bb0800000000000000
+      internalID: -4939180220229332323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_77
+      rect:
+        serializedVersion: 2
+        x: 1946
+        y: 512
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b50506ea23e47a20800000000000000
+      internalID: 3059319820278629809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_78
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 479
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba827ffcbd0c66950800000000000000
+      internalID: 6442048367319525547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_79
+      rect:
+        serializedVersion: 2
+        x: 1981
+        y: 473
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dce5273dce3b53750800000000000000
+      internalID: 6284126684806536909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_80
+      rect:
+        serializedVersion: 2
+        x: 1978
+        y: 470
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5accd267198096cd0800000000000000
+      internalID: -2564509091964793691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_81
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 296
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3f8d742f6acf67e0800000000000000
+      internalID: -1769973549830926532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_82
+      rect:
+        serializedVersion: 2
+        x: 1466
+        y: 250
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75ab039cb51bbf730800000000000000
+      internalID: 4034012899015965271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_83
+      rect:
+        serializedVersion: 2
+        x: 1485
+        y: 245
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef188cf804297d40800000000000000
+      internalID: 5582532834117558246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_84
+      rect:
+        serializedVersion: 2
+        x: 1518
+        y: 230
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8f72ff3a9aded9d0800000000000000
+      internalID: -2747518366616748146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_85
+      rect:
+        serializedVersion: 2
+        x: 1523
+        y: 229
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ade80f81b62a6a50800000000000000
+      internalID: 6515062354995637670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_86
+      rect:
+        serializedVersion: 2
+        x: 1454
+        y: 209
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa4c6cf767489ae0800000000000000
+      internalID: -1542404360432235785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_87
+      rect:
+        serializedVersion: 2
+        x: 1471
+        y: 208
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dd6aa5b092c70400800000000000000
+      internalID: 290414627767610836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_88
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 206
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741ab3784eb3e6860800000000000000
+      internalID: 7525017880090091847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_89
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 185
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479abe58d13e8c5c0800000000000000
+      internalID: -4194853336955246220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_90
+      rect:
+        serializedVersion: 2
+        x: 1481
+        y: 195
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62ceef115fe211a50800000000000000
+      internalID: 6490020168121379878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_91
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 191
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e690b9a11b0f5ae0800000000000000
+      internalID: -1558514775557630238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_92
+      rect:
+        serializedVersion: 2
+        x: 1430
+        y: 175
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf7a24c0ac6751fd0800000000000000
+      internalID: -2371859018579531780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_93
+      rect:
+        serializedVersion: 2
+        x: 1431
+        y: 164
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 498a657cdcc827ae0800000000000000
+      internalID: -1553024106048870252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_94
+      rect:
+        serializedVersion: 2
+        x: 1817
+        y: 166
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c26371febbe44a2c0800000000000000
+      internalID: -4421322365093857748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_95
+      rect:
+        serializedVersion: 2
+        x: 1823
+        y: 162
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a2ba2135a2a2aa0800000000000000
+      internalID: -6185084601956095396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_96
+      rect:
+        serializedVersion: 2
+        x: 1771
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 718c36cb3e1d6fd20800000000000000
+      internalID: 3312065352026015767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_97
+      rect:
+        serializedVersion: 2
+        x: 1894
+        y: 39
+        width: 74
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d36a8f3d85fe91b90800000000000000
+      internalID: -7270516958620506563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_98
+      rect:
+        serializedVersion: 2
+        x: 1860
+        y: 114
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead7b95259b58a670800000000000000
+      internalID: 8550184588702088622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_99
+      rect:
+        serializedVersion: 2
+        x: 1999
+        y: 107
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0175e8d00aa661420800000000000000
+      internalID: 2600383070507783952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_100
+      rect:
+        serializedVersion: 2
+        x: 1815
+        y: 99
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f027919c1ffee77d0800000000000000
+      internalID: -2918631686749457905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_101
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 95
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6d7c2e258939750800000000000000
+      internalID: 6310554984635684556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_102
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 103
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b81e65036b2c470800000000000000
+      internalID: 8413487372613815152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_103
+      rect:
+        serializedVersion: 2
+        x: 1880
+        y: 94
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f1a96ed65377e0a0800000000000000
+      internalID: -6852381491085073927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_104
+      rect:
+        serializedVersion: 2
+        x: 1893
+        y: 106
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcde4eba5be1b8180800000000000000
+      internalID: -9112155655432245813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_105
+      rect:
+        serializedVersion: 2
+        x: 2015
+        y: 106
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df77c98a9bf3a1cd0800000000000000
+      internalID: -2586684969340602371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_106
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 94
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b2a4dc5692f0bdf0800000000000000
+      internalID: -166366458596253006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_107
+      rect:
+        serializedVersion: 2
+        x: 1959
+        y: 86
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aabd85911d8db3a80800000000000000
+      internalID: -8485950680264549462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_108
+      rect:
+        serializedVersion: 2
+        x: 1966
+        y: 89
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7ae25b6042d4840800000000000000
+      internalID: 5209859955165669293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_109
+      rect:
+        serializedVersion: 2
+        x: 1975
+        y: 95
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a02dd5ccd71c4a4a0800000000000000
+      internalID: -6582924009265049078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_110
+      rect:
+        serializedVersion: 2
+        x: 1989
+        y: 94
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66815bc845bf50ab0800000000000000
+      internalID: -5042347867214899098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_111
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 81
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b08da36f87159f530800000000000000
+      internalID: 3889229333180110859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_112
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 66
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ebaa397430331c00800000000000000
+      internalID: 870092154942958564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_113
+      rect:
+        serializedVersion: 2
+        x: 1896
+        y: 72
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53bb79391aada8680800000000000000
+      internalID: -8751942538340353227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_114
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 73
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf8970739c2791120800000000000000
+      internalID: 2385063686206626044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_115
+      rect:
+        serializedVersion: 2
+        x: 1964
+        y: 71
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8929e1ec92b3ced0800000000000000
+      internalID: -2394874189956175474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_116
+      rect:
+        serializedVersion: 2
+        x: 1968
+        y: 61
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1042242dec1616940800000000000000
+      internalID: 5287614978428380161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_117
+      rect:
+        serializedVersion: 2
+        x: 1648
+        y: 67
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9070f59c940144b0800000000000000
+      internalID: -5458076202819358562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_118
+      rect:
+        serializedVersion: 2
+        x: 1821
+        y: 63
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6786758eeb97c0c0800000000000000
+      internalID: -4555501049318307987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_119
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 66
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8893bf5c117fd7e50800000000000000
+      internalID: 6808869867362138504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_120
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 63
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cca195497929aee70800000000000000
+      internalID: 9145283173055797964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_121
+      rect:
+        serializedVersion: 2
+        x: 1911
+        y: 72
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec257aba43270b230800000000000000
+      internalID: 3652544868341207758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_122
+      rect:
+        serializedVersion: 2
+        x: 1912
+        y: 65
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90554665b4a5c5810800000000000000
+      internalID: 1755377234386113801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_123
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 65
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcd9cf1d5fd9f0d0800000000000000
+      internalID: -3388431653561312038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_124
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 67
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55e5742ee464796c0800000000000000
+      internalID: -4136760428098789803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_125
+      rect:
+        serializedVersion: 2
+        x: 1989
+        y: 70
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cc89efadf654ed50800000000000000
+      internalID: 6765628187795360968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_126
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 59
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1bfb13377ac0b40800000000000000
+      internalID: 5407881365762847197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_127
+      rect:
+        serializedVersion: 2
+        x: 2002
+        y: 71
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d92d33717c2b4d0800000000000000
+      internalID: -3120212689346716366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_128
+      rect:
+        serializedVersion: 2
+        x: 2007
+        y: 63
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c27a648fd4af4b930800000000000000
+      internalID: 4158223568754616108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_129
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 57
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34fc8cfbfd5af7040800000000000000
+      internalID: 4647615720883539779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_130
+      rect:
+        serializedVersion: 2
+        x: 1863
+        y: 56
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49da327359775c750800000000000000
+      internalID: 6324592734470647188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_131
+      rect:
+        serializedVersion: 2
+        x: 1880
+        y: 54
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b019e362e73ea4d10800000000000000
+      internalID: 2110749506323517707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_132
+      rect:
+        serializedVersion: 2
+        x: 1924
+        y: 53
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3016a3f2898e7d20800000000000000
+      internalID: 3278208774298800191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_133
+      rect:
+        serializedVersion: 2
+        x: 1929
+        y: 54
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467796bc888a16420800000000000000
+      internalID: 2621561763588044644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_134
+      rect:
+        serializedVersion: 2
+        x: 1961
+        y: 56
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 605c5edc76fade9e0800000000000000
+      internalID: -1590422233021037306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_135
+      rect:
+        serializedVersion: 2
+        x: 1975
+        y: 56
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6315c28bed64acfd0800000000000000
+      internalID: -2320964735569473226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_136
+      rect:
+        serializedVersion: 2
+        x: 1985
+        y: 56
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aab1841ede883ee0800000000000000
+      internalID: -1281117009508975966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_137
+      rect:
+        serializedVersion: 2
+        x: 1991
+        y: 62
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22f6e2c64cbe31eb0800000000000000
+      internalID: -4750193953084641502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_138
+      rect:
+        serializedVersion: 2
+        x: 2007
+        y: 54
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8272fe700bf862e0800000000000000
+      internalID: -2132178444011539826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_139
+      rect:
+        serializedVersion: 2
+        x: 1648
+        y: 52
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8843c0108634e7030800000000000000
+      internalID: 3494304474859320456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_140
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 49
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48938d3358cb91160800000000000000
+      internalID: 6996830776383256964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_141
+      rect:
+        serializedVersion: 2
+        x: 1934
+        y: 47
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c5c1479b81af9e30800000000000000
+      internalID: 4512502972558722501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_142
+      rect:
+        serializedVersion: 2
+        x: 1972
+        y: 50
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd954fb8511d3d9f0800000000000000
+      internalID: -444782047706981925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_143
+      rect:
+        serializedVersion: 2
+        x: 1972
+        y: 40
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6e71a38f1c221c30800000000000000
+      internalID: 4328570705720475245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_144
+      rect:
+        serializedVersion: 2
+        x: 1988
+        y: 53
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c64811a20cbd9e5a0800000000000000
+      internalID: -6491415769491864468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_145
+      rect:
+        serializedVersion: 2
+        x: 1991
+        y: 42
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0062a60341bca3530800000000000000
+      internalID: 3835601320231446016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_146
+      rect:
+        serializedVersion: 2
+        x: 2004
+        y: 52
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4290097177ff59030800000000000000
+      internalID: 3500985172311935268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_147
+      rect:
+        serializedVersion: 2
+        x: 2004
+        y: 44
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32fb9da39f03f5270800000000000000
+      internalID: 8241359690103635747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_148
+      rect:
+        serializedVersion: 2
+        x: 1858
+        y: 40
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e0456062ac934880800000000000000
+      internalID: -8627880239895854878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_149
+      rect:
+        serializedVersion: 2
+        x: 1859
+        y: 44
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cffeb3b79cee428f0800000000000000
+      internalID: -566065104018477060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_150
+      rect:
+        serializedVersion: 2
+        x: 1867
+        y: 40
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 791f4c288c5d6cbb0800000000000000
+      internalID: -4916006886064197225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_151
+      rect:
+        serializedVersion: 2
+        x: 1876
+        y: 34
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e322c9466b9ab82e0800000000000000
+      internalID: -2122416198537960898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_152
+      rect:
+        serializedVersion: 2
+        x: 1886
+        y: 40
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cfc7b7847f373680800000000000000
+      internalID: -8775475579182395450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_153
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 31
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f28426f1c0a356b0800000000000000
+      internalID: -5308722780820962570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_154
+      rect:
+        serializedVersion: 2
+        x: 1895
+        y: 36
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c431de354e217c210800000000000000
+      internalID: 1353070984918012748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_155
+      rect:
+        serializedVersion: 2
+        x: 1925
+        y: 23
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ec7e64b36a964d30800000000000000
+      internalID: 4415386237702929640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_156
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 42
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e534139be372350800000000000000
+      internalID: 5991826794356104798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_157
+      rect:
+        serializedVersion: 2
+        x: 1942
+        y: 43
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962c8ad06e57d45f0800000000000000
+      internalID: -770830330278395287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_158
+      rect:
+        serializedVersion: 2
+        x: 1943
+        y: 28
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c76c0d2ac30f0b0800000000000000
+      internalID: -5696986858638640071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_159
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 41
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79058b32f5651f9d0800000000000000
+      internalID: -2742315731470757737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_160
+      rect:
+        serializedVersion: 2
+        x: 1999
+        y: 28
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20eb0b63e665cd2c0800000000000000
+      internalID: -4405551304111243774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_161
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 31
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 659ffe373d8533f50800000000000000
+      internalID: 6859924322621847894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_162
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 36
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9a2f6182a0d6cf0800000000000000
+      internalID: -257538436390278752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_163
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 32
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e4dce9cd4639170800000000000000
+      internalID: 8183995846582160994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_164
+      rect:
+        serializedVersion: 2
+        x: 1829
+        y: 30
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12d8a6b70436e4070800000000000000
+      internalID: 8092514709030997281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_165
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 33
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4ac1ba7ac2ebd70800000000000000
+      internalID: 9060728598957958342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_166
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 34
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1fcb1ca961777c30800000000000000
+      internalID: 4357075863177252636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_167
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 30
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdff757cbd574ce00800000000000000
+      internalID: 1064104998769000415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_168
+      rect:
+        serializedVersion: 2
+        x: 1879
+        y: 31
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ead62bcbf55602060800000000000000
+      internalID: 6926647688757931438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_169
+      rect:
+        serializedVersion: 2
+        x: 1905
+        y: 15
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b693da8fb5adf180800000000000000
+      internalID: -9079919031622592841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_170
+      rect:
+        serializedVersion: 2
+        x: 1918
+        y: 32
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 352fff1f588296c20800000000000000
+      internalID: 3200133565979292243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_171
+      rect:
+        serializedVersion: 2
+        x: 1937
+        y: 30
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0d90e62247341c60800000000000000
+      internalID: 7787910412890053899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_172
+      rect:
+        serializedVersion: 2
+        x: 1970
+        y: 10
+        width: 31
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da0de20cea65afb40800000000000000
+      internalID: 5474783605570850989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_173
+      rect:
+        serializedVersion: 2
+        x: 1971
+        y: 30
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17839b331618c80a0800000000000000
+      internalID: -6877980276422002575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_174
+      rect:
+        serializedVersion: 2
+        x: 1616
+        y: 18
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd364c99329c305b0800000000000000
+      internalID: -5403253973173640227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_175
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 28
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 596d4991ef2d8e3b0800000000000000
+      internalID: -5482900557530868075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_176
+      rect:
+        serializedVersion: 2
+        x: 1857
+        y: 22
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4a9aa635e9f6e820800000000000000
+      internalID: 2947317769020545614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_177
+      rect:
+        serializedVersion: 2
+        x: 1883
+        y: 26
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1e6a1e836077c00800000000000000
+      internalID: 898193492057448956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_178
+      rect:
+        serializedVersion: 2
+        x: 1890
+        y: 26
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d559c940515b10b0800000000000000
+      internalID: -5756918293385882156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_179
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 26
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84b2bbc46b570b040800000000000000
+      internalID: 4661355040160295752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_180
+      rect:
+        serializedVersion: 2
+        x: 1921
+        y: 23
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fb8402336feb45d0800000000000000
+      internalID: -3077102711057642504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_181
+      rect:
+        serializedVersion: 2
+        x: 1949
+        y: 16
+        width: 20
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcc44b5eeee239f90800000000000000
+      internalID: -6948158196511650613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_182
+      rect:
+        serializedVersion: 2
+        x: 1996
+        y: 20
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55189ece0ab9410e0800000000000000
+      internalID: -2300042394207682219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_183
+      rect:
+        serializedVersion: 2
+        x: 1854
+        y: 19
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b313f8ece7cf6ae0800000000000000
+      internalID: -1553803526085078096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_184
+      rect:
+        serializedVersion: 2
+        x: 1869
+        y: 15
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23434122b17565b20800000000000000
+      internalID: 3122779165675500594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_185
+      rect:
+        serializedVersion: 2
+        x: 1880
+        y: 2
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9089e4a11e0a7750800000000000000
+      internalID: 6303366097402429597
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_186
+      rect:
+        serializedVersion: 2
+        x: 1914
+        y: 12
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5646d0daa67e96ad0800000000000000
+      internalID: -2708379255530757019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_187
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 14
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5534405d9a45f4360800000000000000
+      internalID: 7156031421315040085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_188
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 18
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd421d8c9ae7c74e0800000000000000
+      internalID: -1982570468266138404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_189
+      rect:
+        serializedVersion: 2
+        x: 1931
+        y: 0
+        width: 29
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 209351d3751472ba0800000000000000
+      internalID: -6113846126189397758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_190
+      rect:
+        serializedVersion: 2
+        x: 1957
+        y: 8
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83c47acc207edc060800000000000000
+      internalID: 6975485397076233272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_191
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 14
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d074fd749dee220e0800000000000000
+      internalID: -2296010243024402675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_192
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 0
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca432148f7315ad0800000000000000
+      internalID: -2715327560943449393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_193
+      rect:
+        serializedVersion: 2
+        x: 1283
+        y: 5
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1015a38c2f121a4e0800000000000000
+      internalID: -1972257835186499327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_194
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 0
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 599ff7cf6eec51210800000000000000
+      internalID: 1303175158667671957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_195
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 0
+        width: 35
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 402ae719554351fe0800000000000000
+      internalID: -1219010582015991292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_196
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 5
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f2d582b228556a40800000000000000
+      internalID: 5360787837501690610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_197
+      rect:
+        serializedVersion: 2
+        x: 1923
+        y: 0
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f12473ea2f9bed510800000000000000
+      internalID: 1575901371582333471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_198
+      rect:
+        serializedVersion: 2
+        x: 1956
+        y: 4
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af19f537c7092e390800000000000000
+      internalID: -7790505541211549190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_199
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 4
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ce00a8d1ed235d0800000000000000
+      internalID: -3084158576344634347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_200
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 0
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82500df02f7d8bcd0800000000000000
+      internalID: -2542044555003296472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_201
+      rect:
+        serializedVersion: 2
+        x: 2005
+        y: 9
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 021551f10342a9200800000000000000
+      internalID: 187502123587817760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_202
+      rect:
+        serializedVersion: 2
+        x: 2011
+        y: 3
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c7c7dca6e4cad50800000000000000
+      internalID: 6749856162142518296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_203
+      rect:
+        serializedVersion: 2
+        x: 1949
+        y: 2
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 199a8a04f0aa313b0800000000000000
+      internalID: -5542899733876921967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_204
+      rect:
+        serializedVersion: 2
+        x: 1975
+        y: 0
+        width: 9
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ceb94fdc79b0b5220800000000000000
+      internalID: 2475585166793546732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: mine_cart_205
+      rect:
+        serializedVersion: 2
+        x: 1987
+        y: 0
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aca1f39d52a68670800000000000000
+      internalID: 8540692266152471713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      mine_cart_0: -5817873628804831107
+      mine_cart_1: -3750333420804450099
+      mine_cart_10: -4410088199191961132
+      mine_cart_100: -2918631686749457905
+      mine_cart_101: 6310554984635684556
+      mine_cart_102: 8413487372613815152
+      mine_cart_103: -6852381491085073927
+      mine_cart_104: -9112155655432245813
+      mine_cart_105: -2586684969340602371
+      mine_cart_106: -166366458596253006
+      mine_cart_107: -8485950680264549462
+      mine_cart_108: 5209859955165669293
+      mine_cart_109: -6582924009265049078
+      mine_cart_11: -5700054226658933133
+      mine_cart_110: -5042347867214899098
+      mine_cart_111: 3889229333180110859
+      mine_cart_112: 870092154942958564
+      mine_cart_113: -8751942538340353227
+      mine_cart_114: 2385063686206626044
+      mine_cart_115: -2394874189956175474
+      mine_cart_116: 5287614978428380161
+      mine_cart_117: -5458076202819358562
+      mine_cart_118: -4555501049318307987
+      mine_cart_119: 6808869867362138504
+      mine_cart_12: -8398159789657923178
+      mine_cart_120: 9145283173055797964
+      mine_cart_121: 3652544868341207758
+      mine_cart_122: 1755377234386113801
+      mine_cart_123: -3388431653561312038
+      mine_cart_124: -4136760428098789803
+      mine_cart_125: 6765628187795360968
+      mine_cart_126: 5407881365762847197
+      mine_cart_127: -3120212689346716366
+      mine_cart_128: 4158223568754616108
+      mine_cart_129: 4647615720883539779
+      mine_cart_13: -2602861033195188333
+      mine_cart_130: 6324592734470647188
+      mine_cart_131: 2110749506323517707
+      mine_cart_132: 3278208774298800191
+      mine_cart_133: 2621561763588044644
+      mine_cart_134: -1590422233021037306
+      mine_cart_135: -2320964735569473226
+      mine_cart_136: -1281117009508975966
+      mine_cart_137: -4750193953084641502
+      mine_cart_138: -2132178444011539826
+      mine_cart_139: 3494304474859320456
+      mine_cart_14: 289990420489689676
+      mine_cart_140: 6996830776383256964
+      mine_cart_141: 4512502972558722501
+      mine_cart_142: -444782047706981925
+      mine_cart_143: 4328570705720475245
+      mine_cart_144: -6491415769491864468
+      mine_cart_145: 3835601320231446016
+      mine_cart_146: 3500985172311935268
+      mine_cart_147: 8241359690103635747
+      mine_cart_148: -8627880239895854878
+      mine_cart_149: -566065104018477060
+      mine_cart_15: -5441312992544854236
+      mine_cart_150: -4916006886064197225
+      mine_cart_151: -2122416198537960898
+      mine_cart_152: -8775475579182395450
+      mine_cart_153: -5308722780820962570
+      mine_cart_154: 1353070984918012748
+      mine_cart_155: 4415386237702929640
+      mine_cart_156: 5991826794356104798
+      mine_cart_157: -770830330278395287
+      mine_cart_158: -5696986858638640071
+      mine_cart_159: -2742315731470757737
+      mine_cart_16: 4101465002269712032
+      mine_cart_160: -4405551304111243774
+      mine_cart_161: 6859924322621847894
+      mine_cart_162: -257538436390278752
+      mine_cart_163: 8183995846582160994
+      mine_cart_164: 8092514709030997281
+      mine_cart_165: 9060728598957958342
+      mine_cart_166: 4357075863177252636
+      mine_cart_167: 1064104998769000415
+      mine_cart_168: 6926647688757931438
+      mine_cart_169: -9079919031622592841
+      mine_cart_17: -6666566729891981323
+      mine_cart_170: 3200133565979292243
+      mine_cart_171: 7787910412890053899
+      mine_cart_172: 5474783605570850989
+      mine_cart_173: -6877980276422002575
+      mine_cart_174: -5403253973173640227
+      mine_cart_175: -5482900557530868075
+      mine_cart_176: 2947317769020545614
+      mine_cart_177: 898193492057448956
+      mine_cart_178: -5756918293385882156
+      mine_cart_179: 4661355040160295752
+      mine_cart_18: 2077609151756421019
+      mine_cart_180: -3077102711057642504
+      mine_cart_181: -6948158196511650613
+      mine_cart_182: -2300042394207682219
+      mine_cart_183: -1553803526085078096
+      mine_cart_184: 3122779165675500594
+      mine_cart_185: 6303366097402429597
+      mine_cart_186: -2708379255530757019
+      mine_cart_187: 7156031421315040085
+      mine_cart_188: -1982570468266138404
+      mine_cart_189: -6113846126189397758
+      mine_cart_19: -6433311864658107721
+      mine_cart_190: 6975485397076233272
+      mine_cart_191: -2296010243024402675
+      mine_cart_192: -2715327560943449393
+      mine_cart_193: -1972257835186499327
+      mine_cart_194: 1303175158667671957
+      mine_cart_195: -1219010582015991292
+      mine_cart_196: 5360787837501690610
+      mine_cart_197: 1575901371582333471
+      mine_cart_198: -7790505541211549190
+      mine_cart_199: -3084158576344634347
+      mine_cart_2: 9155537995279241694
+      mine_cart_20: 2517665116752426178
+      mine_cart_200: -2542044555003296472
+      mine_cart_201: 187502123587817760
+      mine_cart_202: 6749856162142518296
+      mine_cart_203: -5542899733876921967
+      mine_cart_204: 2475585166793546732
+      mine_cart_205: 8540692266152471713
+      mine_cart_21: -7545360101763384826
+      mine_cart_22: -6517879229658977576
+      mine_cart_23: -9088074209108192899
+      mine_cart_24: -9051842942010333509
+      mine_cart_25: 645341073887109058
+      mine_cart_26: -414668008144814539
+      mine_cart_27: 6883279884085213129
+      mine_cart_28: -5784512166906913677
+      mine_cart_29: -8156505454633052320
+      mine_cart_3: -8631654440307084231
+      mine_cart_30: -352640176714596650
+      mine_cart_31: 4800849898696515814
+      mine_cart_32: -2447263631919072527
+      mine_cart_33: 3580700101384044882
+      mine_cart_34: 8889488563867488038
+      mine_cart_35: -2319480294654858580
+      mine_cart_36: -7077596054680394093
+      mine_cart_37: -205201172514752898
+      mine_cart_38: 8514049792950287433
+      mine_cart_39: -2714768181445382832
+      mine_cart_4: 2887520769670702661
+      mine_cart_40: 6623644797908288003
+      mine_cart_41: -7366877969805703652
+      mine_cart_42: 604064241376216084
+      mine_cart_43: -8952082143263368141
+      mine_cart_44: 971093642847617715
+      mine_cart_45: 6954096934348185590
+      mine_cart_46: -7733328288327325111
+      mine_cart_47: 1810399861975364199
+      mine_cart_48: 375487125111367031
+      mine_cart_49: 1387574871275147984
+      mine_cart_5: -8813687404454284603
+      mine_cart_50: -5116989111755198176
+      mine_cart_51: -1799558737030975614
+      mine_cart_52: -8883194286811049447
+      mine_cart_53: -3889600396773094633
+      mine_cart_54: 2280756622523050724
+      mine_cart_55: -8579545543882856810
+      mine_cart_56: -5436806765764523695
+      mine_cart_57: 5503490810114975788
+      mine_cart_58: -6560232625714482459
+      mine_cart_59: -1672127360872398836
+      mine_cart_6: -6798792997759417795
+      mine_cart_60: 2473952256687186633
+      mine_cart_61: 7053728459152373019
+      mine_cart_62: 2309310935442010271
+      mine_cart_63: 8646452031833491904
+      mine_cart_64: 3221620452885306260
+      mine_cart_65: -5116942109942029914
+      mine_cart_66: 2896642040916852736
+      mine_cart_67: -5988367713655299682
+      mine_cart_68: 7796909288704165351
+      mine_cart_69: -1625347328718863452
+      mine_cart_7: 6446305651710130125
+      mine_cart_70: -1229024465266185247
+      mine_cart_71: -1603164386523091560
+      mine_cart_72: 2303909615535540200
+      mine_cart_73: -7759768950955105816
+      mine_cart_74: -3655835214657839982
+      mine_cart_75: 2436384907345383895
+      mine_cart_76: -4939180220229332323
+      mine_cart_77: 3059319820278629809
+      mine_cart_78: 6442048367319525547
+      mine_cart_79: 6284126684806536909
+      mine_cart_8: -8675675327320125057
+      mine_cart_80: -2564509091964793691
+      mine_cart_81: -1769973549830926532
+      mine_cart_82: 4034012899015965271
+      mine_cart_83: 5582532834117558246
+      mine_cart_84: -2747518366616748146
+      mine_cart_85: 6515062354995637670
+      mine_cart_86: -1542404360432235785
+      mine_cart_87: 290414627767610836
+      mine_cart_88: 7525017880090091847
+      mine_cart_89: -4194853336955246220
+      mine_cart_9: 4019276753673385655
+      mine_cart_90: 6490020168121379878
+      mine_cart_91: -1558514775557630238
+      mine_cart_92: -2371859018579531780
+      mine_cart_93: -1553024106048870252
+      mine_cart_94: -4421322365093857748
+      mine_cart_95: -6185084601956095396
+      mine_cart_96: 3312065352026015767
+      mine_cart_97: -7270516958620506563
+      mine_cart_98: 8550184588702088622
+      mine_cart_99: 2600383070507783952
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

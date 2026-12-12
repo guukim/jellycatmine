@@ -1,5 +1,4 @@
 using System.Collections;
-using System.Collections.Generic;
 using JellyMine.Core;
 using JellyMine.Grid;
 using UnityEngine;
@@ -10,14 +9,19 @@ namespace JellyMine.Cat
     public enum CatState
     {
         Idle = 0,
-        MoveToOre = 1,
+        MoveToVein = 1,
         Mining = 2,
-        Slacking = 3,
-        Startled = 4,
-        Stunned = 5,
-        Bounced = 6,
-        MoveToCushion = 7,
-        Sleep = 8
+        CarryToCart = 3,
+        Deposit = 4,
+        Slacking = 5,
+        Startled = 6,
+        Stunned = 7,
+        MoveToDeco = 8,
+        Sleep = 9,
+        Bounced = 10,
+        EatingSnack = 11,
+        MoveToLoaf = 12,
+        Loaf = 13
     }
 
     [RequireComponent(typeof(SpriteRenderer))]
@@ -32,48 +36,59 @@ namespace JellyMine.Cat
         [SerializeField] private GameObject statusBubbleRoot;
         [SerializeField] private Text statusBubbleText;
         [SerializeField] private Canvas statusBubbleCanvas;
+        [SerializeField] private SpriteRenderer carriedJellyRenderer;
 
         [Header("이동 및 채굴 설정")]
         [SerializeField] private float moveSpeed = 2.6f;
-        [SerializeField] private float miningPower = 1.0f;
+        [SerializeField] private float miningDuration = 1.6f;
+        [SerializeField] private float depositDuration = 0.25f;
         [SerializeField] private float stopDistance = 0.20f;
-        [SerializeField] private float idleSearchInterval = 0.25f;
+        [SerializeField] private float idleSearchInterval = 0.20f;
         [SerializeField] private float startledDuration = 0.8f;
         [SerializeField] private float footStandOffsetY = 0.02f;
 
-        [Header("개성 및 데코 상호작용 수치")]
+        [Header("개성 및 일상 루틴 수치")]
+        [SerializeField, Range(0f, 1f)] private float baseGoldenBonusChance = 0.05f;
+        [SerializeField, Range(0f, 1f)] private float feverGoldenBonusChance = 0.15f;
         [SerializeField, Range(0f, 1f)] private float calicoEatChance = 0.10f;
-        [SerializeField] private float calicoBuffDuration = 10f;
+        [SerializeField] private float calicoBuffDuration = 10.0f;
         [SerializeField, Range(0f, 1f)] private float blackDynamiteChance = 0.15f;
         [SerializeField] private float blackStunDuration = 3.0f;
-        [SerializeField, Range(0f, 1f)] private float trampolineTriggerChance = 0.45f;
-        [SerializeField] private float trampolineCheckInterval = 0.30f;
-        [SerializeField] private float trampolineCooldown = 6.0f;
-        [SerializeField] private float bounceDuration = 0.90f;
-        [SerializeField] private float cushionSleepDuration = 5.0f;
+        [SerializeField] private float cushionSleepDuration = 4.5f;
         [SerializeField] private float catnipBuffDuration = 15.0f;
+        [SerializeField] private float trampolinePlayDuration = 4.0f;
+        [SerializeField] private float snackEatDuration = 4.5f;
+        [SerializeField] private float loafRestDuration = 4.0f;
 
         private SpriteRenderer _spriteRenderer;
-        private GridCell _targetCell;
-        private GridCell _targetCushionCell;
+        private GridCell _targetVeinCell;
+        private Vector3 _veinStandOffset;
+        private GridCell _targetDecoCell;
+        private GridCell _targetLoafCell;
+
         private float _searchTimer;
         private float _animTimer;
+        private float _miningElapsed;
+        private float _depositTimer;
         private float _startledTimer;
         private float _sparkleTimer;
         private float _stunTimer;
+        private float _routineTimer;
         private float _bubbleAutoHideTimer;
 
-        // 개성 버프 및 피로도 / 데코 상태
+        // 운반 중인 젤리 데이터
+        private JellyType _carriedJellyType;
+        private int _carriedAmount;
+        private bool _hasGoldenBonus;
+
+        // 개성 버프 및 일상 루틴 피로도
         private float _calicoBuffTimer;
         private float _catnipBuffTimer;
-        private int _fatigueCount;
-        private int _fatigueThreshold;
-        private float _sleepTimer;
-        private float _trampolineCheckTimer;
-        private float _trampolineCooldownTimer;
-        private float _bounceElapsed;
+        private int _snackBonusCharges;
+        private int _workCount;
+        private int _routineThreshold;
         private Vector3 _bounceOriginPos;
-        private bool _bounceRewardGranted;
+        private int _lastBounceCycle;
 
         private Vector3 _baseScale;
         private Color _baseColor = Color.white;
@@ -92,9 +107,10 @@ namespace JellyMine.Cat
                 _baseColor = _spriteRenderer.color;
             }
 
-            _fatigueThreshold = Random.Range(3, 5);
+            _routineThreshold = Random.Range(2, 4); // 2~3회 작업 후 일상 루틴
             ApplyBubbleFont();
             HideBubble();
+            HideCarriedJelly();
         }
 
         public void ConfigureRuntime(
@@ -104,6 +120,7 @@ namespace JellyMine.Cat
             GameObject bubbleRoot,
             Text bubbleText,
             Canvas bubbleCanvas,
+            SpriteRenderer carryRenderer,
             Color baseCoatColor)
         {
             catType = type;
@@ -112,6 +129,7 @@ namespace JellyMine.Cat
             statusBubbleRoot = bubbleRoot;
             statusBubbleText = bubbleText;
             statusBubbleCanvas = bubbleCanvas;
+            carriedJellyRenderer = carryRenderer;
             _baseColor = baseCoatColor;
 
             if (_spriteRenderer == null)
@@ -127,6 +145,7 @@ namespace JellyMine.Cat
             _baseScale = transform.localScale;
             ApplyBubbleFont();
             HideBubble();
+            HideCarriedJelly();
         }
 
         private void Start()
@@ -171,11 +190,17 @@ namespace JellyMine.Cat
                 case CatState.Idle:
                     UpdateIdle();
                     break;
-                case CatState.MoveToOre:
-                    UpdateMoveToOre();
+                case CatState.MoveToVein:
+                    UpdateMoveToVein();
                     break;
                 case CatState.Mining:
                     UpdateMining();
+                    break;
+                case CatState.CarryToCart:
+                    UpdateCarryToCart();
+                    break;
+                case CatState.Deposit:
+                    UpdateDeposit();
                     break;
                 case CatState.Slacking:
                     UpdateSlacking();
@@ -186,28 +211,35 @@ namespace JellyMine.Cat
                 case CatState.Stunned:
                     UpdateStunned();
                     break;
-                case CatState.Bounced:
-                    UpdateBounced();
-                    break;
-                case CatState.MoveToCushion:
-                    UpdateMoveToCushion();
+                case CatState.MoveToDeco:
+                    UpdateMoveToDeco();
                     break;
                 case CatState.Sleep:
                     UpdateSleep();
+                    break;
+                case CatState.Bounced:
+                    UpdateBounced();
+                    break;
+                case CatState.EatingSnack:
+                    UpdateEatingSnack();
+                    break;
+                case CatState.MoveToLoaf:
+                    UpdateMoveToLoaf();
+                    break;
+                case CatState.Loaf:
+                    UpdateLoaf();
                     break;
             }
         }
 
         private void OnDisable()
         {
-            ReleaseTargetCell();
-            ReleaseCushionCell();
+            ReleaseAllReservations();
         }
 
         private void OnDestroy()
         {
-            ReleaseTargetCell();
-            ReleaseCushionCell();
+            ReleaseAllReservations();
             if (_registeredInGrid && gridManager != null)
             {
                 gridManager.UnregisterCat(this);
@@ -227,11 +259,6 @@ namespace JellyMine.Cat
                 _catnipBuffTimer = Mathf.Max(0f, _catnipBuffTimer - Time.deltaTime);
             }
 
-            if (_trampolineCooldownTimer > 0f)
-            {
-                _trampolineCooldownTimer = Mathf.Max(0f, _trampolineCooldownTimer - Time.deltaTime);
-            }
-
             if (_bubbleAutoHideTimer > 0f)
             {
                 _bubbleAutoHideTimer -= Time.deltaTime;
@@ -248,7 +275,9 @@ namespace JellyMine.Cat
                    CurrentState == CatState.Startled ||
                    CurrentState == CatState.Stunned ||
                    CurrentState == CatState.Bounced ||
-                   CurrentState == CatState.Sleep;
+                   CurrentState == CatState.Sleep ||
+                   CurrentState == CatState.EatingSnack ||
+                   CurrentState == CatState.Loaf;
         }
 
         public void EnterSlacking()
@@ -263,8 +292,8 @@ namespace JellyMine.Cat
                 transform.position = _bounceOriginPos;
             }
 
-            ReleaseTargetCell();
-            ReleaseCushionCell();
+            ReleaseAllReservations();
+            HideCarriedJelly();
             _animTimer = 0f;
             CurrentState = CatState.Slacking;
             ShowBubble("zzZ", new Color(0.75f, 0.85f, 1.0f, 1f));
@@ -277,8 +306,8 @@ namespace JellyMine.Cat
                 return;
             }
 
-            ReleaseTargetCell();
-            ReleaseCushionCell();
+            ReleaseAllReservations();
+            HideCarriedJelly();
             _animTimer = 0f;
             _startledTimer = startledDuration;
             CurrentState = CatState.Startled;
@@ -316,69 +345,464 @@ namespace JellyMine.Cat
                 return;
             }
 
-            // 채굴 피로도 누적(3~4회) 시 빈 캣닙 방석으로 이동해 꿀잠!
-            if (_fatigueCount >= _fatigueThreshold &&
-                gridManager.TryReserveAvailableCatnipCushion(transform.position, out GridCell cushionCell))
+            // 작업 2~3회 누적 시 일상 루틴(빈 가구 상호작용 또는 식빵 굽기) 진입
+            if (_workCount >= _routineThreshold)
             {
-                _targetCushionCell = cushionCell;
-                _animTimer = 0f;
-                CurrentState = CatState.MoveToCushion;
+                StartDailyRoutine();
                 return;
             }
 
-            if (gridManager.TryReserveNearestAvailableOre(transform.position, out GridCell cell))
+            GridCell veinCell = gridManager.PickBestOreVein(transform.position);
+            if (veinCell != null)
             {
-                _targetCell = cell;
-                CurrentState = CatState.MoveToOre;
+                _targetVeinCell = veinCell;
+                _veinStandOffset = new Vector3(Random.Range(-0.26f, 0.26f), -0.14f + footStandOffsetY, 0f);
+                CurrentState = CatState.MoveToVein;
             }
         }
 
-        private void UpdateMoveToOre()
+        private void StartDailyRoutine()
         {
-            if (!IsTargetValid())
+            if (gridManager.TryReserveRandomAvailableDeco(out GridCell decoCell))
             {
-                CancelTargetAndReturnIdle();
+                _targetDecoCell = decoCell;
+                _animTimer = 0f;
+                CurrentState = CatState.MoveToDeco;
                 return;
             }
 
-            if (TryTriggerTrampolineWhileMoving())
+            if (gridManager.TryGetRandomEmptyRestCell(out GridCell restCell))
             {
+                _targetLoafCell = restCell;
+                _animTimer = 0f;
+                CurrentState = CatState.MoveToLoaf;
                 return;
             }
 
-            Vector3 targetPos = _targetCell.WorldPosition + new Vector3(0f, footStandOffsetY, 0f);
+            // 빈 타일마저 없으면 제자리에서 식빵 굽기
+            EnterLoafState();
+        }
+
+        private void UpdateMoveToVein()
+        {
+            if (_targetVeinCell == null || _targetVeinCell.CurrentOre == null)
+            {
+                ReleaseVeinCell();
+                CurrentState = CatState.Idle;
+                return;
+            }
+
+            Vector3 targetPos = _targetVeinCell.WorldPosition + _veinStandOffset;
             if (MoveTowardPosition(targetPos))
             {
                 _animTimer = 0f;
+                _miningElapsed = 0f;
                 ResetVisualTransform();
                 CurrentState = CatState.Mining;
             }
         }
 
-        private void UpdateMoveToCushion()
+        private void UpdateMining()
         {
-            if (_targetCushionCell == null || _targetCushionCell.CurrentDeco == null)
+            if (_targetVeinCell == null || _targetVeinCell.CurrentOre == null)
             {
-                ReleaseCushionCell();
-                ResetVisualTransform();
+                ReleaseVeinCell();
                 CurrentState = CatState.Idle;
                 return;
             }
 
-            if (TryTriggerTrampolineWhileMoving())
+            float speedMultiplier = GetEffectiveMiningMultiplier();
+            _miningElapsed += Time.deltaTime * speedMultiplier;
+
+            _animTimer += Time.deltaTime * 16f * speedMultiplier;
+            float tilt = Mathf.Sin(_animTimer) * 11f;
+            transform.localRotation = Quaternion.Euler(0f, 0f, tilt);
+            _targetVeinCell.CurrentOre.PlayMiningHitPulse();
+
+            if (_miningElapsed < miningDuration)
             {
                 return;
             }
 
-            Vector3 targetPos = _targetCushionCell.WorldPosition + new Vector3(0f, footStandOffsetY, 0f);
+            JellyOre vein = _targetVeinCell.CurrentOre;
+            JellyType minedType = vein.Type;
+            vein.ResetVisualScale();
+            ReleaseVeinCell();
+
+            if (gameManager == null)
+            {
+                gameManager = GameManager.Instance;
+            }
+
+            int snackExtra = ConsumeSnackBonusIfAny();
+
+            // 1. 깜장이(폭탄마): 15% 확률로 광맥 다이너마이트 발동 -> 젤리 3개 한꺼번에 채굴 + 3초 기절
+            if (catType == CatType.Black && Random.value < blackDynamiteChance)
+            {
+                vein.PlayBurstReaction();
+                TriggerBlackDynamite(minedType, 3 + snackExtra);
+                return;
+            }
+
+            // 2. 삼색이(먹보): 10% 확률로 운반하지 않고 그 자리에서 먹어버림 -> 10초 가속
+            if (catType == CatType.Calico && Random.value < calicoEatChance)
+            {
+                _calicoBuffTimer = calicoBuffDuration;
+                _sparkleTimer = 0.7f;
+                _workCount += 1;
+                ResetVisualTransform();
+                ShowTemporaryBubble("냠!", new Color(1.0f, 0.72f, 0.42f, 1f), 1.4f);
+                Debug.Log($"[삼색이] '{name}'이(가) {JellyMetadata.GetDisplayName(minedType)} 젤리를 냠! 먹어치우고 10초간 채굴 속도 2배가 되었습니다.");
+                _searchTimer = 0.1f;
+                CurrentState = CatState.Idle;
+                return;
+            }
+
+            // 3. 정상 채굴 완료 -> 머리 위에 젤리 띄우고 광차로 운반(CarryToCart)
+            _carriedJellyType = minedType;
+            _carriedAmount = 1 + snackExtra;
+
+            float goldenChance = (ProductivityManager.Instance != null && ProductivityManager.Instance.IsFeverActive)
+                ? feverGoldenBonusChance
+                : baseGoldenBonusChance;
+            _hasGoldenBonus = Random.value < goldenChance;
+
+            ShowCarriedJelly(_carriedJellyType);
+            ResetVisualTransform();
+            _animTimer = 0f;
+            CurrentState = CatState.CarryToCart;
+        }
+
+        private void UpdateCarryToCart()
+        {
+            if (gridManager == null)
+            {
+                CurrentState = CatState.Idle;
+                return;
+            }
+
+            Vector3 cartPos = gridManager.GetDropoffCartWorldPosition() + new Vector3(0f, footStandOffsetY, 0f);
+            if (MoveTowardPosition(cartPos))
+            {
+                _depositTimer = depositDuration;
+                ResetVisualTransform();
+                CurrentState = CatState.Deposit;
+            }
+        }
+
+        private void UpdateDeposit()
+        {
+            _depositTimer -= Time.deltaTime;
+            if (_depositTimer > 0f)
+            {
+                return;
+            }
+
+            if (gameManager == null)
+            {
+                gameManager = GameManager.Instance;
+            }
+
+            if (gameManager != null && _carriedAmount > 0)
+            {
+                gameManager.AddJelly(_carriedJellyType, _carriedAmount);
+                if (_hasGoldenBonus)
+                {
+                    gameManager.AddJelly(JellyType.Golden, 1);
+                    _sparkleTimer = 0.65f;
+                    ShowTemporaryBubble("★황금+1!", new Color(1.0f, 0.88f, 0.25f, 1f), 1.2f);
+                }
+                else if (_carriedAmount > 1)
+                {
+                    ShowTemporaryBubble($"+{_carriedAmount}!", new Color(0.68f, 0.96f, 0.78f, 1f), 0.9f);
+                }
+            }
+
+            if (gridManager != null)
+            {
+                gridManager.PlayDropoffCartPulse();
+            }
+
+            HideCarriedJelly();
+            _carriedAmount = 0;
+            _hasGoldenBonus = false;
+            _workCount += 1;
+            _searchTimer = 0.1f;
+            CurrentState = CatState.Idle;
+        }
+
+        private void TriggerBlackDynamite(JellyType minedType, int totalAmount)
+        {
+            if (gameManager != null)
+            {
+                gameManager.AddJelly(minedType, totalAmount);
+
+                float goldenChance = (ProductivityManager.Instance != null && ProductivityManager.Instance.IsFeverActive)
+                    ? feverGoldenBonusChance
+                    : baseGoldenBonusChance;
+                if (Random.value < goldenChance)
+                {
+                    gameManager.AddJelly(JellyType.Golden, 1);
+                }
+            }
+
+            StartCoroutine(PlayCameraShake(0.24f, 0.09f));
+
+            _workCount += 1;
+            _stunTimer = blackStunDuration;
+            _animTimer = 0f;
+            CurrentState = CatState.Stunned;
+            ShowBubble("펑!", new Color(1.0f, 0.40f, 0.20f, 1f));
+            Debug.Log($"[깜장이] '{name}'의 다이너마이트 발동! {JellyMetadata.GetDisplayName(minedType)} 젤리 {totalAmount}개를 한꺼번에 채굴하고 3초간 기절합니다.");
+        }
+
+        private void UpdateStunned()
+        {
+            _stunTimer -= Time.deltaTime;
+            _animTimer += Time.deltaTime * 22f;
+
+            if (_stunTimer <= blackStunDuration - 0.45f && statusBubbleText != null && statusBubbleText.text != "으악..")
+            {
+                ShowBubble("으악..", new Color(0.85f, 0.78f, 1.0f, 1f));
+            }
+
+            float wobble = Mathf.Sin(_animTimer) * 16f;
+            transform.localRotation = Quaternion.Euler(0f, 0f, wobble);
+            transform.localScale = new Vector3(_baseScale.x * 1.05f, _baseScale.y * 0.85f, _baseScale.z);
+
+            if (_stunTimer <= 0f)
+            {
+                HideBubble();
+                ResetVisualTransform();
+                _searchTimer = 0f;
+                CurrentState = CatState.Idle;
+            }
+        }
+
+        private void UpdateMoveToDeco()
+        {
+            if (_targetDecoCell == null || _targetDecoCell.CurrentDeco == null)
+            {
+                ReleaseDecoCell();
+                CurrentState = CatState.Idle;
+                return;
+            }
+
+            Vector3 targetPos = _targetDecoCell.WorldPosition + new Vector3(0f, footStandOffsetY, 0f);
+            if (!MoveTowardPosition(targetPos))
+            {
+                return;
+            }
+
+            ResetVisualTransform();
+            _animTimer = 0f;
+
+            DecoType decoType = _targetDecoCell.CurrentDeco.Type;
+            switch (decoType)
+            {
+                case DecoType.CatnipCushion:
+                    _routineTimer = cushionSleepDuration;
+                    CurrentState = CatState.Sleep;
+                    ShowBubble("Zzz", new Color(0.62f, 0.96f, 0.74f, 1f));
+                    break;
+
+                case DecoType.PuddingTrampoline:
+                    _routineTimer = trampolinePlayDuration;
+                    _bounceOriginPos = targetPos;
+                    _lastBounceCycle = -1;
+                    CurrentState = CatState.Bounced;
+                    ShowBubble("보잉~", new Color(1.0f, 0.88f, 0.30f, 1f));
+                    break;
+
+                case DecoType.SnackBowl:
+                    _routineTimer = snackEatDuration;
+                    CurrentState = CatState.EatingSnack;
+                    ShowBubble("냠냠", new Color(1.0f, 0.76f, 0.56f, 1f));
+                    break;
+
+                default:
+                    CompleteRoutineAndReturnIdle();
+                    break;
+            }
+        }
+
+        private void UpdateSleep()
+        {
+            if (_targetDecoCell == null || _targetDecoCell.CurrentDeco == null)
+            {
+                CancelRoutineAndReturnIdle();
+                return;
+            }
+
+            _routineTimer -= Time.deltaTime;
+            _animTimer += Time.deltaTime * 2.5f;
+            float breathe = 1f + Mathf.Sin(_animTimer) * 0.05f;
+            transform.localRotation = Quaternion.Euler(0f, 0f, -12f);
+            transform.localScale = new Vector3(_baseScale.x * 1.06f, _baseScale.y * 0.80f * breathe, _baseScale.z);
+
+            if (_routineTimer <= 0f)
+            {
+                _catnipBuffTimer = catnipBuffDuration;
+                _sparkleTimer = 0.6f;
+                CompleteRoutineAndReturnIdle("개운! x1.5", new Color(0.55f, 0.98f, 0.72f, 1f));
+                Debug.Log($"[캣닙방석] '{name}'이(가) 낮잠 후 15초간 이동/채굴 속도 1.5배 버프를 얻었습니다!");
+            }
+        }
+
+        private void UpdateBounced()
+        {
+            if (_targetDecoCell == null || _targetDecoCell.CurrentDeco == null)
+            {
+                transform.position = _bounceOriginPos;
+                CancelRoutineAndReturnIdle();
+                return;
+            }
+
+            _routineTimer -= Time.deltaTime;
+            float elapsed = trampolinePlayDuration - Mathf.Max(0f, _routineTimer);
+            float cycleDuration = 1.0f;
+            int cycleIndex = Mathf.FloorToInt(elapsed / cycleDuration);
+            float cycleT = (elapsed % cycleDuration) / cycleDuration;
+
+            if (cycleIndex != _lastBounceCycle)
+            {
+                _lastBounceCycle = cycleIndex;
+                _targetDecoCell.CurrentDeco.PlayBounceReaction();
+            }
+
+            float arcHeight = Mathf.Sin(cycleT * Mathf.PI) * 1.45f;
+            transform.position = _bounceOriginPos + new Vector3(0f, arcHeight, 0f);
+
+            float stretch = 1f + Mathf.Sin(cycleT * Mathf.PI) * 0.20f;
+            transform.localScale = new Vector3(_baseScale.x * (2f - stretch), _baseScale.y * stretch, _baseScale.z);
+            transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(cycleT * Mathf.PI * 2f) * 14f);
+
+            if (_routineTimer <= 0f)
+            {
+                transform.position = _bounceOriginPos;
+                int bonusCount = Random.Range(1, 3);
+                if (gameManager == null)
+                {
+                    gameManager = GameManager.Instance;
+                }
+
+                for (int i = 0; i < bonusCount; i++)
+                {
+                    JellyType bonusType = gridManager != null ? gridManager.RollRandomJellyType() : JellyType.Strawberry;
+                    if (gameManager != null)
+                    {
+                        gameManager.AddJelly(bonusType, 1);
+                    }
+                }
+
+                _sparkleTimer = 0.6f;
+                CompleteRoutineAndReturnIdle($"보잉~ +{bonusCount}!", new Color(1.0f, 0.90f, 0.30f, 1f));
+                Debug.Log($"[푸딩트램펄린] '{name}'이(가) 신나게 튕겨 놀며 보너스 젤리 {bonusCount}개를 획득했습니다!");
+            }
+        }
+
+        private void UpdateEatingSnack()
+        {
+            if (_targetDecoCell == null || _targetDecoCell.CurrentDeco == null)
+            {
+                CancelRoutineAndReturnIdle();
+                return;
+            }
+
+            _routineTimer -= Time.deltaTime;
+            _animTimer += Time.deltaTime * 10f;
+            float munch = Mathf.Abs(Mathf.Sin(_animTimer)) * 0.08f;
+            transform.localRotation = Quaternion.Euler(0f, 0f, Mathf.Sin(_animTimer) * 6f);
+            transform.localScale = new Vector3(_baseScale.x * (1f + munch * 0.5f), _baseScale.y * (1f - munch), _baseScale.z);
+
+            if (_routineTimer <= 0f)
+            {
+                _snackBonusCharges += 2;
+                _sparkleTimer = 0.6f;
+                CompleteRoutineAndReturnIdle("배불러! +1", new Color(1.0f, 0.80f, 0.52f, 1f));
+                Debug.Log($"[고양이밥그릇] '{name}'이(가) 밥을 먹고 다음 2회 채굴 시 젤리 +1 버프를 얻었습니다!");
+            }
+        }
+
+        private void UpdateMoveToLoaf()
+        {
+            if (_targetLoafCell == null)
+            {
+                EnterLoafState();
+                return;
+            }
+
+            Vector3 targetPos = _targetLoafCell.WorldPosition + new Vector3(0f, footStandOffsetY, 0f);
             if (MoveTowardPosition(targetPos))
             {
-                _animTimer = 0f;
-                _sleepTimer = cushionSleepDuration;
-                ResetVisualTransform();
-                CurrentState = CatState.Sleep;
-                ShowBubble("Zzz", new Color(0.62f, 0.96f, 0.74f, 1f));
+                EnterLoafState();
             }
+        }
+
+        private void EnterLoafState()
+        {
+            _targetLoafCell = null;
+            _animTimer = 0f;
+            _routineTimer = loafRestDuration;
+            ResetVisualTransform();
+            CurrentState = CatState.Loaf;
+            ShowBubble("멍..", new Color(0.86f, 0.86f, 0.96f, 1f));
+        }
+
+        private void UpdateLoaf()
+        {
+            _routineTimer -= Time.deltaTime;
+            _animTimer += Time.deltaTime * 2.0f;
+            float breathe = 1f + Mathf.Sin(_animTimer) * 0.03f;
+            transform.localRotation = Quaternion.identity;
+            transform.localScale = new Vector3(_baseScale.x * 1.12f, _baseScale.y * 0.74f * breathe, _baseScale.z);
+
+            if (_routineTimer <= 0f)
+            {
+                CompleteRoutineAndReturnIdle();
+            }
+        }
+
+        private void CompleteRoutineAndReturnIdle(string finishBubble = null, Color? finishColor = null)
+        {
+            ReleaseDecoCell();
+            _targetLoafCell = null;
+            _workCount = 0;
+            _routineThreshold = Random.Range(2, 4);
+            ResetVisualTransform();
+
+            if (!string.IsNullOrEmpty(finishBubble))
+            {
+                ShowTemporaryBubble(finishBubble, finishColor ?? Color.white, 1.3f);
+            }
+            else
+            {
+                HideBubble();
+            }
+
+            _searchTimer = 0.1f;
+            CurrentState = CatState.Idle;
+        }
+
+        private void CancelRoutineAndReturnIdle()
+        {
+            ReleaseDecoCell();
+            _targetLoafCell = null;
+            HideBubble();
+            ResetVisualTransform();
+            _searchTimer = 0.1f;
+            CurrentState = CatState.Idle;
+        }
+
+        private int ConsumeSnackBonusIfAny()
+        {
+            if (_snackBonusCharges <= 0)
+            {
+                return 0;
+            }
+
+            _snackBonusCharges -= 1;
+            return 1;
         }
 
         private bool MoveTowardPosition(Vector3 targetPos)
@@ -407,251 +831,6 @@ namespace JellyMine.Cat
             transform.localScale = new Vector3(_baseScale.x, _baseScale.y * hop, _baseScale.z);
 
             return (targetPos - nextPos).sqrMagnitude <= stopDistance * stopDistance;
-        }
-
-        private bool TryTriggerTrampolineWhileMoving()
-        {
-            if (_trampolineCooldownTimer > 0f || gridManager == null)
-            {
-                return false;
-            }
-
-            _trampolineCheckTimer -= Time.deltaTime;
-            if (_trampolineCheckTimer > 0f)
-            {
-                return false;
-            }
-
-            _trampolineCheckTimer = trampolineCheckInterval;
-
-            if (!gridManager.TryGetNearbyTrampoline(transform.position, 0.58f, out GridCell trampCell))
-            {
-                return false;
-            }
-
-            _trampolineCooldownTimer = trampolineCooldown;
-            if (Random.value > trampolineTriggerChance)
-            {
-                return false;
-            }
-
-            ReleaseTargetCell();
-            ReleaseCushionCell();
-
-            if (trampCell.CurrentDeco != null)
-            {
-                trampCell.CurrentDeco.PlayBounceReaction();
-            }
-
-            _bounceOriginPos = trampCell.WorldPosition + new Vector3(0f, footStandOffsetY, 0f);
-            transform.position = _bounceOriginPos;
-            _bounceElapsed = 0f;
-            _bounceRewardGranted = false;
-            CurrentState = CatState.Bounced;
-            ShowBubble("보잉~", new Color(1.0f, 0.88f, 0.30f, 1f));
-            return true;
-        }
-
-        private void UpdateBounced()
-        {
-            _bounceElapsed += Time.deltaTime;
-            float progress = Mathf.Clamp01(_bounceElapsed / Mathf.Max(0.1f, bounceDuration));
-
-            float arcHeight = Mathf.Sin(progress * Mathf.PI) * 1.65f;
-            transform.position = _bounceOriginPos + new Vector3(0f, arcHeight, 0f);
-
-            float stretch = 1f + Mathf.Sin(progress * Mathf.PI) * 0.22f;
-            transform.localScale = new Vector3(_baseScale.x * (2f - stretch), _baseScale.y * stretch, _baseScale.z);
-            transform.localRotation = Quaternion.Euler(0f, 0f, progress * 360f);
-
-            if (!_bounceRewardGranted && progress >= 0.5f)
-            {
-                _bounceRewardGranted = true;
-                GrantTrampolineCeilingReward();
-            }
-
-            if (progress >= 1.0f)
-            {
-                transform.position = _bounceOriginPos;
-                ResetVisualTransform();
-                HideBubble();
-                _searchTimer = 0.1f;
-                CurrentState = CatState.Idle;
-            }
-        }
-
-        private void GrantTrampolineCeilingReward()
-        {
-            if (gameManager == null)
-            {
-                gameManager = GameManager.Instance;
-            }
-
-            int bonusCount = Random.Range(1, 3); // 1~2개
-            for (int i = 0; i < bonusCount; i++)
-            {
-                JellyType type = gridManager != null ? gridManager.RollRandomJellyType() : JellyType.Strawberry;
-                if (gameManager != null)
-                {
-                    gameManager.AddJelly(type, 1);
-                }
-            }
-
-            ShowBubble($"보잉~ +{bonusCount}!", new Color(1.0f, 0.90f, 0.30f, 1f));
-            Debug.Log($"[푸딩트램펄린] '{name}'이(가) 천장까지 튕겨 올라 보너스 젤리 {bonusCount}개를 획득했습니다!");
-        }
-
-        private void UpdateSleep()
-        {
-            if (_targetCushionCell == null || _targetCushionCell.CurrentDeco == null)
-            {
-                ReleaseCushionCell();
-                HideBubble();
-                ResetVisualTransform();
-                CurrentState = CatState.Idle;
-                return;
-            }
-
-            _sleepTimer -= Time.deltaTime;
-            _animTimer += Time.deltaTime * 2.5f;
-            float breathe = 1f + Mathf.Sin(_animTimer) * 0.05f;
-            transform.localRotation = Quaternion.Euler(0f, 0f, -12f);
-            transform.localScale = new Vector3(_baseScale.x * 1.06f, _baseScale.y * 0.80f * breathe, _baseScale.z);
-
-            if (_sleepTimer <= 0f)
-            {
-                ReleaseCushionCell();
-                _fatigueCount = 0;
-                _fatigueThreshold = Random.Range(3, 5);
-                _catnipBuffTimer = catnipBuffDuration;
-                _sparkleTimer = 0.6f;
-
-                ResetVisualTransform();
-                ShowTemporaryBubble("개운! x1.5", new Color(0.55f, 0.98f, 0.72f, 1f), 1.4f);
-                Debug.Log($"[캣닙방석] '{name}'이(가) 5초 꿀잠 후 15초간 이동/채굴 속도 1.5배 버프를 얻었습니다!");
-                _searchTimer = 0f;
-                CurrentState = CatState.Idle;
-            }
-        }
-
-        private void UpdateMining()
-        {
-            if (!IsTargetValid())
-            {
-                CancelTargetAndReturnIdle();
-                return;
-            }
-
-            float speedMultiplier = GetEffectiveMiningMultiplier();
-
-            _animTimer += Time.deltaTime * 16f * speedMultiplier;
-            float tilt = Mathf.Sin(_animTimer) * 11f;
-            transform.localRotation = Quaternion.Euler(0f, 0f, tilt);
-
-            bool depleted = _targetCell.CurrentOre.ApplyMining(miningPower * speedMultiplier * Time.deltaTime);
-            if (!depleted)
-            {
-                return;
-            }
-
-            GridCell minedCell = _targetCell;
-            JellyType minedType = minedCell.CurrentOre.Type;
-            _targetCell = null;
-            _fatigueCount += 1;
-
-            if (gameManager == null)
-            {
-                gameManager = GameManager.Instance;
-            }
-
-            // 1. 깜장이(폭탄마): 15% 확률로 다이너마이트 발동 -> 3x3 일괄 채굴 + 3초 기절
-            if (catType == CatType.Black && Random.value < blackDynamiteChance)
-            {
-                TriggerBlackDynamite(minedCell);
-                return;
-            }
-
-            // 2. 삼색이(먹보): 10% 확률로 젤리를 먹어치움 -> 10초 채굴 2배 버프
-            if (catType == CatType.Calico && Random.value < calicoEatChance)
-            {
-                if (gridManager != null)
-                {
-                    gridManager.ConsumeOre(minedCell);
-                }
-
-                _calicoBuffTimer = calicoBuffDuration;
-                _sparkleTimer = 0.7f;
-                ResetVisualTransform();
-                ShowTemporaryBubble("냠!", new Color(1.0f, 0.72f, 0.42f, 1f), 1.4f);
-                Debug.Log($"[삼색이] '{name}'이(가) {JellyMetadata.GetDisplayName(minedType)} 젤리를 냠! 먹어치우고 10초간 채굴 속도 2배가 되었습니다.");
-                _searchTimer = 0f;
-                CurrentState = CatState.Idle;
-                return;
-            }
-
-            // 3. 기본 수확
-            if (gameManager != null)
-            {
-                gameManager.AddJelly(minedType, 1);
-            }
-
-            if (gridManager != null)
-            {
-                gridManager.ConsumeOre(minedCell);
-            }
-
-            _searchTimer = 0f;
-            ResetVisualTransform();
-            CurrentState = CatState.Idle;
-        }
-
-        private void TriggerBlackDynamite(GridCell centerCell)
-        {
-            int count = 0;
-            if (gridManager != null)
-            {
-                List<JellyType> harvested = gridManager.HarvestOresInArea(centerCell.X, centerCell.Y, 1);
-                count = harvested.Count;
-                for (int i = 0; i < harvested.Count; i++)
-                {
-                    if (gameManager != null)
-                    {
-                        gameManager.AddJelly(harvested[i], 1);
-                    }
-                }
-            }
-
-            StartCoroutine(PlayCameraShake(0.24f, 0.09f));
-
-            _stunTimer = blackStunDuration;
-            _animTimer = 0f;
-            CurrentState = CatState.Stunned;
-            ShowBubble("펑!", new Color(1.0f, 0.40f, 0.20f, 1f));
-            Debug.Log($"[깜장이] '{name}'의 다이너마이트 발동! 주변 3x3 광석 {count}개를 즉시 채굴하고 3초간 기절합니다.");
-        }
-
-        private void UpdateStunned()
-        {
-            _stunTimer -= Time.deltaTime;
-            _animTimer += Time.deltaTime * 22f;
-
-            // 초반 0.45초는 "펑!", 이후 "으악.." 표시
-            if (_stunTimer <= blackStunDuration - 0.45f && statusBubbleText != null && statusBubbleText.text != "으악..")
-            {
-                ShowBubble("으악..", new Color(0.85f, 0.78f, 1.0f, 1f));
-            }
-
-            float wobble = Mathf.Sin(_animTimer) * 16f;
-            transform.localRotation = Quaternion.Euler(0f, 0f, wobble);
-            transform.localScale = new Vector3(_baseScale.x * 1.05f, _baseScale.y * 0.85f, _baseScale.z);
-
-            if (_stunTimer <= 0f)
-            {
-                HideBubble();
-                ResetVisualTransform();
-                _searchTimer = 0f;
-                CurrentState = CatState.Idle;
-            }
         }
 
         private IEnumerator PlayCameraShake(float duration, float magnitude)
@@ -755,9 +934,38 @@ namespace JellyMine.Cat
 
             _spriteRenderer.sortingOrder = order;
 
+            if (carriedJellyRenderer != null)
+            {
+                carriedJellyRenderer.sortingOrder = order + 4;
+            }
+
             if (statusBubbleCanvas != null)
             {
                 statusBubbleCanvas.sortingOrder = order + 10;
+            }
+        }
+
+        private void ShowCarriedJelly(JellyType type)
+        {
+            if (carriedJellyRenderer == null)
+            {
+                return;
+            }
+
+            if (gridManager != null)
+            {
+                carriedJellyRenderer.sprite = gridManager.GetJellySprite(type);
+            }
+
+            carriedJellyRenderer.color = Color.white;
+            carriedJellyRenderer.gameObject.SetActive(true);
+        }
+
+        private void HideCarriedJelly()
+        {
+            if (carriedJellyRenderer != null)
+            {
+                carriedJellyRenderer.gameObject.SetActive(false);
             }
         }
 
@@ -808,49 +1016,45 @@ namespace JellyMine.Cat
             }
         }
 
-        private bool IsTargetValid()
+        private void ReleaseAllReservations()
         {
-            return _targetCell != null && _targetCell.CurrentOre != null;
+            ReleaseVeinCell();
+            ReleaseDecoCell();
+            _targetLoafCell = null;
         }
 
-        private void CancelTargetAndReturnIdle()
+        private void ReleaseVeinCell()
         {
-            ReleaseTargetCell();
-            ResetVisualTransform();
-            CurrentState = CatState.Idle;
-        }
-
-        private void ReleaseTargetCell()
-        {
-            if (_targetCell != null)
+            if (_targetVeinCell != null)
             {
+                if (_targetVeinCell.CurrentOre != null)
+                {
+                    _targetVeinCell.CurrentOre.ResetVisualScale();
+                }
+
                 if (gridManager != null)
                 {
-                    gridManager.ReleaseReservation(_targetCell);
-                }
-                else
-                {
-                    _targetCell.ReleaseReservation();
+                    gridManager.ReleaseVeinWorker(_targetVeinCell);
                 }
 
-                _targetCell = null;
+                _targetVeinCell = null;
             }
         }
 
-        private void ReleaseCushionCell()
+        private void ReleaseDecoCell()
         {
-            if (_targetCushionCell != null)
+            if (_targetDecoCell != null)
             {
                 if (gridManager != null)
                 {
-                    gridManager.ReleaseDecoOccupation(_targetCushionCell);
+                    gridManager.ReleaseDecoOccupation(_targetDecoCell);
                 }
                 else
                 {
-                    _targetCushionCell.isDecoOccupied = false;
+                    _targetDecoCell.isDecoOccupied = false;
                 }
 
-                _targetCushionCell = null;
+                _targetDecoCell = null;
             }
         }
 

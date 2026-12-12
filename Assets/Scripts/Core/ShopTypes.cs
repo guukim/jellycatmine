@@ -13,7 +13,8 @@ namespace JellyMine.Core
     public enum DecoType
     {
         PuddingTrampoline = 0,
-        CatnipCushion = 1
+        CatnipCushion = 1,
+        SnackBowl = 2
     }
 
     [Serializable]
@@ -43,7 +44,8 @@ namespace JellyMine.Core
         public static readonly DecoType[] AllDecoTypes =
         {
             DecoType.PuddingTrampoline,
-            DecoType.CatnipCushion
+            DecoType.CatnipCushion,
+            DecoType.SnackBowl
         };
 
         public static string GetCatName(CatType type)
@@ -61,9 +63,9 @@ namespace JellyMine.Core
         {
             switch (type)
             {
-                case CatType.Cheese: return "성실한 기본 채굴 고양이";
+                case CatType.Cheese: return "성실한 기본 채굴·운반 고양이";
                 case CatType.Calico: return "먹보: 10% 냠! → 10초 채굴 2배";
-                case CatType.Black: return "폭탄마: 15% 3x3 펑! (3초 기절)";
+                case CatType.Black: return "폭탄마: 15% 펑! 3개 채굴 (3초 기절)";
                 default: return string.Empty;
             }
         }
@@ -90,6 +92,7 @@ namespace JellyMine.Core
             {
                 case DecoType.PuddingTrampoline: return "푸딩 트램펄린";
                 case DecoType.CatnipCushion: return "캣닙 방석";
+                case DecoType.SnackBowl: return "고양이 밥그릇";
                 default: return type.ToString();
             }
         }
@@ -98,8 +101,9 @@ namespace JellyMine.Core
         {
             switch (type)
             {
-                case DecoType.PuddingTrampoline: return "푸딩트램펄린";
+                case DecoType.PuddingTrampoline: return "푸딩";
                 case DecoType.CatnipCushion: return "캣닙방석";
+                case DecoType.SnackBowl: return "밥그릇";
                 default: return type.ToString();
             }
         }
@@ -108,8 +112,9 @@ namespace JellyMine.Core
         {
             switch (type)
             {
-                case DecoType.PuddingTrampoline: return "통과 시 보잉~ 천장 보너스 젤리 1~2개!";
-                case DecoType.CatnipCushion: return "피곤할 때 5초 꿀잠 → 15초 속도 1.5배!";
+                case DecoType.PuddingTrampoline: return "놀이(보잉~) → 랜덤 젤리 1~2개 보너스!";
+                case DecoType.CatnipCushion: return "낮잠(Zzz) → 15초간 이동/채굴 속도 1.5배!";
+                case DecoType.SnackBowl: return "식사(냠냠) → 다음 2회 채굴 젤리 +1개!";
                 default: return string.Empty;
             }
         }
@@ -120,6 +125,7 @@ namespace JellyMine.Core
             {
                 case DecoType.PuddingTrampoline: return 120L;
                 case DecoType.CatnipCushion: return 100L;
+                case DecoType.SnackBowl: return 110L;
                 default: return 100L;
             }
         }

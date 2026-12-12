@@ -33,6 +33,7 @@ namespace JellyMine.Core
         public int pickaxeLevel = 1;
         public int puddingTrampolineInventory;
         public int catnipCushionInventory;
+        public int snackBowlInventory;
         public List<PlacedDecoRecord> placedDecos = new List<PlacedDecoRecord>();
     }
 
@@ -199,6 +200,7 @@ namespace JellyMine.Core
                     pickaxeLevel = gameManager.PickaxeLevel,
                     puddingTrampolineInventory = gameManager.GetDecoCount(DecoType.PuddingTrampoline),
                     catnipCushionInventory = gameManager.GetDecoCount(DecoType.CatnipCushion),
+                    snackBowlInventory = gameManager.GetDecoCount(DecoType.SnackBowl),
                     placedDecos = placedDecos
                 };
 
@@ -267,7 +269,8 @@ namespace JellyMine.Core
                         safePickaxe,
                         loadedCats,
                         data.puddingTrampolineInventory,
-                        data.catnipCushionInventory);
+                        data.catnipCushionInventory,
+                        data.snackBowlInventory);
                 }
 
                 if (marketManager != null)

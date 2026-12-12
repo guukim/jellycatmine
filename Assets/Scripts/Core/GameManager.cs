@@ -321,7 +321,8 @@ namespace JellyMine.Core
             int savedPickaxeLevel = 1,
             List<CatType> savedOwnedCats = null,
             int savedPuddingCount = 0,
-            int savedCatnipCount = 0)
+            int savedCatnipCount = 0,
+            int savedSnackBowlCount = 0)
         {
             InitializeDefaults();
 
@@ -334,6 +335,7 @@ namespace JellyMine.Core
             pickaxeLevel = Mathf.Max(1, savedPickaxeLevel);
             _decoInventory[DecoType.PuddingTrampoline] = Math.Max(0, savedPuddingCount);
             _decoInventory[DecoType.CatnipCushion] = Math.Max(0, savedCatnipCount);
+            _decoInventory[DecoType.SnackBowl] = Math.Max(0, savedSnackBowlCount);
 
             _ownedCats.Clear();
             if (savedOwnedCats != null && savedOwnedCats.Count > 0)
@@ -359,7 +361,7 @@ namespace JellyMine.Core
 
         public void ResetState()
         {
-            LoadState(0L, 0, 0, 0, 0, 1, new List<CatType> { CatType.Cheese }, 0, 0);
+            LoadState(0L, 0, 0, 0, 0, 1, new List<CatType> { CatType.Cheese }, 0, 0, 0);
         }
     }
 }

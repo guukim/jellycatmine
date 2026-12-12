@@ -27,6 +27,9 @@ namespace JellyMine.Grid
         [SerializeField] private Button catnipSelectButton;
         [SerializeField] private Text catnipSelectButtonText;
         [SerializeField] private Image catnipSelectButtonImage;
+        [SerializeField] private Button snackBowlSelectButton;
+        [SerializeField] private Text snackBowlSelectButtonText;
+        [SerializeField] private Image snackBowlSelectButtonImage;
         [SerializeField] private Button exitPlacementButton;
         [SerializeField] private Text helperStatusText;
 
@@ -115,6 +118,11 @@ namespace JellyMine.Grid
                 catnipSelectButton.onClick.RemoveAllListeners();
             }
 
+            if (snackBowlSelectButton != null)
+            {
+                snackBowlSelectButton.onClick.RemoveAllListeners();
+            }
+
             if (exitPlacementButton != null)
             {
                 exitPlacementButton.onClick.RemoveAllListeners();
@@ -177,6 +185,12 @@ namespace JellyMine.Grid
             {
                 catnipSelectButton.onClick.RemoveAllListeners();
                 catnipSelectButton.onClick.AddListener(() => SelectDeco(DecoType.CatnipCushion));
+            }
+
+            if (snackBowlSelectButton != null)
+            {
+                snackBowlSelectButton.onClick.RemoveAllListeners();
+                snackBowlSelectButton.onClick.AddListener(() => SelectDeco(DecoType.SnackBowl));
             }
 
             if (exitPlacementButton != null)
@@ -250,16 +264,15 @@ namespace JellyMine.Grid
                 }
 
                 // 보유 중인 데코가 있으면 자동 선택
-                if (gameManager != null)
+                if (gameManager != null && gameManager.GetDecoCount(_selectedDeco) <= 0)
                 {
-                    if (gameManager.GetDecoCount(_selectedDeco) <= 0)
+                    DecoType[] allDecos = ShopCatalog.AllDecoTypes;
+                    for (int i = 0; i < allDecos.Length; i++)
                     {
-                        DecoType other = _selectedDeco == DecoType.PuddingTrampoline
-                            ? DecoType.CatnipCushion
-                            : DecoType.PuddingTrampoline;
-                        if (gameManager.GetDecoCount(other) > 0)
+                        if (gameManager.GetDecoCount(allDecos[i]) > 0)
                         {
-                            _selectedDeco = other;
+                            _selectedDeco = allDecos[i];
+                            break;
                         }
                     }
                 }
@@ -295,10 +308,11 @@ namespace JellyMine.Grid
             ResolveReferences();
             int puddingCount = gameManager != null ? gameManager.GetDecoCount(DecoType.PuddingTrampoline) : 0;
             int catnipCount = gameManager != null ? gameManager.GetDecoCount(DecoType.CatnipCushion) : 0;
+            int snackCount = gameManager != null ? gameManager.GetDecoCount(DecoType.SnackBowl) : 0;
 
             if (puddingSelectButtonText != null)
             {
-                puddingSelectButtonText.text = $"푸딩트램펄린 ({puddingCount})";
+                puddingSelectButtonText.text = $"푸딩 ({puddingCount})";
             }
 
             if (puddingSelectButtonImage != null)
@@ -316,6 +330,18 @@ namespace JellyMine.Grid
             if (catnipSelectButtonImage != null)
             {
                 catnipSelectButtonImage.color = _selectedDeco == DecoType.CatnipCushion
+                    ? selectedBtnColor
+                    : unselectedBtnColor;
+            }
+
+            if (snackBowlSelectButtonText != null)
+            {
+                snackBowlSelectButtonText.text = $"밥그릇 ({snackCount})";
+            }
+
+            if (snackBowlSelectButtonImage != null)
+            {
+                snackBowlSelectButtonImage.color = _selectedDeco == DecoType.SnackBowl
                     ? selectedBtnColor
                     : unselectedBtnColor;
             }
@@ -411,7 +437,7 @@ namespace JellyMine.Grid
                 }
                 else
                 {
-                    ShowTempFeedback("광석이 있는 칸에는 배치할 수 없습니다.");
+                    ShowTempFeedback("고정 광맥·광차 구역에는 배치할 수 없습니다.");
                 }
             }
         }
