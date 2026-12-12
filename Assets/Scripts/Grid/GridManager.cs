@@ -654,7 +654,14 @@ namespace JellyMine.Grid
             catObj.transform.position = spawnPos;
             catObj.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
 
-            SpriteRenderer sr = catObj.AddComponent<SpriteRenderer>();
+            // 절차적 모션 전용 Visual 자식 오브젝트 (루트 이동/정렬과 분리)
+            GameObject visualObj = new GameObject("Visual");
+            visualObj.transform.SetParent(catObj.transform, false);
+            visualObj.transform.localPosition = Vector3.zero;
+            visualObj.transform.localRotation = Quaternion.identity;
+            visualObj.transform.localScale = Vector3.one;
+
+            SpriteRenderer sr = visualObj.AddComponent<SpriteRenderer>();
             sr.sprite = resolvedSprite != null ? resolvedSprite : GetFallbackSprite();
             sr.color = Color.white;
             sr.sortingOrder = GetIsoSortingOrderForWorld(spawnPos, 2);
@@ -712,7 +719,17 @@ namespace JellyMine.Grid
             bubbleObj.SetActive(false);
 
             CatAgent agent = catObj.AddComponent<CatAgent>();
-            agent.ConfigureRuntime(type, this, GameManager.Instance, bubbleObj, bubbleText, bubbleCanvas, carrySr, Color.white);
+            agent.ConfigureRuntime(
+                type,
+                this,
+                GameManager.Instance,
+                visualObj.transform,
+                sr,
+                bubbleObj,
+                bubbleText,
+                bubbleCanvas,
+                carrySr,
+                Color.white);
             return agent;
         }
 

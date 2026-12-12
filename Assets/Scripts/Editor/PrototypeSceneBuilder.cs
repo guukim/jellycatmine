@@ -831,7 +831,13 @@ namespace JellyMine.Editor
             catObj.transform.position = position;
             catObj.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
 
-            SpriteRenderer sr = catObj.AddComponent<SpriteRenderer>();
+            GameObject visualObj = new GameObject("Visual");
+            visualObj.transform.SetParent(catObj.transform, false);
+            visualObj.transform.localPosition = Vector3.zero;
+            visualObj.transform.localRotation = Quaternion.identity;
+            visualObj.transform.localScale = Vector3.one;
+
+            SpriteRenderer sr = visualObj.AddComponent<SpriteRenderer>();
             sr.sprite = catSprite;
             sr.color = Color.white;
             sr.sortingOrder = gridManager.GetIsoSortingOrderForWorld(position, 2);
@@ -889,6 +895,8 @@ namespace JellyMine.Editor
             so.FindProperty("catType").enumValueIndex = (int)CatType.Cheese;
             so.FindProperty("gridManager").objectReferenceValue = gridManager;
             so.FindProperty("gameManager").objectReferenceValue = gameManager;
+            so.FindProperty("visualTransform").objectReferenceValue = visualObj.transform;
+            so.FindProperty("visualSpriteRenderer").objectReferenceValue = sr;
             so.FindProperty("statusBubbleRoot").objectReferenceValue = bubbleObj;
             so.FindProperty("statusBubbleText").objectReferenceValue = bubbleText;
             so.FindProperty("statusBubbleCanvas").objectReferenceValue = bubbleCanvas;
