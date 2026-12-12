@@ -24,7 +24,12 @@ namespace JellyMine.Grid
             _spriteRenderer = GetComponent<SpriteRenderer>();
         }
 
-        public void Initialize(JellyType type, GridCell cell, Sprite sprite, float durability = 1.5f)
+        public void Initialize(
+            JellyType type,
+            GridCell cell,
+            Sprite sprite,
+            int sortingOrder,
+            float durability = 1.5f)
         {
             Type = type;
             Cell = cell;
@@ -43,9 +48,9 @@ namespace JellyMine.Grid
             }
 
             _spriteRenderer.color = JellyMetadata.GetColor(type);
-            _spriteRenderer.sortingOrder = 10;
+            _spriteRenderer.sortingOrder = sortingOrder;
 
-            float scale = type == JellyType.Golden ? 0.84f : 0.76f;
+            float scale = type == JellyType.Golden ? 0.72f : 0.64f;
             _baseScale = new Vector3(scale, scale, 1f);
             transform.localScale = _baseScale;
             name = $"젤리광석_{JellyMetadata.GetDisplayName(type)}_{cell.X}_{cell.Y}";

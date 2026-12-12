@@ -12,28 +12,41 @@ namespace JellyMine.UI
         [SerializeField] private GameManager gameManager;
         [SerializeField] private MarketManager marketManager;
         [SerializeField] private WindowController windowController;
+        [SerializeField] private ProductivityManager productivityManager;
+        [SerializeField] private DesktopInputWatcher inputWatcher;
         [SerializeField] private MarketPopupUI marketPopupUI;
 
-        [Header("상단 바 (480x44)")]
+        [Header("미니멀 플로팅 바 - 상단 정보 줄")]
         [SerializeField] private Text goldText;
         [SerializeField] private Text countdownText;
         [SerializeField] private Button alwaysOnTopButton;
         [SerializeField] private Text alwaysOnTopButtonText;
         [SerializeField] private Image alwaysOnTopButtonImage;
+        [SerializeField] private Button bgmButton;
+        [SerializeField] private Text bgmButtonText;
+        [SerializeField] private Image bgmButtonImage;
+        [SerializeField] private Button rainButton;
+        [SerializeField] private Text rainButtonText;
+        [SerializeField] private Image rainButtonImage;
 
-        [Header("하단 독 (480x52)")]
+        [Header("미니멀 플로팅 바 - 하단 시세/집중 줄")]
         [SerializeField] private Text strawberryPriceText;
         [SerializeField] private Text lemonPriceText;
         [SerializeField] private Text grapePriceText;
         [SerializeField] private Button[] marketOpenButtons;
-        [SerializeField] private Button sellAllButton;
-        [SerializeField] private Text sellAllButtonText;
+        [SerializeField] private Button focusTimerButton;
+        [SerializeField] private Text focusTimerButtonText;
+        [SerializeField] private Image focusTimerButtonImage;
 
         [Header("색상 스타일")]
-        [SerializeField] private Color pinActiveColor = new Color(0.92f, 0.62f, 0.22f, 1f);
-        [SerializeField] private Color pinInactiveColor = new Color(0.28f, 0.26f, 0.37f, 1f);
-        [SerializeField] private Color normalCountdownColor = new Color(0.84f, 0.85f, 0.94f, 1f);
-        [SerializeField] private Color truckCountdownColor = new Color(1.00f, 0.85f, 0.30f, 1f);
+        [SerializeField] private Color toggleOnColor = new Color(0.90f, 0.62f, 0.22f, 1f);
+        [SerializeField] private Color toggleOffColor = new Color(0.26f, 0.25f, 0.36f, 1f);
+        [SerializeField] private Color normalStatusColor = new Color(0.84f, 0.85f, 0.94f, 1f);
+        [SerializeField] private Color truckStatusColor = new Color(1.00f, 0.85f, 0.30f, 1f);
+        [SerializeField] private Color afkStatusColor = new Color(0.70f, 0.82f, 1.00f, 1f);
+        [SerializeField] private Color focusIdleColor = new Color(0.24f, 0.56f, 0.45f, 1f);
+        [SerializeField] private Color focusRunningColor = new Color(0.24f, 0.48f, 0.78f, 1f);
+        [SerializeField] private Color feverActiveColor = new Color(0.94f, 0.64f, 0.16f, 1f);
 
         private float _countdownUpdateTimer;
         private Font _runtimeOsFont;
@@ -57,7 +70,8 @@ namespace JellyMine.UI
             if (_countdownUpdateTimer >= 0.5f)
             {
                 _countdownUpdateTimer = 0f;
-                RefreshCountdownUI();
+                RefreshStatusLineUI();
+                RefreshFocusButtonUI();
             }
         }
 
@@ -70,9 +84,19 @@ namespace JellyMine.UI
                 alwaysOnTopButton.onClick.RemoveListener(HandleAlwaysOnTopClicked);
             }
 
-            if (sellAllButton != null)
+            if (bgmButton != null)
             {
-                sellAllButton.onClick.RemoveListener(HandleSellAllClicked);
+                bgmButton.onClick.RemoveListener(HandleBgmClicked);
+            }
+
+            if (rainButton != null)
+            {
+                rainButton.onClick.RemoveListener(HandleRainClicked);
+            }
+
+            if (focusTimerButton != null)
+            {
+                focusTimerButton.onClick.RemoveListener(HandleFocusTimerClicked);
             }
 
             if (marketOpenButtons != null)
@@ -91,7 +115,7 @@ namespace JellyMine.UI
         {
             _runtimeOsFont = Font.CreateDynamicFontFromOSFont(
                 new[] { "Malgun Gothic", "NanumGothic", "Segoe UI", "Arial" },
-                14);
+                13);
 
             if (_runtimeOsFont == null)
             {
@@ -125,6 +149,16 @@ namespace JellyMine.UI
                 windowController = WindowController.Instance;
             }
 
+            if (productivityManager == null)
+            {
+                productivityManager = ProductivityManager.Instance;
+            }
+
+            if (inputWatcher == null)
+            {
+                inputWatcher = DesktopInputWatcher.Instance;
+            }
+
             if (marketPopupUI == null)
             {
                 marketPopupUI = FindFirstObjectByType<MarketPopupUI>(FindObjectsInactive.Include);
@@ -139,10 +173,22 @@ namespace JellyMine.UI
                 alwaysOnTopButton.onClick.AddListener(HandleAlwaysOnTopClicked);
             }
 
-            if (sellAllButton != null)
+            if (bgmButton != null)
             {
-                sellAllButton.onClick.RemoveListener(HandleSellAllClicked);
-                sellAllButton.onClick.AddListener(HandleSellAllClicked);
+                bgmButton.onClick.RemoveListener(HandleBgmClicked);
+                bgmButton.onClick.AddListener(HandleBgmClicked);
+            }
+
+            if (rainButton != null)
+            {
+                rainButton.onClick.RemoveListener(HandleRainClicked);
+                rainButton.onClick.AddListener(HandleRainClicked);
+            }
+
+            if (focusTimerButton != null)
+            {
+                focusTimerButton.onClick.RemoveListener(HandleFocusTimerClicked);
+                focusTimerButton.onClick.AddListener(HandleFocusTimerClicked);
             }
 
             if (marketOpenButtons != null)
@@ -168,13 +214,25 @@ namespace JellyMine.UI
 
             if (marketManager != null)
             {
-                marketManager.OnMarketUpdated += RefreshMarketAndSellUI;
+                marketManager.OnMarketUpdated += RefreshMarketUI;
                 marketManager.OnTruckStateChanged += HandleTruckStateChanged;
             }
 
             if (windowController != null)
             {
                 windowController.OnAlwaysOnTopChanged += RefreshAlwaysOnTopUI;
+            }
+
+            if (productivityManager != null)
+            {
+                productivityManager.OnProductivityStateChanged += RefreshFocusButtonUI;
+                productivityManager.OnAudioStateChanged += RefreshAudioButtonsUI;
+            }
+
+            if (inputWatcher != null)
+            {
+                inputWatcher.OnInputCountChanged += HandleInputCountChanged;
+                inputWatcher.OnAfkStateChanged += HandleAfkStateChanged;
             }
         }
 
@@ -188,7 +246,7 @@ namespace JellyMine.UI
 
             if (marketManager != null)
             {
-                marketManager.OnMarketUpdated -= RefreshMarketAndSellUI;
+                marketManager.OnMarketUpdated -= RefreshMarketUI;
                 marketManager.OnTruckStateChanged -= HandleTruckStateChanged;
             }
 
@@ -196,42 +254,59 @@ namespace JellyMine.UI
             {
                 windowController.OnAlwaysOnTopChanged -= RefreshAlwaysOnTopUI;
             }
+
+            if (productivityManager != null)
+            {
+                productivityManager.OnProductivityStateChanged -= RefreshFocusButtonUI;
+                productivityManager.OnAudioStateChanged -= RefreshAudioButtonsUI;
+            }
+
+            if (inputWatcher != null)
+            {
+                inputWatcher.OnInputCountChanged -= HandleInputCountChanged;
+                inputWatcher.OnAfkStateChanged -= HandleAfkStateChanged;
+            }
         }
 
         private void HandleAlwaysOnTopClicked()
         {
-            if (windowController == null)
-            {
-                windowController = WindowController.Instance;
-            }
-
+            ResolveManagers();
             if (windowController != null)
             {
                 windowController.ToggleAlwaysOnTop();
             }
         }
 
-        private void HandleSellAllClicked()
+        private void HandleBgmClicked()
         {
-            if (gameManager == null)
+            ResolveManagers();
+            if (productivityManager != null)
             {
-                gameManager = GameManager.Instance;
+                productivityManager.ToggleBgm();
             }
+        }
 
-            if (gameManager != null)
+        private void HandleRainClicked()
+        {
+            ResolveManagers();
+            if (productivityManager != null)
             {
-                gameManager.SellAllJellies();
-                RefreshAllUI();
+                productivityManager.ToggleRain();
+            }
+        }
+
+        private void HandleFocusTimerClicked()
+        {
+            ResolveManagers();
+            if (productivityManager != null)
+            {
+                productivityManager.ToggleFocusTimer();
             }
         }
 
         private void HandleMarketAreaClicked()
         {
-            if (marketPopupUI == null)
-            {
-                marketPopupUI = FindFirstObjectByType<MarketPopupUI>(FindObjectsInactive.Include);
-            }
-
+            ResolveManagers();
             if (marketPopupUI != null)
             {
                 marketPopupUI.Toggle();
@@ -246,21 +321,33 @@ namespace JellyMine.UI
         private void HandleInventoryChanged(JellyType _, int __)
         {
             RefreshGoldUI();
-            RefreshMarketAndSellUI();
+            RefreshMarketUI();
         }
 
         private void HandleTruckStateChanged(bool _)
         {
-            RefreshCountdownUI();
-            RefreshMarketAndSellUI();
+            RefreshStatusLineUI();
+            RefreshMarketUI();
+        }
+
+        private void HandleInputCountChanged(int _, int __)
+        {
+            RefreshStatusLineUI();
+        }
+
+        private void HandleAfkStateChanged(bool _)
+        {
+            RefreshStatusLineUI();
         }
 
         public void RefreshAllUI()
         {
             RefreshGoldUI();
-            RefreshCountdownUI();
+            RefreshStatusLineUI();
             RefreshAlwaysOnTopUI(windowController != null && windowController.IsAlwaysOnTop);
-            RefreshMarketAndSellUI();
+            RefreshAudioButtonsUI();
+            RefreshMarketUI();
+            RefreshFocusButtonUI();
         }
 
         private void RefreshGoldUI()
@@ -274,20 +361,32 @@ namespace JellyMine.UI
             int goldenCount = gameManager != null ? gameManager.GetJellyCount(JellyType.Golden) : 0;
 
             goldText.text = goldenCount > 0
-                ? $"{gold:N0} 골드 <color=#FFD84D>★{goldenCount}</color>"
-                : $"{gold:N0} 골드";
+                ? $"{gold:N0}G <color=#FFD84D>★{goldenCount}</color>"
+                : $"{gold:N0}G";
         }
 
-        private void RefreshCountdownUI()
+        private void RefreshStatusLineUI()
         {
             if (countdownText == null)
             {
                 return;
             }
 
+            string inputSuffix = inputWatcher != null
+                ? $" · 입력 {inputWatcher.CurrentInputCount}/{inputWatcher.RewardInputThreshold}"
+                : string.Empty;
+
+            if (inputWatcher != null && inputWatcher.IsAfk)
+            {
+                countdownText.color = afkStatusColor;
+                countdownText.text = "자리비움 zzZ";
+                return;
+            }
+
             if (marketManager == null)
             {
-                countdownText.text = "시세 --:--";
+                countdownText.color = normalStatusColor;
+                countdownText.text = $"시세 --:--{inputSuffix}";
                 return;
             }
 
@@ -296,13 +395,13 @@ namespace JellyMine.UI
 
             if (marketManager.isTruckActive)
             {
-                countdownText.color = truckCountdownColor;
-                countdownText.text = $"황금트럭 +20% | {timeLabel}";
+                countdownText.color = truckStatusColor;
+                countdownText.text = $"트럭+20% {timeLabel}{inputSuffix}";
             }
             else
             {
-                countdownText.color = normalCountdownColor;
-                countdownText.text = $"다음 시세 {timeLabel}";
+                countdownText.color = normalStatusColor;
+                countdownText.text = $"시세 {timeLabel}{inputSuffix}";
             }
         }
 
@@ -310,21 +409,87 @@ namespace JellyMine.UI
         {
             if (alwaysOnTopButtonText != null)
             {
-                alwaysOnTopButtonText.text = isAlwaysOnTop ? "항상 위 켜짐" : "항상 위 꺼짐";
+                alwaysOnTopButtonText.text = isAlwaysOnTop ? "고정" : "해제";
             }
 
             if (alwaysOnTopButtonImage != null)
             {
-                alwaysOnTopButtonImage.color = isAlwaysOnTop ? pinActiveColor : pinInactiveColor;
+                alwaysOnTopButtonImage.color = isAlwaysOnTop ? toggleOnColor : toggleOffColor;
             }
         }
 
-        private void RefreshMarketAndSellUI()
+        private void RefreshAudioButtonsUI()
+        {
+            bool bgmOn = productivityManager != null && productivityManager.IsBgmEnabled;
+            bool rainOn = productivityManager != null && productivityManager.IsRainEnabled;
+
+            if (bgmButtonText != null)
+            {
+                bgmButtonText.text = "BGM";
+            }
+
+            if (bgmButtonImage != null)
+            {
+                bgmButtonImage.color = bgmOn ? toggleOnColor : toggleOffColor;
+            }
+
+            if (rainButtonText != null)
+            {
+                rainButtonText.text = "빗소리";
+            }
+
+            if (rainButtonImage != null)
+            {
+                rainButtonImage.color = rainOn ? toggleOnColor : toggleOffColor;
+            }
+        }
+
+        private void RefreshFocusButtonUI()
+        {
+            if (focusTimerButtonText == null)
+            {
+                return;
+            }
+
+            if (productivityManager == null)
+            {
+                focusTimerButtonText.text = "집중 25:00";
+                return;
+            }
+
+            string timerLabel = productivityManager.GetFormattedTimerText();
+
+            if (productivityManager.IsFeverActive)
+            {
+                focusTimerButtonText.text = $"피버 x2!\n{timerLabel}";
+                if (focusTimerButtonImage != null)
+                {
+                    focusTimerButtonImage.color = feverActiveColor;
+                }
+            }
+            else if (productivityManager.IsFocusRunning)
+            {
+                focusTimerButtonText.text = $"집중 중\n{timerLabel}";
+                if (focusTimerButtonImage != null)
+                {
+                    focusTimerButtonImage.color = focusRunningColor;
+                }
+            }
+            else
+            {
+                focusTimerButtonText.text = $"25분 집중\n{timerLabel}";
+                if (focusTimerButtonImage != null)
+                {
+                    focusTimerButtonImage.color = focusIdleColor;
+                }
+            }
+        }
+
+        private void RefreshMarketUI()
         {
             UpdateJellySlot(strawberryPriceText, JellyType.Strawberry);
             UpdateJellySlot(lemonPriceText, JellyType.Lemon);
             UpdateJellySlot(grapePriceText, JellyType.Grape);
-            RefreshSellButtonUI();
         }
 
         private void UpdateJellySlot(Text targetText, JellyType type)
@@ -339,28 +504,13 @@ namespace JellyMine.UI
 
             if (marketManager == null)
             {
-                targetText.text = $"{nameLabel} x{count}\n-";
+                targetText.text = $"{nameLabel} {count}\n-";
                 return;
             }
 
             JellyMarketQuote quote = marketManager.GetQuote(type);
             string trendRichText = FormatTrendRichText(quote.Trend);
-            targetText.text = $"{nameLabel} <color=#B8B5C8>{count}개</color>\n{quote.UnitPrice}골드 {trendRichText}";
-        }
-
-        private void RefreshSellButtonUI()
-        {
-            if (sellAllButtonText == null)
-            {
-                return;
-            }
-
-            int totalCount = gameManager != null ? gameManager.GetTotalJellyCount() : 0;
-            long totalValue = gameManager != null ? gameManager.CalculateTotalInventoryValue() : 0L;
-
-            sellAllButtonText.text = totalCount > 0
-                ? $"전량 판매\n+{totalValue:N0}골드"
-                : "전량 판매\n(0개)";
+            targetText.text = $"{nameLabel} <color=#B8B5C8>{count}</color>\n{quote.UnitPrice}G {trendRichText}";
         }
 
         private static string FormatTrendRichText(PriceTrend trend)

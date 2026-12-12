@@ -11,24 +11,38 @@ namespace JellyMine.Core
     {
         public static WindowController Instance { get; private set; }
 
-        [Header("창 설정")]
-        [SerializeField] private int windowWidth = 480;
-        [SerializeField] private int windowHeight = 480;
+        [Header("투명 플로팅 창 설정")]
+        [SerializeField] private int windowWidth = 420;
+        [SerializeField] private int windowHeight = 420;
         [SerializeField] private int targetFrameRate = 30;
         [SerializeField] private bool startBorderless = true;
-        [SerializeField] private bool startAlwaysOnTop = false;
+        [SerializeField] private bool startTransparent = true;
+        [SerializeField] private bool startAlwaysOnTop = true;
 
         public bool IsAlwaysOnTop { get; private set; }
         public event Action<bool> OnAlwaysOnTopChanged;
 
 #if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+        [StructLayout(LayoutKind.Sequential)]
+        private struct MARGINS
+        {
+            public int cxLeftWidth;
+            public int cxRightWidth;
+            public int cyTopHeight;
+            public int cyBottomHeight;
+        }
+
         private const int GWL_STYLE = -16;
+        private const int GWL_EXSTYLE = -20;
+
         private const int WS_CAPTION = 0x00C00000;
         private const int WS_THICKFRAME = 0x00040000;
         private const int WS_MINIMIZEBOX = 0x00020000;
         private const int WS_MAXIMIZEBOX = 0x00010000;
         private const int WS_SYSMENU = 0x00080000;
         private const int WS_POPUP = unchecked((int)0x80000000);
+
+        private const int WS_EX_LAYERED = 0x00080000;
 
         private const uint SWP_NOSIZE = 0x0001;
         private const uint SWP_NOMOVE = 0x0002;
@@ -70,6 +84,9 @@ namespace JellyMine.Core
 
         [DllImport("user32.dll")]
         private static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+        [DllImport("dwmapi.dll")]
+        private static extern int DwmExtendFrameIntoClientArea(IntPtr hWnd, ref MARGINS margins);
 #endif
 
         private void Awake()
@@ -82,6 +99,7 @@ namespace JellyMine.Core
 
             Instance = this;
             ApplyRuntimeDefaults();
+            ConfigureTransparentCamera();
         }
 
         private void Start()
@@ -105,13 +123,35 @@ namespace JellyMine.Core
             Screen.SetResolution(windowWidth, windowHeight, FullScreenMode.Windowed);
         }
 
+        private void ConfigureTransparentCamera()
+        {
+            Camera cam = Camera.main;
+            if (cam == null)
+            {
+                cam = FindFirstObjectByType<Camera>();
+            }
+
+            if (cam != null)
+            {
+                cam.clearFlags = CameraClearFlags.SolidColor;
+                cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
+            }
+        }
+
         private IEnumerator InitializeWindowNextFrame()
         {
             yield return null;
 
+            ConfigureTransparentCamera();
+
             if (startBorderless)
             {
                 ApplyBorderlessWindow();
+            }
+
+            if (startTransparent)
+            {
+                ApplyTransparentOverlay();
             }
 
             SetAlwaysOnTop(startAlwaysOnTop);
@@ -142,6 +182,42 @@ namespace JellyMine.Core
                 SWP_NOMOVE | SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW);
 #else
             Debug.Log($"[창제어] 에디터 테스트 모드: 테두리 없는 {windowWidth}x{windowHeight} 창 시뮬레이션");
+#endif
+        }
+
+        public void ApplyTransparentOverlay()
+        {
+#if UNITY_STANDALONE_WIN && !UNITY_EDITOR
+            IntPtr hwnd = ResolveWindowHandle();
+            if (hwnd == IntPtr.Zero)
+            {
+                Debug.LogWarning("[창제어] 투명 배경 오버레이를 적용할 윈도우 핸들을 찾지 못했습니다.");
+                return;
+            }
+
+            int exStyle = GetWindowLong(hwnd, GWL_EXSTYLE);
+            exStyle |= WS_EX_LAYERED;
+            SetWindowLong(hwnd, GWL_EXSTYLE, exStyle);
+
+            MARGINS margins = new MARGINS
+            {
+                cxLeftWidth = -1,
+                cxRightWidth = -1,
+                cyTopHeight = -1,
+                cyBottomHeight = -1
+            };
+
+            DwmExtendFrameIntoClientArea(hwnd, ref margins);
+            SetWindowPos(
+                hwnd,
+                IntPtr.Zero,
+                0,
+                0,
+                windowWidth,
+                windowHeight,
+                SWP_NOMOVE | SWP_NOZORDER | SWP_FRAMECHANGED | SWP_SHOWWINDOW);
+#else
+            Debug.Log("[창제어] 에디터 테스트 모드: 투명 배경 오버레이(DWM + WS_EX_LAYERED) 시뮬레이션");
 #endif
         }
 
@@ -184,7 +260,7 @@ namespace JellyMine.Core
             ReleaseCapture();
             SendMessage(hwnd, WM_NCLBUTTONDOWN, HTCAPTION, IntPtr.Zero);
 #else
-            Debug.Log("[창제어] 에디터 테스트 모드: 상단 바 창 드래그 호출됨");
+            Debug.Log("[창제어] 에디터 테스트 모드: 미니멀 바 창 드래그 호출됨");
 #endif
         }
 

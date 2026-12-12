@@ -20,7 +20,7 @@ namespace JellyMine.Editor
     public static class PrototypeSceneBuilder
     {
         private const string SpriteFolder = "Assets/Sprites/Prototype";
-        private const string TileSpritePath = SpriteFolder + "/ProtoTile.png";
+        private const string IsoTileSpritePath = SpriteFolder + "/ProtoIsoTile.png";
         private const string OreSpritePath = SpriteFolder + "/ProtoJellyOre.png";
         private const string CatSpritePath = SpriteFolder + "/ProtoCat.png";
         private const string TruckSpritePath = SpriteFolder + "/ProtoTruck.png";
@@ -47,14 +47,14 @@ namespace JellyMine.Editor
         private static void BuildSceneInternal()
         {
             EnsurePrototypeSprites(
-                out Sprite tileSprite,
+                out Sprite isoTileSprite,
                 out Sprite oreSprite,
                 out Sprite catSprite,
                 out Sprite truckSprite,
                 out Sprite uiSquareSprite);
 
             CleanupExistingPrototypeObjects();
-            SetupCamera();
+            SetupTransparentCamera();
             SetupEventSystem();
 
             GameObject managersRoot = new GameObject(ManagersRootName);
@@ -64,24 +64,29 @@ namespace JellyMine.Editor
             MarketManager marketManager = CreateManager<MarketManager>("시세매니저", managersRoot.transform);
             SaveSystem saveSystem = CreateManager<SaveSystem>("저장시스템", managersRoot.transform);
             GridManager gridManager = CreateManager<GridManager>("그리드매니저", managersRoot.transform);
+            DesktopInputWatcher inputWatcher = CreateManager<DesktopInputWatcher>("입력감지매니저", managersRoot.transform);
+            ProductivityManager productivityManager = CreateProductivityManager(managersRoot.transform);
 
             ConfigureSaveSystem(saveSystem, gameManager, marketManager);
-            ConfigureGridManager(gridManager, tileSprite, oreSprite);
-            CreateStarterCats(gridManager, gameManager, catSprite);
+            ConfigureGridManager(gridManager, isoTileSprite, oreSprite);
+            ConfigureInputWatcher(inputWatcher, gridManager, gameManager);
 
-            MarketPopupUI marketPopupUI = CreateHudCanvas(
+            CreateStarterCats(gridManager, gameManager, catSprite, uiSquareSprite);
+
+            MarketPopupUI marketPopupUI = CreateMinimalHudCanvas(
                 gameManager,
                 marketManager,
                 windowController,
+                productivityManager,
+                inputWatcher,
                 uiSquareSprite);
 
             CreateGoldenTruck(marketManager, marketPopupUI, truckSprite, uiSquareSprite);
 
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log(
-                "[씬 자동 배치] 젤리 광산 고양이 v0.1 (Step 1~3) 프로토타입 씬 배치가 완료되었습니다! " +
-                "재생(Play) 버튼을 눌러 테스트하세요. " +
-                "단축키: F1(시세 갱신), F2(황금 트럭 출현/퇴장), F3(골드 +1000), F4(세이브 초기화).");
+                "[씬 자동 배치] 젤리 광산 고양이 — 투명 배경 5x5 아이소메트릭 디오라마 씬 배치가 완료되었습니다! " +
+                "단축키: F1(시세 갱신), F2(황금 트럭), F3(골드 +1000), F4(세이브 초기화), F5(자리비움 테스트), F6(집중 완료 피버 테스트).");
         }
 
         private static void CleanupExistingPrototypeObjects()
@@ -115,7 +120,7 @@ namespace JellyMine.Editor
             }
         }
 
-        private static void SetupCamera()
+        private static void SetupTransparentCamera()
         {
             Camera cam = Camera.main;
             if (cam == null)
@@ -132,11 +137,10 @@ namespace JellyMine.Editor
             }
 
             cam.orthographic = true;
-            // 480px 창 높이 / 48 PPU = 10 유니티 유닛 -> orthographicSize = 5.
             cam.orthographicSize = 5.0f;
             cam.transform.position = new Vector3(0f, 0f, -10f);
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.14f, 0.13f, 0.19f, 1f);
+            cam.backgroundColor = new Color(0f, 0f, 0f, 0f);
         }
 
         private static void SetupEventSystem()
@@ -158,6 +162,34 @@ namespace JellyMine.Editor
             return obj.AddComponent<T>();
         }
 
+        private static ProductivityManager CreateProductivityManager(Transform parent)
+        {
+            GameObject obj = new GameObject("집중오디오매니저");
+            obj.transform.SetParent(parent, false);
+            ProductivityManager manager = obj.AddComponent<ProductivityManager>();
+
+            GameObject bgmObj = new GameObject("LoFi_BGM_오디오");
+            bgmObj.transform.SetParent(obj.transform, false);
+            AudioSource bgmSource = bgmObj.AddComponent<AudioSource>();
+            bgmSource.loop = true;
+            bgmSource.playOnAwake = false;
+            bgmSource.volume = 0.45f;
+
+            GameObject rainObj = new GameObject("빗소리_환경음_오디오");
+            rainObj.transform.SetParent(obj.transform, false);
+            AudioSource rainSource = rainObj.AddComponent<AudioSource>();
+            rainSource.loop = true;
+            rainSource.playOnAwake = false;
+            rainSource.volume = 0.35f;
+
+            SerializedObject so = new SerializedObject(manager);
+            so.FindProperty("bgmAudioSource").objectReferenceValue = bgmSource;
+            so.FindProperty("rainAudioSource").objectReferenceValue = rainSource;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            return manager;
+        }
+
         private static void ConfigureSaveSystem(SaveSystem saveSystem, GameManager gameManager, MarketManager marketManager)
         {
             SerializedObject so = new SerializedObject(saveSystem);
@@ -166,33 +198,53 @@ namespace JellyMine.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void ConfigureGridManager(GridManager gridManager, Sprite tileSprite, Sprite oreSprite)
+        private static void ConfigureGridManager(GridManager gridManager, Sprite isoTileSprite, Sprite oreSprite)
         {
             SerializedObject so = new SerializedObject(gridManager);
-            so.FindProperty("tileSprite").objectReferenceValue = tileSprite;
+            so.FindProperty("tileSprite").objectReferenceValue = isoTileSprite;
             so.FindProperty("oreSprite").objectReferenceValue = oreSprite;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void CreateStarterCats(GridManager gridManager, GameManager gameManager, Sprite catSprite)
+        private static void ConfigureInputWatcher(
+            DesktopInputWatcher inputWatcher,
+            GridManager gridManager,
+            GameManager gameManager)
+        {
+            SerializedObject so = new SerializedObject(inputWatcher);
+            so.FindProperty("gridManager").objectReferenceValue = gridManager;
+            so.FindProperty("gameManager").objectReferenceValue = gameManager;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void CreateStarterCats(
+            GridManager gridManager,
+            GameManager gameManager,
+            Sprite catSprite,
+            Sprite uiSquareSprite)
         {
             GameObject catsRoot = new GameObject(CatsRootName);
+            Font defaultFont = GetDefaultBuiltinFont();
 
             CreateCat(
                 "고양이_크림",
                 catsRoot.transform,
-                new Vector3(-1.2f, 0.1f, 0f),
-                new Color(1.00f, 0.93f, 0.80f, 1f),
+                gridManager.GridToIsoWorld(1, 2) + new Vector3(0f, 0.16f, 0f),
+                new Color(1.00f, 0.94f, 0.82f, 1f),
                 catSprite,
+                uiSquareSprite,
+                defaultFont,
                 gridManager,
                 gameManager);
 
             CreateCat(
                 "고양이_치즈",
                 catsRoot.transform,
-                new Vector3(1.2f, 0.1f, 0f),
+                gridManager.GridToIsoWorld(3, 2) + new Vector3(0f, 0.16f, 0f),
                 new Color(0.98f, 0.72f, 0.42f, 1f),
                 catSprite,
+                uiSquareSprite,
+                defaultFont,
                 gridManager,
                 gameManager);
         }
@@ -203,23 +255,69 @@ namespace JellyMine.Editor
             Vector3 position,
             Color coatColor,
             Sprite catSprite,
+            Sprite uiSquareSprite,
+            Font defaultFont,
             GridManager gridManager,
             GameManager gameManager)
         {
             GameObject catObj = new GameObject(catName);
             catObj.transform.SetParent(parent, false);
             catObj.transform.position = position;
-            catObj.transform.localScale = new Vector3(0.88f, 0.88f, 1f);
+            catObj.transform.localScale = new Vector3(0.82f, 0.82f, 1f);
 
             SpriteRenderer sr = catObj.AddComponent<SpriteRenderer>();
             sr.sprite = catSprite;
             sr.color = coatColor;
-            sr.sortingOrder = 20;
+            sr.sortingOrder = gridManager.GetIsoSortingOrderForWorld(position, 4);
+
+            // 고양이 머리 위 상태 말풍선 (zzZ / ! / 보너스 젤리)
+            GameObject bubbleObj = new GameObject("상태말풍선", typeof(RectTransform), typeof(Canvas));
+            bubbleObj.transform.SetParent(catObj.transform, false);
+            bubbleObj.transform.localPosition = new Vector3(0f, 0.72f, 0f);
+            bubbleObj.transform.localScale = new Vector3(0.015f, 0.015f, 1f);
+
+            Canvas bubbleCanvas = bubbleObj.GetComponent<Canvas>();
+            bubbleCanvas.renderMode = RenderMode.WorldSpace;
+            bubbleCanvas.sortingOrder = sr.sortingOrder + 6;
+
+            RectTransform bubbleRect = bubbleObj.GetComponent<RectTransform>();
+            bubbleRect.sizeDelta = new Vector2(88f, 28f);
+
+            GameObject bubbleBg = CreateUiPanel(
+                "말풍선배경",
+                bubbleObj.transform,
+                uiSquareSprite,
+                new Color(0.11f, 0.10f, 0.17f, 0.88f));
+            RectTransform bgRect = bubbleBg.GetComponent<RectTransform>();
+            bgRect.anchorMin = Vector2.zero;
+            bgRect.anchorMax = Vector2.one;
+            bgRect.offsetMin = Vector2.zero;
+            bgRect.offsetMax = Vector2.zero;
+
+            Text bubbleText = CreateUiText(
+                "말풍선글자",
+                bubbleBg.transform,
+                defaultFont,
+                "!",
+                15,
+                FontStyle.Bold,
+                TextAnchor.MiddleCenter,
+                Color.white);
+            RectTransform textRect = bubbleText.GetComponent<RectTransform>();
+            textRect.anchorMin = Vector2.zero;
+            textRect.anchorMax = Vector2.one;
+            textRect.offsetMin = Vector2.zero;
+            textRect.offsetMax = Vector2.zero;
+
+            bubbleObj.SetActive(false);
 
             CatAgent agent = catObj.AddComponent<CatAgent>();
             SerializedObject so = new SerializedObject(agent);
             so.FindProperty("gridManager").objectReferenceValue = gridManager;
             so.FindProperty("gameManager").objectReferenceValue = gameManager;
+            so.FindProperty("statusBubbleRoot").objectReferenceValue = bubbleObj;
+            so.FindProperty("statusBubbleText").objectReferenceValue = bubbleText;
+            so.FindProperty("statusBubbleCanvas").objectReferenceValue = bubbleCanvas;
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
@@ -232,18 +330,17 @@ namespace JellyMine.Editor
             Font defaultFont = GetDefaultBuiltinFont();
 
             GameObject truckObj = new GameObject(TruckRootName);
-            truckObj.transform.position = new Vector3(6.5f, -3.45f, 0f);
-            truckObj.transform.localScale = new Vector3(0.95f, 0.95f, 1f);
+            truckObj.transform.position = new Vector3(6.5f, -2.25f, 0f);
+            truckObj.transform.localScale = new Vector3(0.88f, 0.88f, 1f);
 
             SpriteRenderer sr = truckObj.AddComponent<SpriteRenderer>();
             sr.sprite = truckSprite;
             sr.color = Color.white;
-            sr.sortingOrder = 30;
+            sr.sortingOrder = 50;
 
             BoxCollider2D col = truckObj.AddComponent<BoxCollider2D>();
             col.size = new Vector2(2.0f, 1.0f);
 
-            // 트럭 위 '+20% 매입!' 월드 공간 말풍선 배너
             GameObject bannerObj = new GameObject("트럭보너스배너", typeof(RectTransform), typeof(Canvas));
             bannerObj.transform.SetParent(truckObj.transform, false);
             bannerObj.transform.localPosition = new Vector3(0f, 0.78f, 0f);
@@ -251,7 +348,7 @@ namespace JellyMine.Editor
 
             Canvas bannerCanvas = bannerObj.GetComponent<Canvas>();
             bannerCanvas.renderMode = RenderMode.WorldSpace;
-            bannerCanvas.sortingOrder = 35;
+            bannerCanvas.sortingOrder = 55;
 
             RectTransform bannerRect = bannerObj.GetComponent<RectTransform>();
             bannerRect.sizeDelta = new Vector2(124f, 32f);
@@ -288,13 +385,16 @@ namespace JellyMine.Editor
             truckSo.FindProperty("marketPopupUI").objectReferenceValue = marketPopupUI;
             truckSo.FindProperty("bonusBannerRoot").objectReferenceValue = bannerObj;
             truckSo.FindProperty("bonusBannerText").objectReferenceValue = bannerText;
+            truckSo.FindProperty("laneY").floatValue = -2.25f;
             truckSo.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static MarketPopupUI CreateHudCanvas(
+        private static MarketPopupUI CreateMinimalHudCanvas(
             GameManager gameManager,
             MarketManager marketManager,
             WindowController windowController,
+            ProductivityManager productivityManager,
+            DesktopInputWatcher inputWatcher,
             Sprite uiSquareSprite)
         {
             Font defaultFont = GetDefaultBuiltinFont();
@@ -306,7 +406,7 @@ namespace JellyMine.Editor
 
             CanvasScaler scaler = canvasObj.AddComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(480f, 480f);
+            scaler.referenceResolution = new Vector2(420f, 420f);
             scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
             scaler.matchWidthOrHeight = 0.5f;
 
@@ -314,30 +414,43 @@ namespace JellyMine.Editor
             HUDController hudController = canvasObj.AddComponent<HUDController>();
             MarketPopupUI marketPopupUI = canvasObj.AddComponent<MarketPopupUI>();
 
-            // 상단 바 (480x44)
-            GameObject topBarObj = CreateUiPanel(
-                "상단바",
+            // 디오라마 하단 미니멀 플로팅 바 (404x84)
+            GameObject floatingBarObj = CreateUiPanel(
+                "미니멀플로팅바",
                 canvasObj.transform,
                 uiSquareSprite,
-                new Color(0.13f, 0.12f, 0.19f, 0.96f));
-            RectTransform topBarRect = topBarObj.GetComponent<RectTransform>();
-            topBarRect.anchorMin = new Vector2(0f, 1f);
-            topBarRect.anchorMax = new Vector2(1f, 1f);
-            topBarRect.pivot = new Vector2(0.5f, 1f);
-            topBarRect.anchoredPosition = Vector2.zero;
-            topBarRect.sizeDelta = new Vector2(0f, 44f);
+                new Color(0.11f, 0.10f, 0.17f, 0.90f));
+            RectTransform barRect = floatingBarObj.GetComponent<RectTransform>();
+            barRect.anchorMin = new Vector2(0.5f, 0f);
+            barRect.anchorMax = new Vector2(0.5f, 0f);
+            barRect.pivot = new Vector2(0.5f, 0f);
+            barRect.anchoredPosition = new Vector2(0f, 8f);
+            barRect.sizeDelta = new Vector2(404f, 84f);
 
-            WindowDragBar dragBar = topBarObj.AddComponent<WindowDragBar>();
+            // 1행: 드래그 이동 겸용 정보/오디오/고정 줄 (높이 32px)
+            GameObject infoRowObj = CreateUiPanel(
+                "상단정보줄_드래그가능",
+                floatingBarObj.transform,
+                uiSquareSprite,
+                new Color(0.16f, 0.15f, 0.24f, 0.95f));
+            RectTransform infoRowRect = infoRowObj.GetComponent<RectTransform>();
+            infoRowRect.anchorMin = new Vector2(0f, 1f);
+            infoRowRect.anchorMax = new Vector2(1f, 1f);
+            infoRowRect.pivot = new Vector2(0.5f, 1f);
+            infoRowRect.anchoredPosition = Vector2.zero;
+            infoRowRect.sizeDelta = new Vector2(0f, 32f);
+
+            WindowDragBar dragBar = infoRowObj.AddComponent<WindowDragBar>();
             SerializedObject dragSo = new SerializedObject(dragBar);
             dragSo.FindProperty("windowController").objectReferenceValue = windowController;
             dragSo.ApplyModifiedPropertiesWithoutUndo();
 
             Text goldText = CreateUiText(
                 "골드표시",
-                topBarObj.transform,
+                infoRowObj.transform,
                 defaultFont,
-                "0 골드",
-                14,
+                "0G",
+                12,
                 FontStyle.Bold,
                 TextAnchor.MiddleLeft,
                 new Color(1.00f, 0.85f, 0.38f, 1f));
@@ -345,103 +458,125 @@ namespace JellyMine.Editor
             goldRect.anchorMin = new Vector2(0f, 0f);
             goldRect.anchorMax = new Vector2(0f, 1f);
             goldRect.pivot = new Vector2(0f, 0.5f);
-            goldRect.anchoredPosition = new Vector2(10f, 0f);
-            goldRect.sizeDelta = new Vector2(130f, 0f);
+            goldRect.anchoredPosition = new Vector2(8f, 0f);
+            goldRect.sizeDelta = new Vector2(86f, 0f);
 
             Text countdownText = CreateUiText(
-                "시세카운트다운",
-                topBarObj.transform,
+                "상태및시세표시",
+                infoRowObj.transform,
                 defaultFont,
-                "다음 시세 00:00",
-                12,
+                "시세 00:00 · 입력 0/100",
+                10,
                 FontStyle.Bold,
                 TextAnchor.MiddleCenter,
                 new Color(0.84f, 0.85f, 0.94f, 1f));
-            RectTransform countdownRect = countdownText.GetComponent<RectTransform>();
-            countdownRect.anchorMin = new Vector2(0.5f, 0f);
-            countdownRect.anchorMax = new Vector2(0.5f, 1f);
-            countdownRect.pivot = new Vector2(0.5f, 0.5f);
-            countdownRect.anchoredPosition = new Vector2(12f, 0f);
-            countdownRect.sizeDelta = new Vector2(180f, 0f);
+            RectTransform statusRect = countdownText.GetComponent<RectTransform>();
+            statusRect.anchorMin = new Vector2(0f, 0f);
+            statusRect.anchorMax = new Vector2(0f, 1f);
+            statusRect.pivot = new Vector2(0f, 0.5f);
+            statusRect.anchoredPosition = new Vector2(96f, 0f);
+            statusRect.sizeDelta = new Vector2(176f, 0f);
 
             Button pinButton = CreateUiButton(
                 "항상위버튼",
-                topBarObj.transform,
+                infoRowObj.transform,
                 uiSquareSprite,
                 defaultFont,
-                "항상 위 꺼짐",
-                11,
-                new Color(0.28f, 0.26f, 0.37f, 1f),
+                "고정",
+                10,
+                new Color(0.90f, 0.62f, 0.22f, 1f),
                 out Text pinButtonText,
                 out Image pinButtonImage);
             RectTransform pinRect = pinButton.GetComponent<RectTransform>();
             pinRect.anchorMin = new Vector2(1f, 0.5f);
             pinRect.anchorMax = new Vector2(1f, 0.5f);
             pinRect.pivot = new Vector2(1f, 0.5f);
-            pinRect.anchoredPosition = new Vector2(-8f, 0f);
-            pinRect.sizeDelta = new Vector2(92f, 28f);
+            pinRect.anchoredPosition = new Vector2(-94f, 0f);
+            pinRect.sizeDelta = new Vector2(36f, 22f);
 
-            // 하단 독 (480x52)
-            GameObject bottomDockObj = CreateUiPanel(
-                "하단독",
-                canvasObj.transform,
+            Button bgmButton = CreateUiButton(
+                "BGM버튼",
+                infoRowObj.transform,
                 uiSquareSprite,
-                new Color(0.13f, 0.12f, 0.19f, 0.96f));
-            RectTransform bottomRect = bottomDockObj.GetComponent<RectTransform>();
-            bottomRect.anchorMin = new Vector2(0f, 0f);
-            bottomRect.anchorMax = new Vector2(1f, 0f);
-            bottomRect.pivot = new Vector2(0.5f, 0f);
-            bottomRect.anchoredPosition = Vector2.zero;
-            bottomRect.sizeDelta = new Vector2(0f, 52f);
+                defaultFont,
+                "BGM",
+                10,
+                new Color(0.26f, 0.25f, 0.36f, 1f),
+                out Text bgmButtonText,
+                out Image bgmButtonImage);
+            RectTransform bgmRect = bgmButton.GetComponent<RectTransform>();
+            bgmRect.anchorMin = new Vector2(1f, 0.5f);
+            bgmRect.anchorMax = new Vector2(1f, 0.5f);
+            bgmRect.pivot = new Vector2(1f, 0.5f);
+            bgmRect.anchoredPosition = new Vector2(-52f, 0f);
+            bgmRect.sizeDelta = new Vector2(38f, 22f);
 
+            Button rainButton = CreateUiButton(
+                "빗소리버튼",
+                infoRowObj.transform,
+                uiSquareSprite,
+                defaultFont,
+                "빗소리",
+                10,
+                new Color(0.26f, 0.25f, 0.36f, 1f),
+                out Text rainButtonText,
+                out Image rainButtonImage);
+            RectTransform rainRect = rainButton.GetComponent<RectTransform>();
+            rainRect.anchorMin = new Vector2(1f, 0.5f);
+            rainRect.anchorMax = new Vector2(1f, 0.5f);
+            rainRect.pivot = new Vector2(1f, 0.5f);
+            rainRect.anchoredPosition = new Vector2(-6f, 0f);
+            rainRect.sizeDelta = new Vector2(42f, 22f);
+
+            // 2행: 미니 시세표 3종(클릭 시 판매소 팝업) + 뽀모도로 25분 집중 버튼
             Text strawberryText = CreateMarketSlot(
                 "딸기시세칸",
-                bottomDockObj.transform,
+                floatingBarObj.transform,
                 uiSquareSprite,
                 defaultFont,
                 JellyMetadata.GetColor(JellyType.Strawberry),
-                new Vector2(6f, 0f),
-                114f,
+                new Vector2(6f, 6f),
+                86f,
                 out Button strawberrySlotBtn);
 
             Text lemonText = CreateMarketSlot(
                 "레몬시세칸",
-                bottomDockObj.transform,
+                floatingBarObj.transform,
                 uiSquareSprite,
                 defaultFont,
                 JellyMetadata.GetColor(JellyType.Lemon),
-                new Vector2(126f, 0f),
-                114f,
+                new Vector2(96f, 6f),
+                86f,
                 out Button lemonSlotBtn);
 
             Text grapeText = CreateMarketSlot(
                 "포도시세칸",
-                bottomDockObj.transform,
+                floatingBarObj.transform,
                 uiSquareSprite,
                 defaultFont,
                 JellyMetadata.GetColor(JellyType.Grape),
-                new Vector2(246f, 0f),
-                114f,
+                new Vector2(186f, 6f),
+                86f,
                 out Button grapeSlotBtn);
 
-            Button sellAllButton = CreateUiButton(
-                "전량판매버튼",
-                bottomDockObj.transform,
+            Button focusTimerButton = CreateUiButton(
+                "뽀모도로집중버튼",
+                floatingBarObj.transform,
                 uiSquareSprite,
                 defaultFont,
-                "전량 판매\n(0개)",
+                "25분 집중\n25:00",
                 11,
-                new Color(0.24f, 0.62f, 0.46f, 1f),
-                out Text sellAllButtonText,
-                out _);
-            RectTransform sellRect = sellAllButton.GetComponent<RectTransform>();
-            sellRect.anchorMin = new Vector2(1f, 0.5f);
-            sellRect.anchorMax = new Vector2(1f, 0.5f);
-            sellRect.pivot = new Vector2(1f, 0.5f);
-            sellRect.anchoredPosition = new Vector2(-6f, 0f);
-            sellRect.sizeDelta = new Vector2(108f, 40f);
+                new Color(0.24f, 0.56f, 0.45f, 1f),
+                out Text focusTimerButtonText,
+                out Image focusTimerButtonImage);
+            RectTransform focusRect = focusTimerButton.GetComponent<RectTransform>();
+            focusRect.anchorMin = new Vector2(1f, 0f);
+            focusRect.anchorMax = new Vector2(1f, 0f);
+            focusRect.pivot = new Vector2(1f, 0f);
+            focusRect.anchoredPosition = new Vector2(-6f, 6f);
+            focusRect.sizeDelta = new Vector2(120f, 38f);
 
-            // 젤리 판매소 팝업 (하단 독 바로 위, 높이 260px)
+            // 젤리 판매소 팝업 (미니멀 플로팅 바 바로 위)
             BuildMarketPopupPanel(
                 canvasObj.transform,
                 marketPopupUI,
@@ -450,17 +585,25 @@ namespace JellyMine.Editor
                 uiSquareSprite,
                 defaultFont);
 
-            // HUDController 직렬화 필드 연결
+            // HUDController 참조 연결
             SerializedObject hudSo = new SerializedObject(hudController);
             hudSo.FindProperty("gameManager").objectReferenceValue = gameManager;
             hudSo.FindProperty("marketManager").objectReferenceValue = marketManager;
             hudSo.FindProperty("windowController").objectReferenceValue = windowController;
+            hudSo.FindProperty("productivityManager").objectReferenceValue = productivityManager;
+            hudSo.FindProperty("inputWatcher").objectReferenceValue = inputWatcher;
             hudSo.FindProperty("marketPopupUI").objectReferenceValue = marketPopupUI;
             hudSo.FindProperty("goldText").objectReferenceValue = goldText;
             hudSo.FindProperty("countdownText").objectReferenceValue = countdownText;
             hudSo.FindProperty("alwaysOnTopButton").objectReferenceValue = pinButton;
             hudSo.FindProperty("alwaysOnTopButtonText").objectReferenceValue = pinButtonText;
             hudSo.FindProperty("alwaysOnTopButtonImage").objectReferenceValue = pinButtonImage;
+            hudSo.FindProperty("bgmButton").objectReferenceValue = bgmButton;
+            hudSo.FindProperty("bgmButtonText").objectReferenceValue = bgmButtonText;
+            hudSo.FindProperty("bgmButtonImage").objectReferenceValue = bgmButtonImage;
+            hudSo.FindProperty("rainButton").objectReferenceValue = rainButton;
+            hudSo.FindProperty("rainButtonText").objectReferenceValue = rainButtonText;
+            hudSo.FindProperty("rainButtonImage").objectReferenceValue = rainButtonImage;
             hudSo.FindProperty("strawberryPriceText").objectReferenceValue = strawberryText;
             hudSo.FindProperty("lemonPriceText").objectReferenceValue = lemonText;
             hudSo.FindProperty("grapePriceText").objectReferenceValue = grapeText;
@@ -471,8 +614,9 @@ namespace JellyMine.Editor
             openButtonsProp.GetArrayElementAtIndex(1).objectReferenceValue = lemonSlotBtn;
             openButtonsProp.GetArrayElementAtIndex(2).objectReferenceValue = grapeSlotBtn;
 
-            hudSo.FindProperty("sellAllButton").objectReferenceValue = sellAllButton;
-            hudSo.FindProperty("sellAllButtonText").objectReferenceValue = sellAllButtonText;
+            hudSo.FindProperty("focusTimerButton").objectReferenceValue = focusTimerButton;
+            hudSo.FindProperty("focusTimerButtonText").objectReferenceValue = focusTimerButtonText;
+            hudSo.FindProperty("focusTimerButtonImage").objectReferenceValue = focusTimerButtonImage;
             hudSo.ApplyModifiedPropertiesWithoutUndo();
 
             return marketPopupUI;
@@ -490,15 +634,14 @@ namespace JellyMine.Editor
                 "젤리판매소팝업",
                 canvasTransform,
                 uiSquareSprite,
-                new Color(0.11f, 0.10f, 0.17f, 0.97f));
+                new Color(0.11f, 0.10f, 0.17f, 0.96f));
             RectTransform popupRect = popupPanel.GetComponent<RectTransform>();
-            popupRect.anchorMin = new Vector2(0f, 0f);
-            popupRect.anchorMax = new Vector2(1f, 0f);
+            popupRect.anchorMin = new Vector2(0.5f, 0f);
+            popupRect.anchorMax = new Vector2(0.5f, 0f);
             popupRect.pivot = new Vector2(0.5f, 0f);
-            popupRect.anchoredPosition = new Vector2(0f, 54f);
-            popupRect.sizeDelta = new Vector2(-12f, 260f);
+            popupRect.anchoredPosition = new Vector2(0f, 96f);
+            popupRect.sizeDelta = new Vector2(404f, 256f);
 
-            // 상단 헤더 (높이 34px)
             GameObject headerObj = CreateUiPanel(
                 "팝업헤더",
                 popupPanel.transform,
@@ -516,7 +659,7 @@ namespace JellyMine.Editor
                 headerObj.transform,
                 defaultFont,
                 "젤리 판매소",
-                13,
+                12,
                 FontStyle.Bold,
                 TextAnchor.MiddleLeft,
                 Color.white);
@@ -525,14 +668,14 @@ namespace JellyMine.Editor
             titleRect.anchorMax = new Vector2(0f, 1f);
             titleRect.pivot = new Vector2(0f, 0.5f);
             titleRect.anchoredPosition = new Vector2(10f, 0f);
-            titleRect.sizeDelta = new Vector2(96f, 0f);
+            titleRect.sizeDelta = new Vector2(88f, 0f);
 
             Text truckStatusText = CreateUiText(
                 "트럭보너스상태",
                 headerObj.transform,
                 defaultFont,
                 "현재 일반 시세 적용 중",
-                11,
+                10,
                 FontStyle.Bold,
                 TextAnchor.MiddleCenter,
                 new Color(0.72f, 0.71f, 0.82f, 1f));
@@ -540,8 +683,8 @@ namespace JellyMine.Editor
             statusRect.anchorMin = new Vector2(0.5f, 0f);
             statusRect.anchorMax = new Vector2(0.5f, 1f);
             statusRect.pivot = new Vector2(0.5f, 0.5f);
-            statusRect.anchoredPosition = new Vector2(14f, 0f);
-            statusRect.sizeDelta = new Vector2(230f, 0f);
+            statusRect.anchoredPosition = new Vector2(10f, 0f);
+            statusRect.sizeDelta = new Vector2(210f, 0f);
 
             Button closeButton = CreateUiButton(
                 "닫기버튼",
@@ -549,7 +692,7 @@ namespace JellyMine.Editor
                 uiSquareSprite,
                 defaultFont,
                 "닫기",
-                11,
+                10,
                 new Color(0.45f, 0.24f, 0.30f, 1f),
                 out _,
                 out _);
@@ -558,9 +701,8 @@ namespace JellyMine.Editor
             closeRect.anchorMax = new Vector2(1f, 0.5f);
             closeRect.pivot = new Vector2(1f, 0.5f);
             closeRect.anchoredPosition = new Vector2(-6f, 0f);
-            closeRect.sizeDelta = new Vector2(52f, 24f);
+            closeRect.sizeDelta = new Vector2(46f, 22f);
 
-            // 중앙 젤리 4종 행 배치
             JellyType[] popupTypes =
             {
                 JellyType.Strawberry,
@@ -579,8 +721,8 @@ namespace JellyMine.Editor
             SerializedProperty rowsProp = popupSo.FindProperty("jellyRows");
             rowsProp.arraySize = popupTypes.Length;
 
-            float topOffset = -39f;
-            float rowHeight = 42f;
+            float topOffset = -38f;
+            float rowHeight = 41f;
             float rowGap = 3f;
 
             for (int i = 0; i < popupTypes.Length; i++)
@@ -616,8 +758,8 @@ namespace JellyMine.Editor
                     "이름보유량",
                     rowObj.transform,
                     defaultFont,
-                    $"{displayName}  보유 0개",
-                    12,
+                    $"{displayName} 보유 0개",
+                    11,
                     FontStyle.Bold,
                     TextAnchor.MiddleLeft,
                     Color.white);
@@ -625,15 +767,15 @@ namespace JellyMine.Editor
                 ncRect.anchorMin = new Vector2(0f, 1f);
                 ncRect.anchorMax = new Vector2(0f, 1f);
                 ncRect.pivot = new Vector2(0f, 1f);
-                ncRect.anchoredPosition = new Vector2(12f, -3f);
-                ncRect.sizeDelta = new Vector2(145f, 18f);
+                ncRect.anchoredPosition = new Vector2(10f, -3f);
+                ncRect.sizeDelta = new Vector2(124f, 17f);
 
                 Text priceText = CreateUiText(
                     "판매단가",
                     rowObj.transform,
                     defaultFont,
                     "단가 10골드",
-                    11,
+                    10,
                     FontStyle.Bold,
                     TextAnchor.MiddleLeft,
                     new Color(0.92f, 0.93f, 0.98f, 1f));
@@ -641,15 +783,15 @@ namespace JellyMine.Editor
                 priceRect.anchorMin = new Vector2(0f, 1f);
                 priceRect.anchorMax = new Vector2(0f, 1f);
                 priceRect.pivot = new Vector2(0f, 1f);
-                priceRect.anchoredPosition = new Vector2(160f, -3f);
-                priceRect.sizeDelta = new Vector2(210f, 18f);
+                priceRect.anchoredPosition = new Vector2(136f, -3f);
+                priceRect.sizeDelta = new Vector2(176f, 17f);
 
                 Text historyText = CreateUiText(
                     "시세기록",
                     rowObj.transform,
                     defaultFont,
                     "최근5시: 1.0x",
-                    10,
+                    9,
                     FontStyle.Normal,
                     TextAnchor.MiddleLeft,
                     new Color(0.70f, 0.69f, 0.80f, 1f));
@@ -657,8 +799,8 @@ namespace JellyMine.Editor
                 histRect.anchorMin = new Vector2(0f, 0f);
                 histRect.anchorMax = new Vector2(1f, 0f);
                 histRect.pivot = new Vector2(0f, 0f);
-                histRect.offsetMin = new Vector2(12f, 3f);
-                histRect.offsetMax = new Vector2(-82f, 19f);
+                histRect.offsetMin = new Vector2(10f, 3f);
+                histRect.offsetMax = new Vector2(-76f, 18f);
 
                 Button rowSellBtn = CreateUiButton(
                     "개별판매버튼",
@@ -666,7 +808,7 @@ namespace JellyMine.Editor
                     uiSquareSprite,
                     defaultFont,
                     "판매",
-                    11,
+                    10,
                     new Color(0.28f, 0.56f, 0.78f, 1f),
                     out Text rowSellBtnText,
                     out _);
@@ -675,7 +817,7 @@ namespace JellyMine.Editor
                 rowBtnRect.anchorMax = new Vector2(1f, 0.5f);
                 rowBtnRect.pivot = new Vector2(1f, 0.5f);
                 rowBtnRect.anchoredPosition = new Vector2(-6f, 0f);
-                rowBtnRect.sizeDelta = new Vector2(70f, 32f);
+                rowBtnRect.sizeDelta = new Vector2(64f, 31f);
 
                 SerializedProperty rowProp = rowsProp.GetArrayElementAtIndex(i);
                 rowProp.FindPropertyRelative("jellyType").enumValueIndex = (int)type;
@@ -686,14 +828,13 @@ namespace JellyMine.Editor
                 rowProp.FindPropertyRelative("sellButtonText").objectReferenceValue = rowSellBtnText;
             }
 
-            // 하단 [전체 판매] 버튼
             Button popupSellAllBtn = CreateUiButton(
                 "팝업전체판매버튼",
                 popupPanel.transform,
                 uiSquareSprite,
                 defaultFont,
                 "전체 판매 (보유 젤리 없음)",
-                12,
+                11,
                 new Color(0.24f, 0.62f, 0.46f, 1f),
                 out Text popupSellAllBtnText,
                 out _);
@@ -702,7 +843,7 @@ namespace JellyMine.Editor
             sellAllRect.anchorMax = new Vector2(1f, 0f);
             sellAllRect.pivot = new Vector2(0.5f, 0f);
             sellAllRect.anchoredPosition = new Vector2(0f, 6f);
-            sellAllRect.sizeDelta = new Vector2(-12f, 32f);
+            sellAllRect.sizeDelta = new Vector2(-12f, 31f);
 
             popupSo.FindProperty("sellAllButton").objectReferenceValue = popupSellAllBtn;
             popupSo.FindProperty("sellAllButtonText").objectReferenceValue = popupSellAllBtnText;
@@ -721,13 +862,13 @@ namespace JellyMine.Editor
             float width,
             out Button slotButton)
         {
-            GameObject slotObj = CreateUiPanel(slotName, parent, uiSquareSprite, new Color(0.20f, 0.18f, 0.27f, 1f));
+            GameObject slotObj = CreateUiPanel(slotName, parent, uiSquareSprite, new Color(0.20f, 0.18f, 0.28f, 1f));
             RectTransform slotRect = slotObj.GetComponent<RectTransform>();
-            slotRect.anchorMin = new Vector2(0f, 0.5f);
-            slotRect.anchorMax = new Vector2(0f, 0.5f);
-            slotRect.pivot = new Vector2(0f, 0.5f);
+            slotRect.anchorMin = new Vector2(0f, 0f);
+            slotRect.anchorMax = new Vector2(0f, 0f);
+            slotRect.pivot = new Vector2(0f, 0f);
             slotRect.anchoredPosition = anchoredPos;
-            slotRect.sizeDelta = new Vector2(width, 40f);
+            slotRect.sizeDelta = new Vector2(width, 38f);
 
             slotButton = slotObj.AddComponent<Button>();
             slotButton.targetGraphic = slotObj.GetComponent<Image>();
@@ -738,23 +879,23 @@ namespace JellyMine.Editor
             barRect.anchorMax = new Vector2(0f, 1f);
             barRect.pivot = new Vector2(0f, 0.5f);
             barRect.anchoredPosition = Vector2.zero;
-            barRect.sizeDelta = new Vector2(5f, 0f);
+            barRect.sizeDelta = new Vector2(4f, 0f);
             barObj.GetComponent<Image>().raycastTarget = false;
 
             Text label = CreateUiText(
                 "시세글자",
                 slotObj.transform,
                 font,
-                "딸기 0개\n10골드 -",
-                11,
+                "딸기 0\n10G -",
+                10,
                 FontStyle.Bold,
                 TextAnchor.MiddleLeft,
                 Color.white);
             RectTransform textRect = label.GetComponent<RectTransform>();
             textRect.anchorMin = new Vector2(0f, 0f);
             textRect.anchorMax = new Vector2(1f, 1f);
-            textRect.offsetMin = new Vector2(10f, 2f);
-            textRect.offsetMax = new Vector2(-4f, -2f);
+            textRect.offsetMin = new Vector2(8f, 2f);
+            textRect.offsetMax = new Vector2(-3f, -2f);
 
             return label;
         }
@@ -842,7 +983,7 @@ namespace JellyMine.Editor
         }
 
         private static void EnsurePrototypeSprites(
-            out Sprite tileSprite,
+            out Sprite isoTileSprite,
             out Sprite oreSprite,
             out Sprite catSprite,
             out Sprite truckSprite,
@@ -853,11 +994,46 @@ namespace JellyMine.Editor
                 Directory.CreateDirectory(SpriteFolder);
             }
 
-            tileSprite = CreateOrLoadSprite(TileSpritePath, 48, 48, 48f, (w, _) => GenerateTileTexture(w));
-            oreSprite = CreateOrLoadSprite(OreSpritePath, 48, 48, 48f, (w, _) => GenerateJellyOreTexture(w));
-            catSprite = CreateOrLoadSprite(CatSpritePath, 48, 48, 48f, (w, _) => GenerateCatTexture(w));
-            truckSprite = CreateOrLoadSprite(TruckSpritePath, 96, 48, 48f, GenerateGoldenTruckTexture);
-            uiSquareSprite = CreateOrLoadSprite(UiSquarePath, 16, 16, 100f, (w, _) => GenerateSolidSquareTexture(w));
+            // 96x64 @ 60 PPU -> 마름모 윗면 폭 1.6, 높이 0.8 + 아래 입체 두께 16px, 피벗은 윗면 중심(0.5, 0.625)
+            isoTileSprite = CreateOrLoadSprite(
+                IsoTileSpritePath,
+                96,
+                64,
+                60f,
+                new Vector2(0.5f, 0.625f),
+                GenerateIsoTileTexture);
+
+            oreSprite = CreateOrLoadSprite(
+                OreSpritePath,
+                48,
+                48,
+                48f,
+                new Vector2(0.5f, 0.5f),
+                (w, _) => GenerateJellyOreTexture(w));
+
+            catSprite = CreateOrLoadSprite(
+                CatSpritePath,
+                48,
+                48,
+                48f,
+                new Vector2(0.5f, 0.35f),
+                (w, _) => GenerateCatTexture(w));
+
+            truckSprite = CreateOrLoadSprite(
+                TruckSpritePath,
+                96,
+                48,
+                48f,
+                new Vector2(0.5f, 0.5f),
+                GenerateGoldenTruckTexture);
+
+            uiSquareSprite = CreateOrLoadSprite(
+                UiSquarePath,
+                16,
+                16,
+                100f,
+                new Vector2(0.5f, 0.5f),
+                (w, _) => GenerateSolidSquareTexture(w));
         }
 
         private static Sprite CreateOrLoadSprite(
@@ -865,6 +1041,7 @@ namespace JellyMine.Editor
             int width,
             int height,
             float pixelsPerUnit,
+            Vector2 pivot,
             System.Func<int, int, Texture2D> generator)
         {
             if (!File.Exists(assetPath))
@@ -916,6 +1093,17 @@ namespace JellyMine.Editor
                     dirty = true;
                 }
 
+                TextureImporterSettings settings = new TextureImporterSettings();
+                importer.ReadTextureSettings(settings);
+                if (settings.spriteAlignment != (int)SpriteAlignment.Custom ||
+                    (settings.spritePivot - pivot).sqrMagnitude > 0.0001f)
+                {
+                    settings.spriteAlignment = (int)SpriteAlignment.Custom;
+                    settings.spritePivot = pivot;
+                    importer.SetTextureSettings(settings);
+                    dirty = true;
+                }
+
                 if (dirty)
                 {
                     importer.SaveAndReimport();
@@ -939,27 +1127,46 @@ namespace JellyMine.Editor
             return tex;
         }
 
-        private static Texture2D GenerateTileTexture(int size)
+        private static Texture2D GenerateIsoTileTexture(int width, int height)
         {
-            Texture2D tex = new Texture2D(size, size, TextureFormat.RGBA32, false);
-            for (int y = 0; y < size; y++)
-            {
-                for (int x = 0; x < size; x++)
-                {
-                    bool isCornerCut =
-                        (x < 3 && y < 3) ||
-                        (x >= size - 3 && y < 3) ||
-                        (x < 3 && y >= size - 3) ||
-                        (x >= size - 3 && y >= size - 3);
+            Texture2D tex = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            float cx = (width - 1) * 0.5f;
+            float cyTop = 40f; // 윗면 마름모 중심 (위 24px, 아래 24px -> 높이 48px)
+            float halfW = width * 0.5f - 1f;
+            float halfH = 24f;
+            float blockThickness = 15f;
 
-                    if (isCornerCut)
+            Color topFace = new Color(0.96f, 0.97f, 1.00f, 1f);
+            Color topBorder = new Color(0.80f, 0.83f, 0.90f, 1f);
+            Color sideLeft = new Color(0.62f, 0.60f, 0.72f, 1f);
+            Color sideRight = new Color(0.46f, 0.44f, 0.56f, 1f);
+
+            for (int y = 0; y < height; y++)
+            {
+                for (int x = 0; x < width; x++)
+                {
+                    float nx = Mathf.Abs(x - cx) / halfW;
+                    float ny = Mathf.Abs(y - cyTop) / halfH;
+                    float diamond = nx + ny;
+
+                    if (diamond <= 1.0f)
                     {
-                        tex.SetPixel(x, y, Color.clear);
+                        tex.SetPixel(x, y, diamond > 0.92f ? topBorder : topFace);
                         continue;
                     }
 
-                    bool isBorder = x < 2 || y < 2 || x >= size - 2 || y >= size - 2;
-                    tex.SetPixel(x, y, isBorder ? new Color(0.82f, 0.82f, 0.88f, 1f) : Color.white);
+                    // 윗면 마름모 아래 변에서 수직으로 내려오는 입체 블록 측면
+                    if (nx <= 1.0f)
+                    {
+                        float bottomEdgeY = cyTop - (1.0f - nx) * halfH;
+                        if (y < bottomEdgeY && y >= bottomEdgeY - blockThickness)
+                        {
+                            tex.SetPixel(x, y, x < cx ? sideLeft : sideRight);
+                            continue;
+                        }
+                    }
+
+                    tex.SetPixel(x, y, Color.clear);
                 }
             }
 
@@ -1076,7 +1283,6 @@ namespace JellyMine.Editor
             {
                 for (int x = 0; x < width; x++)
                 {
-                    // 앞바퀴 / 뒷바퀴 (원형)
                     float wlDx = x - 26f;
                     float wlDy = y - 10f;
                     float wrDx = x - 70f;
@@ -1091,11 +1297,8 @@ namespace JellyMine.Editor
                         continue;
                     }
 
-                    // 운전석 (좌측, 트럭이 오른쪽에서 왼쪽으로 들어오는 방향)
                     bool inCab = x >= 6 && x <= 32 && y >= 11 && y <= 34;
                     bool inWindow = x >= 10 && x <= 26 && y >= 21 && y <= 31;
-
-                    // 화물칸 (우측)
                     bool inCargo = x >= 33 && x <= 90 && y >= 11 && y <= 42;
 
                     if (inWindow)
