@@ -1,0 +1,1430 @@
+fileFormatVersion: 2
+guid: 52def85b3b108bc46a2dadec8e212f45
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1066402893379162867
+    second: island_night_0
+  - first:
+      213: -6897164375627744934
+    second: island_night_1
+  - first:
+      213: -5716092738417362031
+    second: island_night_2
+  - first:
+      213: 8888634504117249930
+    second: island_night_3
+  - first:
+      213: 2389996660517726785
+    second: island_night_4
+  - first:
+      213: 7294878804459678839
+    second: island_night_5
+  - first:
+      213: 6545002442686003096
+    second: island_night_6
+  - first:
+      213: 2883491129691821271
+    second: island_night_7
+  - first:
+      213: 5522119412731244091
+    second: island_night_8
+  - first:
+      213: -8763578642421360338
+    second: island_night_9
+  - first:
+      213: -5412581451672078805
+    second: island_night_10
+  - first:
+      213: 3263499312362429909
+    second: island_night_11
+  - first:
+      213: -3483169399746690646
+    second: island_night_12
+  - first:
+      213: -5958398218941867750
+    second: island_night_13
+  - first:
+      213: 5886180428320898873
+    second: island_night_14
+  - first:
+      213: 553641290228266883
+    second: island_night_15
+  - first:
+      213: 2688906022430509653
+    second: island_night_16
+  - first:
+      213: 5029017536965348685
+    second: island_night_17
+  - first:
+      213: 1985085615275720717
+    second: island_night_18
+  - first:
+      213: -387234588359465135
+    second: island_night_19
+  - first:
+      213: 5473253611289199497
+    second: island_night_20
+  - first:
+      213: 7183203095893674520
+    second: island_night_21
+  - first:
+      213: 8973641126501899213
+    second: island_night_22
+  - first:
+      213: -589256772951148588
+    second: island_night_23
+  - first:
+      213: 6233288856172209144
+    second: island_night_24
+  - first:
+      213: 4386890820316906300
+    second: island_night_25
+  - first:
+      213: 553054864467395242
+    second: island_night_26
+  - first:
+      213: 1469837994461125937
+    second: island_night_27
+  - first:
+      213: -3109922187947532811
+    second: island_night_28
+  - first:
+      213: 1098860089709038133
+    second: island_night_29
+  - first:
+      213: -1973826844564158495
+    second: island_night_30
+  - first:
+      213: -8965249072971261858
+    second: island_night_31
+  - first:
+      213: 3682384930219805678
+    second: island_night_32
+  - first:
+      213: -7282224401602976320
+    second: island_night_33
+  - first:
+      213: -3562614358363041866
+    second: island_night_34
+  - first:
+      213: 4511369300683962089
+    second: island_night_35
+  - first:
+      213: 6362933124063374081
+    second: island_night_36
+  - first:
+      213: -7265350701011516471
+    second: island_night_37
+  - first:
+      213: -6954451379181773508
+    second: island_night_38
+  - first:
+      213: 8075468027049093141
+    second: island_night_39
+  - first:
+      213: -3765263046389430634
+    second: island_night_40
+  - first:
+      213: 155790040665465943
+    second: island_night_41
+  - first:
+      213: -538027987462519356
+    second: island_night_42
+  - first:
+      213: -806474792932694695
+    second: island_night_43
+  - first:
+      213: -8643354599743193488
+    second: island_night_44
+  - first:
+      213: -1964316582267310036
+    second: island_night_45
+  - first:
+      213: 1567573745404312973
+    second: island_night_46
+  - first:
+      213: -6053598135756932956
+    second: island_night_47
+  - first:
+      213: -5722340265317003792
+    second: island_night_48
+  - first:
+      213: -2338565161705409850
+    second: island_night_49
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: island_night_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2048
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f2505f08cf9cce00800000000000000
+      internalID: 1066402893379162867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_1
+      rect:
+        serializedVersion: 2
+        x: 1391
+        y: 2043
+        width: 42
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a59ba390b895840a0800000000000000
+      internalID: -6897164375627744934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_2
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1920
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19b717780fb5ca0b0800000000000000
+      internalID: -5716092738417362031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_3
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 1892
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a87603cccf5ca5b70800000000000000
+      internalID: 8888634504117249930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_4
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 1840
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14a678ccc49fa2120800000000000000
+      internalID: 2389996660517726785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_5
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 1543
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77c685b6f9d9c3560800000000000000
+      internalID: 7294878804459678839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_6
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 1537
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897fc527b0584da50800000000000000
+      internalID: 6545002442686003096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_7
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 1537
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d45542b7e7340820800000000000000
+      internalID: 2883491129691821271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_8
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 1472
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3e6223395282ac40800000000000000
+      internalID: 5522119412731244091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 362
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e295649f7a3816680800000000000000
+      internalID: -8763578642421360338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_10
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 377
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b26b737c8d5a2e4b0800000000000000
+      internalID: -5412581451672078805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_11
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 358
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd181675574a4d20800000000000000
+      internalID: 3263499312362429909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_12
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 346
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa18693b2eb49afc0800000000000000
+      internalID: -3483169399746690646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_13
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 288
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1956a983648f4da0800000000000000
+      internalID: -5958398218941867750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_14
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 244
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93f7ce9c9e9efa150800000000000000
+      internalID: 5886180428320898873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_15
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 240
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3877b05f1ddeea700800000000000000
+      internalID: 553641290228266883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_16
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 239
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55a016de7c9e05520800000000000000
+      internalID: 2688906022430509653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_17
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 223
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4d87041ec8aac540800000000000000
+      internalID: 5029017536965348685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_18
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 210
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d004f3389d07c8b10800000000000000
+      internalID: 1985085615275720717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_19
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 207
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157e61c813440aaf0800000000000000
+      internalID: -387234588359465135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_20
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 127
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98344823927e4fb40800000000000000
+      internalID: 5473253611289199497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_21
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 131
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81a8a30582ddfa360800000000000000
+      internalID: 7183203095893674520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_22
+      rect:
+        serializedVersion: 2
+        x: 1666
+        y: 122
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb5bf66f07c88c70800000000000000
+      internalID: 8973641126501899213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_23
+      rect:
+        serializedVersion: 2
+        x: 1673
+        y: 128
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d7f0c6461a82d7f0800000000000000
+      internalID: -589256772951148588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_24
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 95
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f3ab867037118650800000000000000
+      internalID: 6233288856172209144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_25
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 103
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33496555fd51ec30800000000000000
+      internalID: 4386890820316906300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_26
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 109
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa281e11878dca700800000000000000
+      internalID: 553054864467395242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_27
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 99
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d5a315ed9e56410800000000000000
+      internalID: 1469837994461125937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_28
+      rect:
+        serializedVersion: 2
+        x: 1640
+        y: 103
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd18444f3657d4d0800000000000000
+      internalID: -3109922187947532811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_29
+      rect:
+        serializedVersion: 2
+        x: 1555
+        y: 95
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a06f8fd6fef3f00800000000000000
+      internalID: 1098860089709038133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_30
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 102
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e78f9151fe8b94e0800000000000000
+      internalID: -1973826844564158495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_31
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 96
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58d5a2d779059380800000000000000
+      internalID: -8965249072971261858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_32
+      rect:
+        serializedVersion: 2
+        x: 1674
+        y: 95
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eebc00c75957a1330800000000000000
+      internalID: 3682384930219805678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_33
+      rect:
+        serializedVersion: 2
+        x: 1704
+        y: 99
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c5e5c75d7750fa90800000000000000
+      internalID: -7282224401602976320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_34
+      rect:
+        serializedVersion: 2
+        x: 1589
+        y: 64
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bf801add1d0f8ec0800000000000000
+      internalID: -3562614358363041866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_35
+      rect:
+        serializedVersion: 2
+        x: 1602
+        y: 74
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6bed90a7a9b9e30800000000000000
+      internalID: 4511369300683962089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_36
+      rect:
+        serializedVersion: 2
+        x: 1613
+        y: 77
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10b2d5dc6fdad4850800000000000000
+      internalID: 6362933124063374081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_37
+      rect:
+        serializedVersion: 2
+        x: 1617
+        y: 66
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c3c299e70a4c2b90800000000000000
+      internalID: -7265350701011516471
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_38
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 65
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3d15202153dc7f90800000000000000
+      internalID: -6954451379181773508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_39
+      rect:
+        serializedVersion: 2
+        x: 1259
+        y: 52
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518294b8263d11070800000000000000
+      internalID: 8075468027049093141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_40
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 56
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6968d0265391fbbc0800000000000000
+      internalID: -3765263046389430634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_41
+      rect:
+        serializedVersion: 2
+        x: 1668
+        y: 56
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 754a861773a792200800000000000000
+      internalID: 155790040665465943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_42
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 37
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c50410656a8888f0800000000000000
+      internalID: -538027987462519356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_43
+      rect:
+        serializedVersion: 2
+        x: 1353
+        y: 45
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 955a0fed273dec4f0800000000000000
+      internalID: -806474792932694695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_44
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 36
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07e719639c2ac0880800000000000000
+      internalID: -8643354599743193488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_45
+      rect:
+        serializedVersion: 2
+        x: 1202
+        y: 35
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c203c8fc9785db4e0800000000000000
+      internalID: -1964316582267310036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_46
+      rect:
+        serializedVersion: 2
+        x: 1220
+        y: 24
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d7d0e140421c510800000000000000
+      internalID: 1567573745404312973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_47
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 5
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a8bd31a19c4dfba0800000000000000
+      internalID: -6053598135756932956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_48
+      rect:
+        serializedVersion: 2
+        x: 1221
+        y: 5
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fd8dd1d8d92690b0800000000000000
+      internalID: -5722340265317003792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: island_night_49
+      rect:
+        serializedVersion: 2
+        x: 1245
+        y: 5
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2f17c206fbb8fd0800000000000000
+      internalID: -2338565161705409850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      island_night_0: 1066402893379162867
+      island_night_1: -6897164375627744934
+      island_night_10: -5412581451672078805
+      island_night_11: 3263499312362429909
+      island_night_12: -3483169399746690646
+      island_night_13: -5958398218941867750
+      island_night_14: 5886180428320898873
+      island_night_15: 553641290228266883
+      island_night_16: 2688906022430509653
+      island_night_17: 5029017536965348685
+      island_night_18: 1985085615275720717
+      island_night_19: -387234588359465135
+      island_night_2: -5716092738417362031
+      island_night_20: 5473253611289199497
+      island_night_21: 7183203095893674520
+      island_night_22: 8973641126501899213
+      island_night_23: -589256772951148588
+      island_night_24: 6233288856172209144
+      island_night_25: 4386890820316906300
+      island_night_26: 553054864467395242
+      island_night_27: 1469837994461125937
+      island_night_28: -3109922187947532811
+      island_night_29: 1098860089709038133
+      island_night_3: 8888634504117249930
+      island_night_30: -1973826844564158495
+      island_night_31: -8965249072971261858
+      island_night_32: 3682384930219805678
+      island_night_33: -7282224401602976320
+      island_night_34: -3562614358363041866
+      island_night_35: 4511369300683962089
+      island_night_36: 6362933124063374081
+      island_night_37: -7265350701011516471
+      island_night_38: -6954451379181773508
+      island_night_39: 8075468027049093141
+      island_night_4: 2389996660517726785
+      island_night_40: -3765263046389430634
+      island_night_41: 155790040665465943
+      island_night_42: -538027987462519356
+      island_night_43: -806474792932694695
+      island_night_44: -8643354599743193488
+      island_night_45: -1964316582267310036
+      island_night_46: 1567573745404312973
+      island_night_47: -6053598135756932956
+      island_night_48: -5722340265317003792
+      island_night_49: -2338565161705409850
+      island_night_5: 7294878804459678839
+      island_night_6: 6545002442686003096
+      island_night_7: 2883491129691821271
+      island_night_8: 5522119412731244091
+      island_night_9: -8763578642421360338
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -28,13 +28,20 @@ namespace JellyMine.Core
         public List<float> lemonHistory = new List<float>();
         public List<float> grapeHistory = new List<float>();
 
-        // Step 4 확장 필드
+        // 성장 및 데코
         public List<int> ownedCats = new List<int>();
         public int pickaxeLevel = 1;
         public int puddingTrampolineInventory;
         public int catnipCushionInventory;
         public int snackBowlInventory;
         public List<PlacedDecoRecord> placedDecos = new List<PlacedDecoRecord>();
+
+        // 섬 테마 및 좌·우 패널
+        public List<int> ownedThemes = new List<int>();
+        public int activeTheme;
+        public List<int> ownedPanels = new List<int>();
+        public int leftPanel;
+        public int rightPanel;
     }
 
     [DefaultExecutionOrder(-50)]
@@ -178,6 +185,20 @@ namespace JellyMine.Core
                     ownedCatInts.Add((int)ownedCats[i]);
                 }
 
+                List<int> ownedThemeInts = new List<int>();
+                List<IslandThemeType> themes = gameManager.GetOwnedThemesCopy();
+                for (int i = 0; i < themes.Count; i++)
+                {
+                    ownedThemeInts.Add((int)themes[i]);
+                }
+
+                List<int> ownedPanelInts = new List<int>();
+                List<PanelType> panels = gameManager.GetOwnedPanelsCopy();
+                for (int i = 0; i < panels.Count; i++)
+                {
+                    ownedPanelInts.Add((int)panels[i]);
+                }
+
                 List<PlacedDecoRecord> placedDecos = gridManager != null
                     ? gridManager.GetPlacedDecoRecords()
                     : new List<PlacedDecoRecord>();
@@ -201,12 +222,19 @@ namespace JellyMine.Core
                     puddingTrampolineInventory = gameManager.GetDecoCount(DecoType.PuddingTrampoline),
                     catnipCushionInventory = gameManager.GetDecoCount(DecoType.CatnipCushion),
                     snackBowlInventory = gameManager.GetDecoCount(DecoType.SnackBowl),
-                    placedDecos = placedDecos
+                    placedDecos = placedDecos,
+                    ownedThemes = ownedThemeInts,
+                    activeTheme = (int)gameManager.ActiveTheme,
+                    ownedPanels = ownedPanelInts,
+                    leftPanel = (int)gameManager.LeftPanel,
+                    rightPanel = (int)gameManager.RightPanel
                 };
 
                 string json = JsonUtility.ToJson(data, true);
                 File.WriteAllText(SaveFilePath, json);
-                Debug.Log($"[저장시스템] 게임 데이터 저장 완료 (고양이 {ownedCatInts.Count}마리, 곡괭이 Lv.{data.pickaxeLevel}, 배치 데코 {placedDecos.Count}개) -> {SaveFilePath}");
+                Debug.Log(
+                    $"[저장시스템] 저장 완료 (고양이 {ownedCatInts.Count}마리, 곡괭이 Lv.{data.pickaxeLevel}, " +
+                    $"테마 {gameManager.ActiveTheme}, 패널 좌:{gameManager.LeftPanel}/우:{gameManager.RightPanel})");
             }
             catch (Exception ex)
             {
@@ -256,6 +284,41 @@ namespace JellyMine.Core
                     loadedCats.Add(CatType.Cheese);
                 }
 
+                List<IslandThemeType> loadedThemes = new List<IslandThemeType>();
+                if (data.ownedThemes != null)
+                {
+                    for (int i = 0; i < data.ownedThemes.Count; i++)
+                    {
+                        if (Enum.IsDefined(typeof(IslandThemeType), data.ownedThemes[i]))
+                        {
+                            loadedThemes.Add((IslandThemeType)data.ownedThemes[i]);
+                        }
+                    }
+                }
+
+                IslandThemeType activeTheme = Enum.IsDefined(typeof(IslandThemeType), data.activeTheme)
+                    ? (IslandThemeType)data.activeTheme
+                    : IslandThemeType.SpringCherry;
+
+                List<PanelType> loadedPanels = new List<PanelType>();
+                if (data.ownedPanels != null)
+                {
+                    for (int i = 0; i < data.ownedPanels.Count; i++)
+                    {
+                        if (Enum.IsDefined(typeof(PanelType), data.ownedPanels[i]))
+                        {
+                            loadedPanels.Add((PanelType)data.ownedPanels[i]);
+                        }
+                    }
+                }
+
+                PanelType leftPanel = Enum.IsDefined(typeof(PanelType), data.leftPanel)
+                    ? (PanelType)data.leftPanel
+                    : PanelType.None;
+                PanelType rightPanel = Enum.IsDefined(typeof(PanelType), data.rightPanel)
+                    ? (PanelType)data.rightPanel
+                    : PanelType.None;
+
                 int safePickaxe = Mathf.Max(1, data.pickaxeLevel);
 
                 if (gameManager != null)
@@ -270,7 +333,12 @@ namespace JellyMine.Core
                         loadedCats,
                         data.puddingTrampolineInventory,
                         data.catnipCushionInventory,
-                        data.snackBowlInventory);
+                        data.snackBowlInventory,
+                        loadedThemes,
+                        activeTheme,
+                        loadedPanels,
+                        leftPanel,
+                        rightPanel);
                 }
 
                 if (marketManager != null)
@@ -291,9 +359,14 @@ namespace JellyMine.Core
                     gridManager.SyncCatsWithOwnedList(loadedCats);
                 }
 
+                if (gameManager != null)
+                {
+                    gameManager.ClampDecoInventoryAfterRestore();
+                }
+
                 Debug.Log(
                     $"[저장시스템] 저장 데이터 불러오기 완료! " +
-                    $"(골드: {data.gold:N0}, 고양이: {loadedCats.Count}마리, 곡괭이 Lv.{safePickaxe}, 배치 데코: {(data.placedDecos != null ? data.placedDecos.Count : 0)}개)");
+                    $"(골드: {data.gold:N0}, 고양이: {loadedCats.Count}마리, 테마: {activeTheme}, 패널 좌:{leftPanel}/우:{rightPanel})");
                 return true;
             }
             catch (Exception ex)
@@ -323,6 +396,11 @@ namespace JellyMine.Core
                     PlacementController.Instance.SetPlacementMode(false);
                 }
 
+                if (gridManager != null)
+                {
+                    gridManager.ClearAllDecos();
+                }
+
                 if (gameManager != null)
                 {
                     gameManager.ResetState();
@@ -333,13 +411,9 @@ namespace JellyMine.Core
                     marketManager.ResetMarketState();
                 }
 
-                if (gridManager != null)
+                if (gridManager != null && gameManager != null)
                 {
-                    gridManager.ClearAllDecos();
-                    if (gameManager != null)
-                    {
-                        gridManager.SyncCatsWithOwnedList(gameManager.OwnedCats);
-                    }
+                    gridManager.SyncCatsWithOwnedList(gameManager.OwnedCats);
                 }
 
                 Debug.Log("[저장시스템] [F4] 저장 파일을 삭제하고 게임을 초기화했습니다.");

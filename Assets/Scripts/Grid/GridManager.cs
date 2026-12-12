@@ -348,10 +348,38 @@ namespace JellyMine.Grid
             }
         }
 
+        public int GetPlacedDecoCount(DecoType type)
+        {
+            if (_cells == null)
+            {
+                return 0;
+            }
+
+            int count = 0;
+            for (int y = 0; y < rows; y++)
+            {
+                for (int x = 0; x < columns; x++)
+                {
+                    if (_cells[x, y].CurrentDeco != null && _cells[x, y].CurrentDeco.Type == type)
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            return count;
+        }
+
         public bool TryPlaceDeco(int x, int y, DecoType type)
         {
             GridCell cell = GetCell(x, y);
             if (cell == null || !cell.CanPlaceDeco)
+            {
+                return false;
+            }
+
+            // 기능성 데코는 종류별 최대 1개만 배치 가능
+            if (GetPlacedDecoCount(type) >= 1)
             {
                 return false;
             }

@@ -1,0 +1,2080 @@
+fileFormatVersion: 2
+guid: 7c8fa07b4f3e23141b257cceb7507393
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7085013959365812566
+    second: panel_banner_right_0
+  - first:
+      213: 1962753796142673007
+    second: panel_banner_right_1
+  - first:
+      213: 6094299288121040524
+    second: panel_banner_right_2
+  - first:
+      213: -5233660960428234192
+    second: panel_banner_right_3
+  - first:
+      213: 663130692182019608
+    second: panel_banner_right_4
+  - first:
+      213: 6278428164928019985
+    second: panel_banner_right_5
+  - first:
+      213: 1575117874520804054
+    second: panel_banner_right_6
+  - first:
+      213: -1928975138704648762
+    second: panel_banner_right_7
+  - first:
+      213: 8582367180413761753
+    second: panel_banner_right_8
+  - first:
+      213: -5810769602009601958
+    second: panel_banner_right_9
+  - first:
+      213: -8774222025478714085
+    second: panel_banner_right_10
+  - first:
+      213: 8333270103269683572
+    second: panel_banner_right_11
+  - first:
+      213: -2646960256743104174
+    second: panel_banner_right_12
+  - first:
+      213: -3839578575202804508
+    second: panel_banner_right_13
+  - first:
+      213: -6556846166680170751
+    second: panel_banner_right_14
+  - first:
+      213: -1438893102046367408
+    second: panel_banner_right_15
+  - first:
+      213: -2975001770723496106
+    second: panel_banner_right_16
+  - first:
+      213: -6494158018966340856
+    second: panel_banner_right_17
+  - first:
+      213: -8646288250421176943
+    second: panel_banner_right_18
+  - first:
+      213: -5942244641457936284
+    second: panel_banner_right_19
+  - first:
+      213: 8981218792661923473
+    second: panel_banner_right_20
+  - first:
+      213: 3395544639185530930
+    second: panel_banner_right_21
+  - first:
+      213: -6034606816525186807
+    second: panel_banner_right_22
+  - first:
+      213: -2797737866395046991
+    second: panel_banner_right_23
+  - first:
+      213: 4506801684938086332
+    second: panel_banner_right_24
+  - first:
+      213: 102917649801624634
+    second: panel_banner_right_25
+  - first:
+      213: -7826525906768053651
+    second: panel_banner_right_26
+  - first:
+      213: -8334116596713124718
+    second: panel_banner_right_27
+  - first:
+      213: 7288777014150878053
+    second: panel_banner_right_28
+  - first:
+      213: -5142146473850162079
+    second: panel_banner_right_29
+  - first:
+      213: -6939835953329471879
+    second: panel_banner_right_30
+  - first:
+      213: 8169662741159966338
+    second: panel_banner_right_31
+  - first:
+      213: 3056960665103705418
+    second: panel_banner_right_32
+  - first:
+      213: 7318973161343985590
+    second: panel_banner_right_33
+  - first:
+      213: 449168266458888656
+    second: panel_banner_right_34
+  - first:
+      213: 7276324472715097797
+    second: panel_banner_right_35
+  - first:
+      213: 348487314864253891
+    second: panel_banner_right_36
+  - first:
+      213: -3162934782941820564
+    second: panel_banner_right_37
+  - first:
+      213: 4039712378904965691
+    second: panel_banner_right_38
+  - first:
+      213: -2156448923656905334
+    second: panel_banner_right_39
+  - first:
+      213: -924539183380097405
+    second: panel_banner_right_40
+  - first:
+      213: 2768155145279750395
+    second: panel_banner_right_41
+  - first:
+      213: -6626992337393688387
+    second: panel_banner_right_42
+  - first:
+      213: -7800056616877140285
+    second: panel_banner_right_43
+  - first:
+      213: 4374807582303737806
+    second: panel_banner_right_44
+  - first:
+      213: 7931670837809587928
+    second: panel_banner_right_45
+  - first:
+      213: 7401659989827419778
+    second: panel_banner_right_46
+  - first:
+      213: 3409439892352520401
+    second: panel_banner_right_47
+  - first:
+      213: 8060982018185902543
+    second: panel_banner_right_48
+  - first:
+      213: 7349077925606841888
+    second: panel_banner_right_49
+  - first:
+      213: 3174056319605084114
+    second: panel_banner_right_50
+  - first:
+      213: 2047890022351989846
+    second: panel_banner_right_51
+  - first:
+      213: -3523894282591795819
+    second: panel_banner_right_52
+  - first:
+      213: 9203364494596737785
+    second: panel_banner_right_53
+  - first:
+      213: -3797339205237293436
+    second: panel_banner_right_54
+  - first:
+      213: -4024134801528967366
+    second: panel_banner_right_55
+  - first:
+      213: -2408362081781612003
+    second: panel_banner_right_56
+  - first:
+      213: 6026270189616196894
+    second: panel_banner_right_57
+  - first:
+      213: -6582031354703447930
+    second: panel_banner_right_58
+  - first:
+      213: -5689236435209573295
+    second: panel_banner_right_59
+  - first:
+      213: -1389568069707174700
+    second: panel_banner_right_60
+  - first:
+      213: -5233042910855115410
+    second: panel_banner_right_61
+  - first:
+      213: -2978215713842297207
+    second: panel_banner_right_62
+  - first:
+      213: -4176589187685820479
+    second: panel_banner_right_63
+  - first:
+      213: -4226792940792028447
+    second: panel_banner_right_64
+  - first:
+      213: 3042666468877617490
+    second: panel_banner_right_65
+  - first:
+      213: 4316350919656767520
+    second: panel_banner_right_66
+  - first:
+      213: 6550810184713006895
+    second: panel_banner_right_67
+  - first:
+      213: 3655190913046538449
+    second: panel_banner_right_68
+  - first:
+      213: 6189609160667089068
+    second: panel_banner_right_69
+  - first:
+      213: -3601478499845917441
+    second: panel_banner_right_70
+  - first:
+      213: -410300982711655691
+    second: panel_banner_right_71
+  - first:
+      213: -1702321113557457654
+    second: panel_banner_right_72
+  - first:
+      213: 4697844700277735086
+    second: panel_banner_right_73
+  - first:
+      213: 5413861103869090554
+    second: panel_banner_right_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: panel_banner_right_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 312
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae115b8759fcad90800000000000000
+      internalID: -7085013959365812566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_1
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 1153
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c22a0bd2a1d3b10800000000000000
+      internalID: 1962753796142673007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_2
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1061
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8ede5fd9ec439450800000000000000
+      internalID: 6094299288121040524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_3
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 1567
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a68dae51d4e57b0800000000000000
+      internalID: -5233660960428234192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_4
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 0
+        width: 1374
+        height: 1709
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81e0b23e9d9e33900800000000000000
+      internalID: 663130692182019608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_5
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 438
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e9756c625712750800000000000000
+      internalID: 6278428164928019985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_6
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 414
+        width: 28
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6da4e2e8c51fbd510800000000000000
+      internalID: 1575117874520804054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_7
+      rect:
+        serializedVersion: 2
+        x: 638
+        y: 75
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c513fcd457ea35e0800000000000000
+      internalID: -1928975138704648762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_8
+      rect:
+        serializedVersion: 2
+        x: 641
+        y: 41
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d87880ba71ba1770800000000000000
+      internalID: 8582367180413761753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_9
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 70
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a58649075dffb5fa0800000000000000
+      internalID: -5810769602009601958
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_10
+      rect:
+        serializedVersion: 2
+        x: 658
+        y: 68
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1dceee3e83bb3680800000000000000
+      internalID: -8774222025478714085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_11
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 422
+        width: 36
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 471b5c2e109b5a370800000000000000
+      internalID: 8333270103269683572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_12
+      rect:
+        serializedVersion: 2
+        x: 1335
+        y: 196
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2512042bbab144bd0800000000000000
+      internalID: -2646960256743104174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_13
+      rect:
+        serializedVersion: 2
+        x: 1337
+        y: 255
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec16d9f0a317bac0800000000000000
+      internalID: -3839578575202804508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_14
+      rect:
+        serializedVersion: 2
+        x: 1340
+        y: 214
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f852ca6276105a0800000000000000
+      internalID: -6556846166680170751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_15
+      rect:
+        serializedVersion: 2
+        x: 1358
+        y: 223
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05134c6e856080ce0800000000000000
+      internalID: -1438893102046367408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_16
+      rect:
+        serializedVersion: 2
+        x: 1360
+        y: 192
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f2ed9d6aba6b6d0800000000000000
+      internalID: -2975001770723496106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_17
+      rect:
+        serializedVersion: 2
+        x: 1370
+        y: 191
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80bb14470bd10e5a0800000000000000
+      internalID: -6494158018966340856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_18
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 228
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 195130075a6320880800000000000000
+      internalID: -8646288250421176943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_19
+      rect:
+        serializedVersion: 2
+        x: 1444
+        y: 432
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4686e616bf7e88da0800000000000000
+      internalID: -5942244641457936284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_20
+      rect:
+        serializedVersion: 2
+        x: 1457
+        y: 430
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1963daa48e2b3ac70800000000000000
+      internalID: 8981218792661923473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_21
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 324
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230b2a5ebd56f1f20800000000000000
+      internalID: 3395544639185530930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_22
+      rect:
+        serializedVersion: 2
+        x: 1473
+        y: 327
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9098dd5b215c04ca0800000000000000
+      internalID: -6034606816525186807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_23
+      rect:
+        serializedVersion: 2
+        x: 1515
+        y: 358
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb2ddacb307c29d0800000000000000
+      internalID: -2797737866395046991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_24
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 512
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb7dddf11406b8e30800000000000000
+      internalID: 4506801684938086332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_25
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 382
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3c3b85ae03ad6100800000000000000
+      internalID: 102917649801624634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_26
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 2021
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6ab2bd8728926390800000000000000
+      internalID: -7826525906768053651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_27
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 2039
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c0a308c15475c80800000000000000
+      internalID: -8334116596713124718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_28
+      rect:
+        serializedVersion: 2
+        x: 1651
+        y: 2031
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 563de77a310f62560800000000000000
+      internalID: 7288777014150878053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_29
+      rect:
+        serializedVersion: 2
+        x: 1658
+        y: 2030
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 164322bb60d63a8b0800000000000000
+      internalID: -5142146473850162079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_30
+      rect:
+        serializedVersion: 2
+        x: 1661
+        y: 2039
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97eff4228ffb0bf90800000000000000
+      internalID: -6939835953329471879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_31
+      rect:
+        serializedVersion: 2
+        x: 1754
+        y: 182
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28675957af8706170800000000000000
+      internalID: 8169662741159966338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_32
+      rect:
+        serializedVersion: 2
+        x: 1796
+        y: 1476
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4529d747818c6a20800000000000000
+      internalID: 3056960665103705418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_33
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 1457
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b7a68a0057329560800000000000000
+      internalID: 7318973161343985590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_34
+      rect:
+        serializedVersion: 2
+        x: 1809
+        y: 1471
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d9f8a69824cb3600800000000000000
+      internalID: 449168266458888656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_35
+      rect:
+        serializedVersion: 2
+        x: 1822
+        y: 1511
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c63aaa6e82baf460800000000000000
+      internalID: 7276324472715097797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_36
+      rect:
+        serializedVersion: 2
+        x: 1823
+        y: 18
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3cba633dd5316d400800000000000000
+      internalID: 348487314864253891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_37
+      rect:
+        serializedVersion: 2
+        x: 1831
+        y: 1434
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c698607a29ffa14d0800000000000000
+      internalID: -3162934782941820564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_38
+      rect:
+        serializedVersion: 2
+        x: 1832
+        y: 64
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b32f06b5101ff0830800000000000000
+      internalID: 4039712378904965691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_39
+      rect:
+        serializedVersion: 2
+        x: 1838
+        y: 34
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d18291121c212e0800000000000000
+      internalID: -2156448923656905334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_40
+      rect:
+        serializedVersion: 2
+        x: 1839
+        y: 20
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38613b9d2806b23f0800000000000000
+      internalID: -924539183380097405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_41
+      rect:
+        serializedVersion: 2
+        x: 1840
+        y: 31
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf0c19530767a6620800000000000000
+      internalID: 2768155145279750395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_42
+      rect:
+        serializedVersion: 2
+        x: 1841
+        y: 63
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db0e96894913804a0800000000000000
+      internalID: -6626992337393688387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_43
+      rect:
+        serializedVersion: 2
+        x: 1845
+        y: 35
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c65a1b55d1a0c390800000000000000
+      internalID: -7800056616877140285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_44
+      rect:
+        serializedVersion: 2
+        x: 1847
+        y: 6
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec756ef315076bc30800000000000000
+      internalID: 4374807582303737806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_45
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 56
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d627fa6a94f21e60800000000000000
+      internalID: 7931670837809587928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_46
+      rect:
+        serializedVersion: 2
+        x: 1848
+        y: 50
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28e72e98b8af7b660800000000000000
+      internalID: 7401659989827419778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_47
+      rect:
+        serializedVersion: 2
+        x: 1849
+        y: 17
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d0d7b2a483c05f20800000000000000
+      internalID: 3409439892352520401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_48
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 68
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc938c6cf6c5edf60800000000000000
+      internalID: 8060982018185902543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_49
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 0
+        width: 121
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02ed57eaf6b2df560800000000000000
+      internalID: 7349077925606841888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_50
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 98
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2df0523e7638c0c20800000000000000
+      internalID: 3174056319605084114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_51
+      rect:
+        serializedVersion: 2
+        x: 1852
+        y: 26
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c6b5900219b6c10800000000000000
+      internalID: 2047890022351989846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_52
+      rect:
+        serializedVersion: 2
+        x: 1853
+        y: 10
+        width: 13
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 595061402dc981fc0800000000000000
+      internalID: -3523894282591795819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_53
+      rect:
+        serializedVersion: 2
+        x: 1855
+        y: 81
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa81ee0f3be8bf70800000000000000
+      internalID: 9203364494596737785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_54
+      rect:
+        serializedVersion: 2
+        x: 1856
+        y: 5
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48eba2cac142d4bc0800000000000000
+      internalID: -3797339205237293436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_55
+      rect:
+        serializedVersion: 2
+        x: 1864
+        y: 104
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3f249208b66728c0800000000000000
+      internalID: -4024134801528967366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_56
+      rect:
+        serializedVersion: 2
+        x: 1882
+        y: 121
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1203e85277c39ed0800000000000000
+      internalID: -2408362081781612003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_57
+      rect:
+        serializedVersion: 2
+        x: 1884
+        y: 116
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1d69941fcc91a350800000000000000
+      internalID: 6026270189616196894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_58
+      rect:
+        serializedVersion: 2
+        x: 1894
+        y: 89
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 688fa622b5de7a4a0800000000000000
+      internalID: -6582031354703447930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_59
+      rect:
+        serializedVersion: 2
+        x: 1898
+        y: 1573
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15caf14ea95cb01b0800000000000000
+      internalID: -5689236435209573295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_60
+      rect:
+        serializedVersion: 2
+        x: 1903
+        y: 95
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dce0ede33347bce0800000000000000
+      internalID: -1389568069707174700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_61
+      rect:
+        serializedVersion: 2
+        x: 1953
+        y: 66
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6dca1cc23f7067b0800000000000000
+      internalID: -5233042910855115410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_62
+      rect:
+        serializedVersion: 2
+        x: 1955
+        y: 96
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98681f766904ba6d0800000000000000
+      internalID: -2978215713842297207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_63
+      rect:
+        serializedVersion: 2
+        x: 1957
+        y: 82
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7df372346c906c0800000000000000
+      internalID: -4176589187685820479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_64
+      rect:
+        serializedVersion: 2
+        x: 1958
+        y: 22
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e266f0073a6755c0800000000000000
+      internalID: -4226792940792028447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_65
+      rect:
+        serializedVersion: 2
+        x: 1959
+        y: 40
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259417f5809b93a20800000000000000
+      internalID: 3042666468877617490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_66
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 53
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 020821cda42c6eb30800000000000000
+      internalID: 4316350919656767520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_67
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 82
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2f64d2c72729ea50800000000000000
+      internalID: 6550810184713006895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_68
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 29
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d8ef56f4c8d9b230800000000000000
+      internalID: 3655190913046538449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_69
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 4
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca8c018dcb8e5e550800000000000000
+      internalID: 6189609160667089068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_70
+      rect:
+        serializedVersion: 2
+        x: 1968
+        y: 42
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff43a76c26af40ec0800000000000000
+      internalID: -3601478499845917441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_71
+      rect:
+        serializedVersion: 2
+        x: 1975
+        y: 33
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f26a7a1e615e4af0800000000000000
+      internalID: -410300982711655691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_72
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 66
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a05a2cc67f32068e0800000000000000
+      internalID: -1702321113557457654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_73
+      rect:
+        serializedVersion: 2
+        x: 1979
+        y: 5
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eae710a5dd8123140800000000000000
+      internalID: 4697844700277735086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_banner_right_74
+      rect:
+        serializedVersion: 2
+        x: 1992
+        y: 42
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afadb677df5e12b40800000000000000
+      internalID: 5413861103869090554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      panel_banner_right_0: -7085013959365812566
+      panel_banner_right_1: 1962753796142673007
+      panel_banner_right_10: -8774222025478714085
+      panel_banner_right_11: 8333270103269683572
+      panel_banner_right_12: -2646960256743104174
+      panel_banner_right_13: -3839578575202804508
+      panel_banner_right_14: -6556846166680170751
+      panel_banner_right_15: -1438893102046367408
+      panel_banner_right_16: -2975001770723496106
+      panel_banner_right_17: -6494158018966340856
+      panel_banner_right_18: -8646288250421176943
+      panel_banner_right_19: -5942244641457936284
+      panel_banner_right_2: 6094299288121040524
+      panel_banner_right_20: 8981218792661923473
+      panel_banner_right_21: 3395544639185530930
+      panel_banner_right_22: -6034606816525186807
+      panel_banner_right_23: -2797737866395046991
+      panel_banner_right_24: 4506801684938086332
+      panel_banner_right_25: 102917649801624634
+      panel_banner_right_26: -7826525906768053651
+      panel_banner_right_27: -8334116596713124718
+      panel_banner_right_28: 7288777014150878053
+      panel_banner_right_29: -5142146473850162079
+      panel_banner_right_3: -5233660960428234192
+      panel_banner_right_30: -6939835953329471879
+      panel_banner_right_31: 8169662741159966338
+      panel_banner_right_32: 3056960665103705418
+      panel_banner_right_33: 7318973161343985590
+      panel_banner_right_34: 449168266458888656
+      panel_banner_right_35: 7276324472715097797
+      panel_banner_right_36: 348487314864253891
+      panel_banner_right_37: -3162934782941820564
+      panel_banner_right_38: 4039712378904965691
+      panel_banner_right_39: -2156448923656905334
+      panel_banner_right_4: 663130692182019608
+      panel_banner_right_40: -924539183380097405
+      panel_banner_right_41: 2768155145279750395
+      panel_banner_right_42: -6626992337393688387
+      panel_banner_right_43: -7800056616877140285
+      panel_banner_right_44: 4374807582303737806
+      panel_banner_right_45: 7931670837809587928
+      panel_banner_right_46: 7401659989827419778
+      panel_banner_right_47: 3409439892352520401
+      panel_banner_right_48: 8060982018185902543
+      panel_banner_right_49: 7349077925606841888
+      panel_banner_right_5: 6278428164928019985
+      panel_banner_right_50: 3174056319605084114
+      panel_banner_right_51: 2047890022351989846
+      panel_banner_right_52: -3523894282591795819
+      panel_banner_right_53: 9203364494596737785
+      panel_banner_right_54: -3797339205237293436
+      panel_banner_right_55: -4024134801528967366
+      panel_banner_right_56: -2408362081781612003
+      panel_banner_right_57: 6026270189616196894
+      panel_banner_right_58: -6582031354703447930
+      panel_banner_right_59: -5689236435209573295
+      panel_banner_right_6: 1575117874520804054
+      panel_banner_right_60: -1389568069707174700
+      panel_banner_right_61: -5233042910855115410
+      panel_banner_right_62: -2978215713842297207
+      panel_banner_right_63: -4176589187685820479
+      panel_banner_right_64: -4226792940792028447
+      panel_banner_right_65: 3042666468877617490
+      panel_banner_right_66: 4316350919656767520
+      panel_banner_right_67: 6550810184713006895
+      panel_banner_right_68: 3655190913046538449
+      panel_banner_right_69: 6189609160667089068
+      panel_banner_right_7: -1928975138704648762
+      panel_banner_right_70: -3601478499845917441
+      panel_banner_right_71: -410300982711655691
+      panel_banner_right_72: -1702321113557457654
+      panel_banner_right_73: 4697844700277735086
+      panel_banner_right_74: 5413861103869090554
+      panel_banner_right_8: 8582367180413761753
+      panel_banner_right_9: -5810769602009601958
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

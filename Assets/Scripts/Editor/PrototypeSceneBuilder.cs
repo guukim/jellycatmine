@@ -23,6 +23,8 @@ namespace JellyMine.Editor
     {
         private const string ArtFolder = "Assets/Art";
         private const string IslandArtPath = ArtFolder + "/island_5x5.png";
+        private const string IslandNightArtPath = ArtFolder + "/island_night.png";
+        private const string IslandBakeryArtPath = ArtFolder + "/island_bakery.png";
         private const string CatCheeseArtPath = ArtFolder + "/cat_cheese.png";
         private const string CatCalicoArtPath = ArtFolder + "/cat_calico.png";
         private const string CatBlackArtPath = ArtFolder + "/cat_black.png";
@@ -32,6 +34,12 @@ namespace JellyMine.Editor
         private const string CatnipArtPath = ArtFolder + "/catnip_cushion.png";
         private const string MineCartArtPath = ArtFolder + "/mine_cart.png";
         private const string SnackBowlArtPath = ArtFolder + "/snack_bowl.png";
+        private const string PanelSafetyLeftPath = ArtFolder + "/panel_safety.png";
+        private const string PanelBannerLeftPath = ArtFolder + "/panel_banner.png";
+        private const string PanelDangerLeftPath = ArtFolder + "/panel_danger.png";
+        private const string PanelSafetyRightPath = ArtFolder + "/panel_safety_right.png";
+        private const string PanelBannerRightPath = ArtFolder + "/panel_banner_right.png";
+        private const string PanelDangerRightPath = ArtFolder + "/panel_danger_right.png";
 
         private const string SpriteFolder = "Assets/Sprites/Prototype";
         private const string UiSquarePath = SpriteFolder + "/ProtoUISquare.png";
@@ -47,6 +55,7 @@ namespace JellyMine.Editor
         private const string SliceNameGolden = "Jelly_Golden";
 
         private const string IslandRootName = "디오라마섬_5x5";
+        private const string PanelsRootName = "--- 좌우간판패널 ---";
         private const string ManagersRootName = "--- 젤리광산 매니저 ---";
         private const string CatsRootName = "--- 젤리광산 고양이들 ---";
         private const string TruckRootName = "황금트럭";
@@ -72,6 +81,8 @@ namespace JellyMine.Editor
 
             ImportPixelArtAssets(
                 out Sprite islandSprite,
+                out Sprite islandNightSprite,
+                out Sprite islandBakerySprite,
                 out Sprite catCheeseSprite,
                 out Sprite catCalicoSprite,
                 out Sprite catBlackSprite,
@@ -80,6 +91,12 @@ namespace JellyMine.Editor
                 out Sprite catnipSprite,
                 out Sprite mineCartSprite,
                 out Sprite snackBowlSprite,
+                out Sprite leftSafetySprite,
+                out Sprite leftBannerSprite,
+                out Sprite leftDangerSprite,
+                out Sprite rightSafetySprite,
+                out Sprite rightBannerSprite,
+                out Sprite rightDangerSprite,
                 out Dictionary<JellyType, Sprite> oreSprites);
 
             CleanupExistingPrototypeObjects();
@@ -93,6 +110,8 @@ namespace JellyMine.Editor
             MarketManager marketManager = CreateManager<MarketManager>("시세매니저", managersRoot.transform);
             SaveSystem saveSystem = CreateManager<SaveSystem>("저장시스템", managersRoot.transform);
             GridManager gridManager = CreateManager<GridManager>("그리드매니저", managersRoot.transform);
+            IslandThemeManager themeManager = CreateManager<IslandThemeManager>("섬테마매니저", managersRoot.transform);
+            PanelDecorController panelController = CreateManager<PanelDecorController>("패널데코매니저", managersRoot.transform);
             DesktopInputWatcher inputWatcher = CreateManager<DesktopInputWatcher>("입력감지매니저", managersRoot.transform);
             ProductivityManager productivityManager = CreateProductivityManager(managersRoot.transform);
             PlacementController placementController = CreateManager<PlacementController>("꾸미기배치매니저", managersRoot.transform);
@@ -117,7 +136,17 @@ namespace JellyMine.Editor
                 veinsRoot.transform);
             ConfigureInputWatcher(inputWatcher, gridManager, gameManager);
 
-            CreateDioramaIsland(islandSprite);
+            SpriteRenderer islandRenderer = CreateDioramaIsland(islandSprite);
+            ConfigureIslandThemeManager(themeManager, islandRenderer, islandSprite, islandNightSprite, islandBakerySprite);
+            CreateAndConfigurePanelSlots(
+                panelController,
+                leftSafetySprite,
+                leftBannerSprite,
+                leftDangerSprite,
+                rightSafetySprite,
+                rightBannerSprite,
+                rightDangerSprite);
+
             CreateFixedWorkZonePreview(veinsRoot.transform, gridManager, oreSprites, mineCartSprite);
             CreatePreviewStarterCat(catsRoot.transform, gridManager, gameManager, catCheeseSprite, uiSquareSprite);
 
@@ -136,12 +165,14 @@ namespace JellyMine.Editor
 
             EditorSceneManager.MarkSceneDirty(SceneManager.GetActiveScene());
             Debug.Log(
-                "[씬 자동 배치] 젤리 광산 고양이 — 고정 광맥·젤리 운반·고양이 일상 루틴 씬 배치가 완료되었습니다! " +
+                "[씬 자동 배치] 젤리 광산 고양이 — 섬 테마·좌우 패널·데코 1개 제한 포함 전체 씬 배치가 완료되었습니다! " +
                 "단축키: F1(시세), F2(황금트럭), F3(+1000G), F4(초기화), F5(자리비움), F6(피버).");
         }
 
         private static void ImportPixelArtAssets(
             out Sprite islandSprite,
+            out Sprite islandNightSprite,
+            out Sprite islandBakerySprite,
             out Sprite catCheeseSprite,
             out Sprite catCalicoSprite,
             out Sprite catBlackSprite,
@@ -150,52 +181,52 @@ namespace JellyMine.Editor
             out Sprite catnipSprite,
             out Sprite mineCartSprite,
             out Sprite snackBowlSprite,
+            out Sprite leftSafetySprite,
+            out Sprite leftBannerSprite,
+            out Sprite leftDangerSprite,
+            out Sprite rightSafetySprite,
+            out Sprite rightBannerSprite,
+            out Sprite rightDangerSprite,
             out Dictionary<JellyType, Sprite> oreSprites)
         {
-            // 기본 4종 픽셀 아트
+            // 섬 테마 3종 (2048x2048, PPU=256, Point, Uncompressed)
             islandSprite = ConfigureSinglePixelSprite(IslandArtPath, 256f, new Vector2(0.5f, 0.5f));
+            islandNightSprite = ConfigureSinglePixelSprite(IslandNightArtPath, 256f, new Vector2(0.5f, 0.5f));
+            islandBakerySprite = ConfigureSinglePixelSprite(IslandBakeryArtPath, 256f, new Vector2(0.5f, 0.5f));
+
+            // 기본 캐릭터·트럭·광석
             catCheeseSprite = ConfigureSinglePixelSprite(CatCheeseArtPath, 1024f, new Vector2(0.47f, 0.205f));
             truckSprite = ConfigureSinglePixelSprite(TruckArtPath, 920f, new Vector2(0.5f, 0.48f));
             oreSprites = ConfigureAndLoadJellyOreSprites(JellyOresArtPath);
 
             // 고양이·데코 픽셀 아트
-            catCalicoSprite = ConfigureSinglePixelSprite(
-                CatCalicoArtPath,
-                pixelsPerUnit: 1024f,
-                pivot: new Vector2(0.47f, 0.205f));
-
-            catBlackSprite = ConfigureSinglePixelSprite(
-                CatBlackArtPath,
-                pixelsPerUnit: 1024f,
-                pivot: new Vector2(0.47f, 0.205f));
+            catCalicoSprite = ConfigureSinglePixelSprite(CatCalicoArtPath, 1024f, new Vector2(0.47f, 0.205f));
+            catBlackSprite = ConfigureSinglePixelSprite(CatBlackArtPath, 1024f, new Vector2(0.47f, 0.205f));
 
             puddingSprite = File.Exists(PuddingArtPath)
-                ? ConfigureSinglePixelSprite(
-                    PuddingArtPath,
-                    pixelsPerUnit: 1060f,
-                    pivot: new Vector2(0.50f, 0.26f))
+                ? ConfigureSinglePixelSprite(PuddingArtPath, 1060f, new Vector2(0.50f, 0.26f))
                 : EnsureFallbackDecoSprite(PuddingFallbackPath, GeneratePuddingTrampolineTexture, new Vector2(0.5f, 0.22f));
 
             catnipSprite = File.Exists(CatnipArtPath)
-                ? ConfigureSinglePixelSprite(
-                    CatnipArtPath,
-                    pixelsPerUnit: 1250f,
-                    pivot: new Vector2(0.50f, 0.44f))
+                ? ConfigureSinglePixelSprite(CatnipArtPath, 1250f, new Vector2(0.50f, 0.44f))
                 : EnsureFallbackDecoSprite(CatnipFallbackPath, GenerateCatnipCushionTexture, new Vector2(0.5f, 0.25f));
 
             mineCartSprite = File.Exists(MineCartArtPath)
-                ? ConfigureSinglePixelSprite(
-                    MineCartArtPath,
-                    pixelsPerUnit: 920f,
-                    pivot: new Vector2(0.50f, 0.30f))
+                ? ConfigureSinglePixelSprite(MineCartArtPath, 920f, new Vector2(0.50f, 0.30f))
                 : EnsureFallbackDecoSprite(MineCartFallbackPath, GenerateMineCartTexture, new Vector2(0.5f, 0.30f));
 
             snackBowlSprite = File.Exists(SnackBowlArtPath)
-                ? ConfigureSinglePixelSprite(
-                    SnackBowlArtPath,
-                    pixelsPerUnit: 1020f,
-                    pivot: new Vector2(0.50f, 0.38f))
+                ? ConfigureSinglePixelSprite(SnackBowlArtPath, 1020f, new Vector2(0.50f, 0.38f))
                 : EnsureFallbackDecoSprite(SnackBowlFallbackPath, GenerateSnackBowlTexture, new Vector2(0.5f, 0.38f));
+
+            // 좌·우 간판 패널 6종 (PPU=640, Point, Uncompressed, 기둥 바닥 실측 피벗)
+            leftSafetySprite = ConfigureSinglePixelSprite(PanelSafetyLeftPath, 640f, new Vector2(0.47f, 0.24f));
+            leftBannerSprite = ConfigureSinglePixelSprite(PanelBannerLeftPath, 640f, new Vector2(0.49f, 0.13f));
+            leftDangerSprite = ConfigureSinglePixelSprite(PanelDangerLeftPath, 640f, new Vector2(0.50f, 0.15f));
+
+            rightSafetySprite = ConfigureSinglePixelSprite(PanelSafetyRightPath, 640f, new Vector2(0.47f, 0.15f));
+            rightBannerSprite = ConfigureSinglePixelSprite(PanelBannerRightPath, 640f, new Vector2(0.50f, 0.24f));
+            rightDangerSprite = ConfigureSinglePixelSprite(PanelDangerRightPath, 640f, new Vector2(0.50f, 0.15f));
         }
 
         private static Sprite ConfigureSinglePixelSprite(string assetPath, float pixelsPerUnit, Vector2 pivot)
@@ -445,6 +476,7 @@ namespace JellyMine.Editor
             string[] targetNames =
             {
                 IslandRootName,
+                PanelsRootName,
                 ManagersRootName,
                 CatsRootName,
                 TruckRootName,
@@ -677,7 +709,7 @@ namespace JellyMine.Editor
             so.ApplyModifiedPropertiesWithoutUndo();
         }
 
-        private static void CreateDioramaIsland(Sprite islandSprite)
+        private static SpriteRenderer CreateDioramaIsland(Sprite islandSprite)
         {
             GameObject islandObj = new GameObject(IslandRootName);
             islandObj.transform.position = new Vector3(0f, 0.30f, 0f);
@@ -687,6 +719,67 @@ namespace JellyMine.Editor
             sr.sprite = islandSprite;
             sr.color = Color.white;
             sr.sortingOrder = GridManager.IslandSortingOrder;
+            return sr;
+        }
+
+        private static void ConfigureIslandThemeManager(
+            IslandThemeManager themeManager,
+            SpriteRenderer islandRenderer,
+            Sprite springCherrySprite,
+            Sprite starryNightSprite,
+            Sprite sweetBakerySprite)
+        {
+            SerializedObject so = new SerializedObject(themeManager);
+            so.FindProperty("islandRenderer").objectReferenceValue = islandRenderer;
+            so.FindProperty("springCherrySprite").objectReferenceValue = springCherrySprite;
+            so.FindProperty("starryNightSprite").objectReferenceValue = starryNightSprite;
+            so.FindProperty("sweetBakerySprite").objectReferenceValue = sweetBakerySprite;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        private static void CreateAndConfigurePanelSlots(
+            PanelDecorController panelController,
+            Sprite leftSafetySprite,
+            Sprite leftBannerSprite,
+            Sprite leftDangerSprite,
+            Sprite rightSafetySprite,
+            Sprite rightBannerSprite,
+            Sprite rightDangerSprite)
+        {
+            GameObject panelsRoot = new GameObject(PanelsRootName);
+
+            // 북서쪽(좌측 상단 바깥 경계) 패널 슬롯
+            GameObject leftPanelObj = new GameObject("LeftPanel_북서쪽");
+            leftPanelObj.transform.SetParent(panelsRoot.transform, false);
+            leftPanelObj.transform.position = new Vector3(-2.15f, 2.05f, 0f);
+            leftPanelObj.transform.localScale = Vector3.one;
+            SpriteRenderer leftSr = leftPanelObj.AddComponent<SpriteRenderer>();
+            leftSr.flipX = false;
+            leftSr.color = Color.white;
+            leftSr.sortingOrder = PanelDecorController.PanelSortingOrder;
+            leftSr.enabled = false;
+
+            // 북동쪽(우측 상단 바깥 경계) 패널 슬롯
+            GameObject rightPanelObj = new GameObject("RightPanel_북동쪽");
+            rightPanelObj.transform.SetParent(panelsRoot.transform, false);
+            rightPanelObj.transform.position = new Vector3(2.15f, 2.05f, 0f);
+            rightPanelObj.transform.localScale = Vector3.one;
+            SpriteRenderer rightSr = rightPanelObj.AddComponent<SpriteRenderer>();
+            rightSr.flipX = false;
+            rightSr.color = Color.white;
+            rightSr.sortingOrder = PanelDecorController.PanelSortingOrder;
+            rightSr.enabled = false;
+
+            SerializedObject so = new SerializedObject(panelController);
+            so.FindProperty("leftPanelRenderer").objectReferenceValue = leftSr;
+            so.FindProperty("rightPanelRenderer").objectReferenceValue = rightSr;
+            so.FindProperty("leftSafetySprite").objectReferenceValue = leftSafetySprite;
+            so.FindProperty("leftBannerSprite").objectReferenceValue = leftBannerSprite;
+            so.FindProperty("leftDangerSprite").objectReferenceValue = leftDangerSprite;
+            so.FindProperty("rightSafetySprite").objectReferenceValue = rightSafetySprite;
+            so.FindProperty("rightBannerSprite").objectReferenceValue = rightBannerSprite;
+            so.FindProperty("rightDangerSprite").objectReferenceValue = rightDangerSprite;
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
 
         private static void CreatePreviewStarterCat(
@@ -1338,47 +1431,73 @@ namespace JellyMine.Editor
             closeRect.anchoredPosition = new Vector2(-6f, 0f);
             closeRect.sizeDelta = new Vector2(46f, 22f);
 
-            // 3개 탭 버튼 줄 (y: -36, 높이 26px)
+            // 5개 탭 버튼 줄 (y: -36, 높이 26px, 각 76px x 5 + 간격 3px)
             Button catsTabBtn = CreateUiButton(
                 "탭_고양이채용",
                 popupPanel.transform,
                 uiSquareSprite,
                 defaultFont,
-                "고양이 채용",
-                11,
+                "고양이",
+                10,
                 new Color(0.90f, 0.62f, 0.22f, 1f),
                 out _,
                 out Image catsTabImg);
-            SetTopLeftRect(catsTabBtn.GetComponent<RectTransform>(), 6f, -36f, 128f, 26f);
+            SetTopLeftRect(catsTabBtn.GetComponent<RectTransform>(), 6f, -36f, 76f, 26f);
 
             Button decosTabBtn = CreateUiButton(
                 "탭_기능성데코",
                 popupPanel.transform,
                 uiSquareSprite,
                 defaultFont,
-                "기능성 데코",
-                11,
+                "데코",
+                10,
                 new Color(0.24f, 0.23f, 0.34f, 1f),
                 out _,
                 out Image decosTabImg);
-            SetTopLeftRect(decosTabBtn.GetComponent<RectTransform>(), 138f, -36f, 128f, 26f);
+            SetTopLeftRect(decosTabBtn.GetComponent<RectTransform>(), 85f, -36f, 76f, 26f);
 
             Button pickaxeTabBtn = CreateUiButton(
                 "탭_곡괭이강화",
                 popupPanel.transform,
                 uiSquareSprite,
                 defaultFont,
-                "곡괭이 강화",
-                11,
+                "곡괭이",
+                10,
                 new Color(0.24f, 0.23f, 0.34f, 1f),
                 out _,
                 out Image pickaxeTabImg);
-            SetTopLeftRect(pickaxeTabBtn.GetComponent<RectTransform>(), 270f, -36f, 128f, 26f);
+            SetTopLeftRect(pickaxeTabBtn.GetComponent<RectTransform>(), 164f, -36f, 76f, 26f);
 
-            // 탭 콘텐츠 영역 (높이 192px)
+            Button themesTabBtn = CreateUiButton(
+                "탭_섬테마",
+                popupPanel.transform,
+                uiSquareSprite,
+                defaultFont,
+                "섬 테마",
+                10,
+                new Color(0.24f, 0.23f, 0.34f, 1f),
+                out _,
+                out Image themesTabImg);
+            SetTopLeftRect(themesTabBtn.GetComponent<RectTransform>(), 243f, -36f, 76f, 26f);
+
+            Button panelsTabBtn = CreateUiButton(
+                "탭_패널",
+                popupPanel.transform,
+                uiSquareSprite,
+                defaultFont,
+                "패널",
+                10,
+                new Color(0.24f, 0.23f, 0.34f, 1f),
+                out _,
+                out Image panelsTabImg);
+            SetTopLeftRect(panelsTabBtn.GetComponent<RectTransform>(), 322f, -36f, 76f, 26f);
+
+            // 탭 콘텐츠 영역 (5종)
             GameObject catsTabPanel = CreateTabContainer("패널_고양이채용", popupPanel.transform);
             GameObject decosTabPanel = CreateTabContainer("패널_기능성데코", popupPanel.transform);
             GameObject pickaxeTabPanel = CreateTabContainer("패널_곡괭이강화", popupPanel.transform);
+            GameObject themesTabPanel = CreateTabContainer("패널_섬테마", popupPanel.transform);
+            GameObject panelsTabPanel = CreateTabContainer("패널_간판패널", popupPanel.transform);
 
             SerializedObject shopSo = new SerializedObject(shopPopupUI);
             shopSo.FindProperty("gameManager").objectReferenceValue = gameManager;
@@ -1391,9 +1510,15 @@ namespace JellyMine.Editor
             shopSo.FindProperty("decosTabButtonImage").objectReferenceValue = decosTabImg;
             shopSo.FindProperty("pickaxeTabButton").objectReferenceValue = pickaxeTabBtn;
             shopSo.FindProperty("pickaxeTabButtonImage").objectReferenceValue = pickaxeTabImg;
+            shopSo.FindProperty("themesTabButton").objectReferenceValue = themesTabBtn;
+            shopSo.FindProperty("themesTabButtonImage").objectReferenceValue = themesTabImg;
+            shopSo.FindProperty("panelsTabButton").objectReferenceValue = panelsTabBtn;
+            shopSo.FindProperty("panelsTabButtonImage").objectReferenceValue = panelsTabImg;
             shopSo.FindProperty("catsTabPanel").objectReferenceValue = catsTabPanel;
             shopSo.FindProperty("decosTabPanel").objectReferenceValue = decosTabPanel;
             shopSo.FindProperty("pickaxeTabPanel").objectReferenceValue = pickaxeTabPanel;
+            shopSo.FindProperty("themesTabPanel").objectReferenceValue = themesTabPanel;
+            shopSo.FindProperty("panelsTabPanel").objectReferenceValue = panelsTabPanel;
 
             // --- 탭 1: 고양이 채용 ---
             Text slotCountText = CreateUiText(
@@ -1607,10 +1732,190 @@ namespace JellyMine.Editor
             shopSo.FindProperty("pickaxeBonusText").objectReferenceValue = pickBonusText;
             shopSo.FindProperty("pickaxeUpgradeButton").objectReferenceValue = pickUpgradeBtn;
             shopSo.FindProperty("pickaxeUpgradeButtonText").objectReferenceValue = pickUpgradeBtnText;
+
+            // --- 탭 4: 섬 테마 ---
+            IslandThemeType[] themeTypes = ShopCatalog.AllThemeTypes;
+            SerializedProperty themeRowsProp = shopSo.FindProperty("themeRows");
+            themeRowsProp.arraySize = themeTypes.Length;
+
+            for (int i = 0; i < themeTypes.Length; i++)
+            {
+                IslandThemeType type = themeTypes[i];
+                GameObject rowObj = CreateUiPanel(
+                    $"테마행_{ShopCatalog.GetThemeName(type)}",
+                    themesTabPanel.transform,
+                    uiSquareSprite,
+                    new Color(0.18f, 0.17f, 0.25f, 1f));
+                RectTransform rRect = rowObj.GetComponent<RectTransform>();
+                rRect.anchorMin = new Vector2(0f, 1f);
+                rRect.anchorMax = new Vector2(1f, 1f);
+                rRect.pivot = new Vector2(0.5f, 1f);
+                rRect.anchoredPosition = new Vector2(0f, -6f - i * 60f);
+                rRect.sizeDelta = new Vector2(-12f, 54f);
+
+                Text rowTitle = CreateUiText(
+                    "테마이름가격",
+                    rowObj.transform,
+                    defaultFont,
+                    ShopCatalog.GetThemeName(type),
+                    11,
+                    FontStyle.Bold,
+                    TextAnchor.MiddleLeft,
+                    Color.white);
+                SetTopLeftRect(rowTitle.GetComponent<RectTransform>(), 10f, -5f, 290f, 18f);
+
+                Text rowDesc = CreateUiText(
+                    "테마설명",
+                    rowObj.transform,
+                    defaultFont,
+                    ShopCatalog.GetThemeDescription(type),
+                    10,
+                    FontStyle.Normal,
+                    TextAnchor.MiddleLeft,
+                    new Color(0.76f, 0.76f, 0.88f, 1f));
+                SetTopLeftRect(rowDesc.GetComponent<RectTransform>(), 10f, -27f, 295f, 20f);
+
+                Button actionBtn = CreateUiButton(
+                    "테마액션버튼",
+                    rowObj.transform,
+                    uiSquareSprite,
+                    defaultFont,
+                    "교체",
+                    11,
+                    new Color(0.32f, 0.50f, 0.78f, 1f),
+                    out Text actionBtnText,
+                    out Image actionBtnImg);
+                RectTransform bRect = actionBtn.GetComponent<RectTransform>();
+                bRect.anchorMin = new Vector2(1f, 0.5f);
+                bRect.anchorMax = new Vector2(1f, 0.5f);
+                bRect.pivot = new Vector2(1f, 0.5f);
+                bRect.anchoredPosition = new Vector2(-8f, 0f);
+                bRect.sizeDelta = new Vector2(68f, 34f);
+
+                SerializedProperty rowProp = themeRowsProp.GetArrayElementAtIndex(i);
+                rowProp.FindPropertyRelative("themeType").enumValueIndex = (int)type;
+                rowProp.FindPropertyRelative("titleText").objectReferenceValue = rowTitle;
+                rowProp.FindPropertyRelative("descText").objectReferenceValue = rowDesc;
+                rowProp.FindPropertyRelative("actionButton").objectReferenceValue = actionBtn;
+                rowProp.FindPropertyRelative("actionButtonText").objectReferenceValue = actionBtnText;
+                rowProp.FindPropertyRelative("actionButtonImage").objectReferenceValue = actionBtnImg;
+            }
+
+            // --- 탭 5: 좌·우 패널 ---
+            PanelType[] panelTypes = ShopCatalog.BuyablePanelTypes;
+            SerializedProperty panelRowsProp = shopSo.FindProperty("panelRows");
+            panelRowsProp.arraySize = panelTypes.Length;
+
+            for (int i = 0; i < panelTypes.Length; i++)
+            {
+                PanelType type = panelTypes[i];
+                GameObject rowObj = CreateUiPanel(
+                    $"패널행_{ShopCatalog.GetPanelName(type)}",
+                    panelsTabPanel.transform,
+                    uiSquareSprite,
+                    new Color(0.18f, 0.17f, 0.25f, 1f));
+                RectTransform rRect = rowObj.GetComponent<RectTransform>();
+                rRect.anchorMin = new Vector2(0f, 1f);
+                rRect.anchorMax = new Vector2(1f, 1f);
+                rRect.pivot = new Vector2(0.5f, 1f);
+                rRect.anchoredPosition = new Vector2(0f, -6f - i * 60f);
+                rRect.sizeDelta = new Vector2(-12f, 54f);
+
+                Text rowTitle = CreateUiText(
+                    "패널이름가격",
+                    rowObj.transform,
+                    defaultFont,
+                    ShopCatalog.GetPanelName(type),
+                    11,
+                    FontStyle.Bold,
+                    TextAnchor.MiddleLeft,
+                    Color.white);
+                SetTopLeftRect(rowTitle.GetComponent<RectTransform>(), 10f, -5f, 255f, 18f);
+
+                Text rowDesc = CreateUiText(
+                    "패널설명",
+                    rowObj.transform,
+                    defaultFont,
+                    ShopCatalog.GetPanelDescription(type),
+                    9,
+                    FontStyle.Normal,
+                    TextAnchor.MiddleLeft,
+                    new Color(0.76f, 0.76f, 0.88f, 1f));
+                SetTopLeftRect(rowDesc.GetComponent<RectTransform>(), 10f, -27f, 255f, 20f);
+
+                Button buyBtn = CreateUiButton(
+                    "패널구매버튼",
+                    rowObj.transform,
+                    uiSquareSprite,
+                    defaultFont,
+                    "구매",
+                    10,
+                    new Color(0.76f, 0.46f, 0.20f, 1f),
+                    out Text buyBtnText,
+                    out _);
+                RectTransform buyRect = buyBtn.GetComponent<RectTransform>();
+                buyRect.anchorMin = new Vector2(1f, 0.5f);
+                buyRect.anchorMax = new Vector2(1f, 0.5f);
+                buyRect.pivot = new Vector2(1f, 0.5f);
+                buyRect.anchoredPosition = new Vector2(-8f, 0f);
+                buyRect.sizeDelta = new Vector2(68f, 36f);
+
+                Button leftBtn = CreateUiButton(
+                    "좌장착버튼",
+                    rowObj.transform,
+                    uiSquareSprite,
+                    defaultFont,
+                    "좌 장착",
+                    10,
+                    new Color(0.32f, 0.50f, 0.78f, 1f),
+                    out Text leftBtnText,
+                    out Image leftBtnImg);
+                RectTransform leftRect = leftBtn.GetComponent<RectTransform>();
+                leftRect.anchorMin = new Vector2(1f, 0.5f);
+                leftRect.anchorMax = new Vector2(1f, 0.5f);
+                leftRect.pivot = new Vector2(1f, 0.5f);
+                leftRect.anchoredPosition = new Vector2(-64f, 0f);
+                leftRect.sizeDelta = new Vector2(52f, 34f);
+                leftBtn.gameObject.SetActive(false);
+
+                Button rightBtn = CreateUiButton(
+                    "우장착버튼",
+                    rowObj.transform,
+                    uiSquareSprite,
+                    defaultFont,
+                    "우 장착",
+                    10,
+                    new Color(0.32f, 0.50f, 0.78f, 1f),
+                    out Text rightBtnText,
+                    out Image rightBtnImg);
+                RectTransform rightRect = rightBtn.GetComponent<RectTransform>();
+                rightRect.anchorMin = new Vector2(1f, 0.5f);
+                rightRect.anchorMax = new Vector2(1f, 0.5f);
+                rightRect.pivot = new Vector2(1f, 0.5f);
+                rightRect.anchoredPosition = new Vector2(-8f, 0f);
+                rightRect.sizeDelta = new Vector2(52f, 34f);
+                rightBtn.gameObject.SetActive(false);
+
+                SerializedProperty rowProp = panelRowsProp.GetArrayElementAtIndex(i);
+                rowProp.FindPropertyRelative("panelType").enumValueIndex = (int)type;
+                rowProp.FindPropertyRelative("titleText").objectReferenceValue = rowTitle;
+                rowProp.FindPropertyRelative("descText").objectReferenceValue = rowDesc;
+                rowProp.FindPropertyRelative("buyButton").objectReferenceValue = buyBtn;
+                rowProp.FindPropertyRelative("buyButtonText").objectReferenceValue = buyBtnText;
+                rowProp.FindPropertyRelative("equipLeftButton").objectReferenceValue = leftBtn;
+                rowProp.FindPropertyRelative("equipLeftButtonText").objectReferenceValue = leftBtnText;
+                rowProp.FindPropertyRelative("equipLeftButtonImage").objectReferenceValue = leftBtnImg;
+                rowProp.FindPropertyRelative("equipRightButton").objectReferenceValue = rightBtn;
+                rowProp.FindPropertyRelative("equipRightButtonText").objectReferenceValue = rightBtnText;
+                rowProp.FindPropertyRelative("equipRightButtonImage").objectReferenceValue = rightBtnImg;
+            }
+
             shopSo.ApplyModifiedPropertiesWithoutUndo();
 
             decosTabPanel.SetActive(false);
             pickaxeTabPanel.SetActive(false);
+            themesTabPanel.SetActive(false);
+            panelsTabPanel.SetActive(false);
             popupPanel.SetActive(false);
         }
 

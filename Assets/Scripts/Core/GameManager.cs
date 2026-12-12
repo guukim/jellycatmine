@@ -17,12 +17,18 @@ namespace JellyMine.Core
         private readonly Dictionary<JellyType, int> _inventory = new Dictionary<JellyType, int>();
         private readonly Dictionary<DecoType, int> _decoInventory = new Dictionary<DecoType, int>();
         private readonly List<CatType> _ownedCats = new List<CatType>();
+        private readonly HashSet<IslandThemeType> _ownedThemes = new HashSet<IslandThemeType>();
+        private readonly HashSet<PanelType> _ownedPanels = new HashSet<PanelType>();
 
         public long Gold => gold;
         public int PickaxeLevel => Mathf.Max(1, pickaxeLevel);
         public float PickaxeMiningMultiplier => ShopCatalog.GetPickaxeSpeedMultiplier(PickaxeLevel);
         public IReadOnlyList<CatType> OwnedCats => _ownedCats;
         public int OwnedCatCount => _ownedCats.Count;
+
+        public IslandThemeType ActiveTheme { get; private set; } = IslandThemeType.SpringCherry;
+        public PanelType LeftPanel { get; private set; } = PanelType.None;
+        public PanelType RightPanel { get; private set; } = PanelType.None;
 
         public event Action<long> OnGoldChanged;
         public event Action<JellyType, int> OnInventoryChanged;
@@ -72,6 +78,7 @@ namespace JellyMine.Core
                 _ownedCats.Add(CatType.Cheese);
             }
 
+            _ownedThemes.Add(IslandThemeType.SpringCherry);
             pickaxeLevel = Mathf.Max(1, pickaxeLevel);
         }
 
@@ -94,6 +101,45 @@ namespace JellyMine.Core
         public int GetDecoCount(DecoType type)
         {
             return _decoInventory.TryGetValue(type, out int count) ? count : 0;
+        }
+
+        public int GetTotalOwnedDecoCount(DecoType type)
+        {
+            int inBag = GetDecoCount(type);
+            int placed = GridManager.Instance != null ? GridManager.Instance.GetPlacedDecoCount(type) : 0;
+            return inBag + placed;
+        }
+
+        public bool HasOwnedDeco(DecoType type)
+        {
+            return GetTotalOwnedDecoCount(type) >= 1;
+        }
+
+        public bool IsThemeOwned(IslandThemeType theme)
+        {
+            InitializeDefaults();
+            return _ownedThemes.Contains(theme);
+        }
+
+        public List<IslandThemeType> GetOwnedThemesCopy()
+        {
+            InitializeDefaults();
+            return new List<IslandThemeType>(_ownedThemes);
+        }
+
+        public bool IsPanelOwned(PanelType panel)
+        {
+            if (panel == PanelType.None)
+            {
+                return true;
+            }
+
+            return _ownedPanels.Contains(panel);
+        }
+
+        public List<PanelType> GetOwnedPanelsCopy()
+        {
+            return new List<PanelType>(_ownedPanels);
         }
 
         public void AddJelly(JellyType type, int amount = 1)
@@ -167,9 +213,16 @@ namespace JellyMine.Core
             return true;
         }
 
+        // 기능성 데코는 종류별 최대 1개만 보유 및 배치 가능
         public bool TryBuyDeco(DecoType type)
         {
             InitializeDefaults();
+
+            if (HasOwnedDeco(type))
+            {
+                Debug.Log($"[상점] '{ShopCatalog.GetDecoName(type)}'은(는) 종류별 최대 1개만 보유할 수 있습니다.");
+                return false;
+            }
 
             long cost = ShopCatalog.GetDecoCost(type);
             if (!TrySpendGold(cost))
@@ -178,10 +231,104 @@ namespace JellyMine.Core
                 return false;
             }
 
-            _decoInventory[type] += 1;
-            Debug.Log($"[상점] '{ShopCatalog.GetDecoName(type)}' 구매 완료! (보유 {_decoInventory[type]}개)");
+            _decoInventory[type] = 1;
+            Debug.Log($"[상점] '{ShopCatalog.GetDecoName(type)}' 구매 완료!");
             OnProgressionChanged?.Invoke();
             return true;
+        }
+
+        public bool TryBuyOrEquipTheme(IslandThemeType theme)
+        {
+            InitializeDefaults();
+
+            if (!_ownedThemes.Contains(theme))
+            {
+                long cost = ShopCatalog.GetThemeCost(theme);
+                if (!TrySpendGold(cost))
+                {
+                    Debug.Log($"[상점] 섬 테마 구매 골드가 부족합니다. (필요: {cost:N0}골드)");
+                    return false;
+                }
+
+                _ownedThemes.Add(theme);
+                Debug.Log($"[상점] '{ShopCatalog.GetThemeName(theme)}' 섬 테마를 구매했습니다!");
+            }
+
+            ActiveTheme = theme;
+            if (IslandThemeManager.Instance != null)
+            {
+                IslandThemeManager.Instance.ApplyTheme(ActiveTheme);
+            }
+
+            Debug.Log($"[섬테마] '{ShopCatalog.GetThemeName(ActiveTheme)}' 테마로 교체했습니다.");
+            OnProgressionChanged?.Invoke();
+            return true;
+        }
+
+        public bool TryBuyPanel(PanelType panel)
+        {
+            if (panel == PanelType.None)
+            {
+                return false;
+            }
+
+            if (_ownedPanels.Contains(panel))
+            {
+                Debug.Log($"[상점] '{ShopCatalog.GetPanelName(panel)}' 패널을 이미 보유 중입니다.");
+                return false;
+            }
+
+            long cost = ShopCatalog.GetPanelCost(panel);
+            if (!TrySpendGold(cost))
+            {
+                Debug.Log($"[상점] 패널 구매 골드가 부족합니다. (필요: {cost:N0}골드)");
+                return false;
+            }
+
+            _ownedPanels.Add(panel);
+            Debug.Log($"[상점] '{ShopCatalog.GetPanelName(panel)}' 패널 구매 완료!");
+            OnProgressionChanged?.Invoke();
+            return true;
+        }
+
+        public bool ToggleLeftPanel(PanelType panel)
+        {
+            if (panel != PanelType.None && !_ownedPanels.Contains(panel))
+            {
+                return false;
+            }
+
+            LeftPanel = LeftPanel == panel ? PanelType.None : panel;
+            ApplyPanelsVisual();
+            Debug.Log(LeftPanel == PanelType.None
+                ? "[패널] 좌측(북서) 패널을 해제했습니다."
+                : $"[패널] 좌측(북서) 슬롯에 '{ShopCatalog.GetPanelName(LeftPanel)}' 장착!");
+            OnProgressionChanged?.Invoke();
+            return true;
+        }
+
+        public bool ToggleRightPanel(PanelType panel)
+        {
+            if (panel != PanelType.None && !_ownedPanels.Contains(panel))
+            {
+                return false;
+            }
+
+            RightPanel = RightPanel == panel ? PanelType.None : panel;
+            ApplyPanelsVisual();
+            Debug.Log(RightPanel == PanelType.None
+                ? "[패널] 우측(북동) 패널을 해제했습니다."
+                : $"[패널] 우측(북동) 슬롯에 '{ShopCatalog.GetPanelName(RightPanel)}' 장착!");
+            OnProgressionChanged?.Invoke();
+            return true;
+        }
+
+        private void ApplyPanelsVisual()
+        {
+            if (PanelDecorController.Instance != null)
+            {
+                PanelDecorController.Instance.ApplyPanels(LeftPanel, RightPanel);
+            }
         }
 
         public bool TryUpgradePickaxe()
@@ -217,7 +364,9 @@ namespace JellyMine.Core
         public void ReturnDecoToInventory(DecoType type)
         {
             InitializeDefaults();
-            _decoInventory[type] += 1;
+            // 종류별 최대 1개 제한 유지
+            int placed = GridManager.Instance != null ? GridManager.Instance.GetPlacedDecoCount(type) : 0;
+            _decoInventory[type] = Mathf.Clamp(_decoInventory[type] + 1, 0, Mathf.Max(0, 1 - placed));
             OnProgressionChanged?.Invoke();
         }
 
@@ -322,7 +471,12 @@ namespace JellyMine.Core
             List<CatType> savedOwnedCats = null,
             int savedPuddingCount = 0,
             int savedCatnipCount = 0,
-            int savedSnackBowlCount = 0)
+            int savedSnackBowlCount = 0,
+            List<IslandThemeType> savedOwnedThemes = null,
+            IslandThemeType savedActiveTheme = IslandThemeType.SpringCherry,
+            List<PanelType> savedOwnedPanels = null,
+            PanelType savedLeftPanel = PanelType.None,
+            PanelType savedRightPanel = PanelType.None)
         {
             InitializeDefaults();
 
@@ -333,9 +487,9 @@ namespace JellyMine.Core
             _inventory[JellyType.Golden] = Math.Max(0, golden);
 
             pickaxeLevel = Mathf.Max(1, savedPickaxeLevel);
-            _decoInventory[DecoType.PuddingTrampoline] = Math.Max(0, savedPuddingCount);
-            _decoInventory[DecoType.CatnipCushion] = Math.Max(0, savedCatnipCount);
-            _decoInventory[DecoType.SnackBowl] = Math.Max(0, savedSnackBowlCount);
+            _decoInventory[DecoType.PuddingTrampoline] = Mathf.Clamp(savedPuddingCount, 0, 1);
+            _decoInventory[DecoType.CatnipCushion] = Mathf.Clamp(savedCatnipCount, 0, 1);
+            _decoInventory[DecoType.SnackBowl] = Mathf.Clamp(savedSnackBowlCount, 0, 1);
 
             _ownedCats.Clear();
             if (savedOwnedCats != null && savedOwnedCats.Count > 0)
@@ -351,6 +505,44 @@ namespace JellyMine.Core
                 _ownedCats.Add(CatType.Cheese);
             }
 
+            _ownedThemes.Clear();
+            _ownedThemes.Add(IslandThemeType.SpringCherry);
+            if (savedOwnedThemes != null)
+            {
+                for (int i = 0; i < savedOwnedThemes.Count; i++)
+                {
+                    _ownedThemes.Add(savedOwnedThemes[i]);
+                }
+            }
+
+            ActiveTheme = _ownedThemes.Contains(savedActiveTheme) ? savedActiveTheme : IslandThemeType.SpringCherry;
+
+            _ownedPanels.Clear();
+            if (savedOwnedPanels != null)
+            {
+                for (int i = 0; i < savedOwnedPanels.Count; i++)
+                {
+                    if (savedOwnedPanels[i] != PanelType.None)
+                    {
+                        _ownedPanels.Add(savedOwnedPanels[i]);
+                    }
+                }
+            }
+
+            LeftPanel = savedLeftPanel != PanelType.None && _ownedPanels.Contains(savedLeftPanel)
+                ? savedLeftPanel
+                : PanelType.None;
+            RightPanel = savedRightPanel != PanelType.None && _ownedPanels.Contains(savedRightPanel)
+                ? savedRightPanel
+                : PanelType.None;
+
+            if (IslandThemeManager.Instance != null)
+            {
+                IslandThemeManager.Instance.ApplyTheme(ActiveTheme);
+            }
+
+            ApplyPanelsVisual();
+
             OnGoldChanged?.Invoke(gold);
             OnInventoryChanged?.Invoke(JellyType.Strawberry, _inventory[JellyType.Strawberry]);
             OnInventoryChanged?.Invoke(JellyType.Lemon, _inventory[JellyType.Lemon]);
@@ -359,9 +551,42 @@ namespace JellyMine.Core
             OnProgressionChanged?.Invoke();
         }
 
+        public void ClampDecoInventoryAfterRestore()
+        {
+            if (GridManager.Instance == null)
+            {
+                return;
+            }
+
+            DecoType[] types = ShopCatalog.AllDecoTypes;
+            for (int i = 0; i < types.Length; i++)
+            {
+                DecoType type = types[i];
+                int placed = GridManager.Instance.GetPlacedDecoCount(type);
+                _decoInventory[type] = Mathf.Clamp(_decoInventory[type], 0, Mathf.Max(0, 1 - placed));
+            }
+
+            OnProgressionChanged?.Invoke();
+        }
+
         public void ResetState()
         {
-            LoadState(0L, 0, 0, 0, 0, 1, new List<CatType> { CatType.Cheese }, 0, 0, 0);
+            LoadState(
+                0L,
+                0,
+                0,
+                0,
+                0,
+                1,
+                new List<CatType> { CatType.Cheese },
+                0,
+                0,
+                0,
+                new List<IslandThemeType> { IslandThemeType.SpringCherry },
+                IslandThemeType.SpringCherry,
+                new List<PanelType>(),
+                PanelType.None,
+                PanelType.None);
         }
     }
 }

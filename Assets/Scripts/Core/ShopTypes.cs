@@ -17,6 +17,21 @@ namespace JellyMine.Core
         SnackBowl = 2
     }
 
+    public enum IslandThemeType
+    {
+        SpringCherry = 0,
+        StarryNight = 1,
+        SweetBakery = 2
+    }
+
+    public enum PanelType
+    {
+        None = 0,
+        SafetySign = 1,
+        JellyBanner = 2,
+        DangerSign = 3
+    }
+
     [Serializable]
     public struct PlacedDecoRecord
     {
@@ -46,6 +61,20 @@ namespace JellyMine.Core
             DecoType.PuddingTrampoline,
             DecoType.CatnipCushion,
             DecoType.SnackBowl
+        };
+
+        public static readonly IslandThemeType[] AllThemeTypes =
+        {
+            IslandThemeType.SpringCherry,
+            IslandThemeType.StarryNight,
+            IslandThemeType.SweetBakery
+        };
+
+        public static readonly PanelType[] BuyablePanelTypes =
+        {
+            PanelType.SafetySign,
+            PanelType.JellyBanner,
+            PanelType.DangerSign
         };
 
         public static string GetCatName(CatType type)
@@ -127,6 +156,72 @@ namespace JellyMine.Core
                 case DecoType.CatnipCushion: return 100L;
                 case DecoType.SnackBowl: return 110L;
                 default: return 100L;
+            }
+        }
+
+        public static string GetThemeName(IslandThemeType type)
+        {
+            switch (type)
+            {
+                case IslandThemeType.SpringCherry: return "봄 벚꽃 섬";
+                case IslandThemeType.StarryNight: return "별밤 광산 섬";
+                case IslandThemeType.SweetBakery: return "스위트 베이커리";
+                default: return type.ToString();
+            }
+        }
+
+        public static string GetThemeDescription(IslandThemeType type)
+        {
+            switch (type)
+            {
+                case IslandThemeType.SpringCherry: return "포근한 벚꽃과 풀잎이 어우러진 기본 섬";
+                case IslandThemeType.StarryNight: return "초승달 등불과 별빛이 반짝이는 밤의 광산";
+                case IslandThemeType.SweetBakery: return "바삭한 와플과 생크림으로 꾸며진 달콤한 섬";
+                default: return string.Empty;
+            }
+        }
+
+        public static long GetThemeCost(IslandThemeType type)
+        {
+            switch (type)
+            {
+                case IslandThemeType.SpringCherry: return 0L;
+                case IslandThemeType.StarryNight: return 200L;
+                case IslandThemeType.SweetBakery: return 300L;
+                default: return 0L;
+            }
+        }
+
+        public static string GetPanelName(PanelType type)
+        {
+            switch (type)
+            {
+                case PanelType.SafetySign: return "안전제일";
+                case PanelType.JellyBanner: return "젤리광산";
+                case PanelType.DangerSign: return "폭발주의";
+                default: return "없음";
+            }
+        }
+
+        public static string GetPanelDescription(PanelType type)
+        {
+            switch (type)
+            {
+                case PanelType.SafetySign: return "안전모가 걸린 엉성한 나무 안전 간판";
+                case PanelType.JellyBanner: return "리본으로 묶은 천 현수막 젤리광산 간판";
+                case PanelType.DangerSign: return "반창고와 그을음이 묻은 폭발주의 경고판";
+                default: return string.Empty;
+            }
+        }
+
+        public static long GetPanelCost(PanelType type)
+        {
+            switch (type)
+            {
+                case PanelType.SafetySign: return 80L;
+                case PanelType.JellyBanner: return 100L;
+                case PanelType.DangerSign: return 120L;
+                default: return 0L;
             }
         }
 

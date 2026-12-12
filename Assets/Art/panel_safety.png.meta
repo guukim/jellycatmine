@@ -1,0 +1,5850 @@
+fileFormatVersion: 2
+guid: ba0c5c2138b769743bf2631181ecf0d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8159718273807931329
+    second: panel_safety_0
+  - first:
+      213: 3877576718771113617
+    second: panel_safety_1
+  - first:
+      213: 3360409743272285584
+    second: panel_safety_2
+  - first:
+      213: 365726346296174802
+    second: panel_safety_3
+  - first:
+      213: -6349311868990712596
+    second: panel_safety_4
+  - first:
+      213: 6899795149983991691
+    second: panel_safety_5
+  - first:
+      213: 7986664952660142655
+    second: panel_safety_6
+  - first:
+      213: -7143793295093971247
+    second: panel_safety_7
+  - first:
+      213: -2807336527460866683
+    second: panel_safety_8
+  - first:
+      213: -4339560558753632209
+    second: panel_safety_9
+  - first:
+      213: 8813247479294632345
+    second: panel_safety_10
+  - first:
+      213: 3844287443464756244
+    second: panel_safety_11
+  - first:
+      213: 8107754150243980627
+    second: panel_safety_12
+  - first:
+      213: -1993879776517139481
+    second: panel_safety_13
+  - first:
+      213: -5487888300705498946
+    second: panel_safety_14
+  - first:
+      213: -3900121872469673330
+    second: panel_safety_15
+  - first:
+      213: 6031175519575403058
+    second: panel_safety_16
+  - first:
+      213: 6903815204198239391
+    second: panel_safety_17
+  - first:
+      213: -1606771808695671015
+    second: panel_safety_18
+  - first:
+      213: 8385560748924716867
+    second: panel_safety_19
+  - first:
+      213: -257783477202615128
+    second: panel_safety_20
+  - first:
+      213: 5343064987897788672
+    second: panel_safety_21
+  - first:
+      213: -2763552393219159053
+    second: panel_safety_22
+  - first:
+      213: 6564229595139353221
+    second: panel_safety_23
+  - first:
+      213: 8086396578073501739
+    second: panel_safety_24
+  - first:
+      213: 1960052217382952209
+    second: panel_safety_25
+  - first:
+      213: -6258205610349661128
+    second: panel_safety_26
+  - first:
+      213: -1053499878058880575
+    second: panel_safety_27
+  - first:
+      213: 4256275093767371067
+    second: panel_safety_28
+  - first:
+      213: -2500020588968913353
+    second: panel_safety_29
+  - first:
+      213: 6415547357053347758
+    second: panel_safety_30
+  - first:
+      213: -3086222435341151837
+    second: panel_safety_31
+  - first:
+      213: 1241926124447462576
+    second: panel_safety_32
+  - first:
+      213: -6059572251726952360
+    second: panel_safety_33
+  - first:
+      213: -4938648137412721752
+    second: panel_safety_34
+  - first:
+      213: 4066011853831582478
+    second: panel_safety_35
+  - first:
+      213: -7634732579677444346
+    second: panel_safety_36
+  - first:
+      213: -6536859371508445016
+    second: panel_safety_37
+  - first:
+      213: -3191782135218711845
+    second: panel_safety_38
+  - first:
+      213: 5504418777840266700
+    second: panel_safety_39
+  - first:
+      213: 3854900056247158965
+    second: panel_safety_40
+  - first:
+      213: -2319735263499033660
+    second: panel_safety_41
+  - first:
+      213: 1688818506859102074
+    second: panel_safety_42
+  - first:
+      213: -4280191267430226998
+    second: panel_safety_43
+  - first:
+      213: 3870756026622443420
+    second: panel_safety_44
+  - first:
+      213: 1190578464327170223
+    second: panel_safety_45
+  - first:
+      213: -4849462822769214884
+    second: panel_safety_46
+  - first:
+      213: -6544737119430123457
+    second: panel_safety_47
+  - first:
+      213: 1670188750558783959
+    second: panel_safety_48
+  - first:
+      213: -6465804351032158121
+    second: panel_safety_49
+  - first:
+      213: -8511608167060086991
+    second: panel_safety_50
+  - first:
+      213: -968127783201404571
+    second: panel_safety_51
+  - first:
+      213: -6894526312002470161
+    second: panel_safety_52
+  - first:
+      213: -144052346535250314
+    second: panel_safety_53
+  - first:
+      213: -5083593625383345122
+    second: panel_safety_54
+  - first:
+      213: -631602719844107933
+    second: panel_safety_55
+  - first:
+      213: 3562021990163402575
+    second: panel_safety_56
+  - first:
+      213: -6078129851225675979
+    second: panel_safety_57
+  - first:
+      213: 646991821092579217
+    second: panel_safety_58
+  - first:
+      213: 795614859521170598
+    second: panel_safety_59
+  - first:
+      213: -4743909235982178612
+    second: panel_safety_60
+  - first:
+      213: -1662509732360127581
+    second: panel_safety_61
+  - first:
+      213: 5925839839619524980
+    second: panel_safety_62
+  - first:
+      213: -3346938481899688266
+    second: panel_safety_63
+  - first:
+      213: 7881449328568683943
+    second: panel_safety_64
+  - first:
+      213: -3120742478716164174
+    second: panel_safety_65
+  - first:
+      213: -1495120340363908003
+    second: panel_safety_66
+  - first:
+      213: -7159912096785942586
+    second: panel_safety_67
+  - first:
+      213: -4129874057258514561
+    second: panel_safety_68
+  - first:
+      213: -308945647697590679
+    second: panel_safety_69
+  - first:
+      213: 7558086754710447813
+    second: panel_safety_70
+  - first:
+      213: -3665875577763237318
+    second: panel_safety_71
+  - first:
+      213: -7654950160413744461
+    second: panel_safety_72
+  - first:
+      213: 7596242352649386632
+    second: panel_safety_73
+  - first:
+      213: -512751969331597949
+    second: panel_safety_74
+  - first:
+      213: -8638569420414970670
+    second: panel_safety_75
+  - first:
+      213: 7792334173554052561
+    second: panel_safety_76
+  - first:
+      213: -7557529980359482632
+    second: panel_safety_77
+  - first:
+      213: -7749166803319819359
+    second: panel_safety_78
+  - first:
+      213: 684669335723445520
+    second: panel_safety_79
+  - first:
+      213: -9200905420986483425
+    second: panel_safety_80
+  - first:
+      213: 7653975854042414350
+    second: panel_safety_81
+  - first:
+      213: -629819431627038260
+    second: panel_safety_82
+  - first:
+      213: -6900430502218028822
+    second: panel_safety_83
+  - first:
+      213: -8957815465507121330
+    second: panel_safety_84
+  - first:
+      213: 8784858747326718063
+    second: panel_safety_85
+  - first:
+      213: -878281255461088928
+    second: panel_safety_86
+  - first:
+      213: 3179269555556464619
+    second: panel_safety_87
+  - first:
+      213: 6787393608415850309
+    second: panel_safety_88
+  - first:
+      213: 417289573938415030
+    second: panel_safety_89
+  - first:
+      213: -2533402775893233711
+    second: panel_safety_90
+  - first:
+      213: -8485543327627569601
+    second: panel_safety_91
+  - first:
+      213: -5025618418500087813
+    second: panel_safety_92
+  - first:
+      213: 2542202317539510335
+    second: panel_safety_93
+  - first:
+      213: -2507883203481734671
+    second: panel_safety_94
+  - first:
+      213: -1082786689743291838
+    second: panel_safety_95
+  - first:
+      213: 1134004549845822173
+    second: panel_safety_96
+  - first:
+      213: 6707899342467296196
+    second: panel_safety_97
+  - first:
+      213: -8130872433383459736
+    second: panel_safety_98
+  - first:
+      213: 6555519104850780670
+    second: panel_safety_99
+  - first:
+      213: 3043429474640540268
+    second: panel_safety_100
+  - first:
+      213: -7785654642224869767
+    second: panel_safety_101
+  - first:
+      213: -613347910601759018
+    second: panel_safety_102
+  - first:
+      213: 5475901039220253392
+    second: panel_safety_103
+  - first:
+      213: 6971688733091690693
+    second: panel_safety_104
+  - first:
+      213: 4197264124615895124
+    second: panel_safety_105
+  - first:
+      213: -6971013671567933076
+    second: panel_safety_106
+  - first:
+      213: 5617923136281274814
+    second: panel_safety_107
+  - first:
+      213: -3929084941438104660
+    second: panel_safety_108
+  - first:
+      213: -533601029156226256
+    second: panel_safety_109
+  - first:
+      213: -4965950223385023975
+    second: panel_safety_110
+  - first:
+      213: -4364321896772815396
+    second: panel_safety_111
+  - first:
+      213: 3880738542987246229
+    second: panel_safety_112
+  - first:
+      213: -5230810597504083166
+    second: panel_safety_113
+  - first:
+      213: -6556439550653857933
+    second: panel_safety_114
+  - first:
+      213: 2725431013359981610
+    second: panel_safety_115
+  - first:
+      213: 776266012543898600
+    second: panel_safety_116
+  - first:
+      213: 399495661776722099
+    second: panel_safety_117
+  - first:
+      213: -4985283071030559278
+    second: panel_safety_118
+  - first:
+      213: -5769697388855455462
+    second: panel_safety_119
+  - first:
+      213: 5492884398441774194
+    second: panel_safety_120
+  - first:
+      213: -5925934108466785973
+    second: panel_safety_121
+  - first:
+      213: -5022100619793299855
+    second: panel_safety_122
+  - first:
+      213: -1319334309462118068
+    second: panel_safety_123
+  - first:
+      213: -4529744136409282084
+    second: panel_safety_124
+  - first:
+      213: 5970470952449340342
+    second: panel_safety_125
+  - first:
+      213: 7373058199700260732
+    second: panel_safety_126
+  - first:
+      213: 5989779701544270578
+    second: panel_safety_127
+  - first:
+      213: -4215666680534491161
+    second: panel_safety_128
+  - first:
+      213: 3816644917727061939
+    second: panel_safety_129
+  - first:
+      213: -8446417734592287592
+    second: panel_safety_130
+  - first:
+      213: -672669798973574836
+    second: panel_safety_131
+  - first:
+      213: 5090718561053348683
+    second: panel_safety_132
+  - first:
+      213: 8197640533768842767
+    second: panel_safety_133
+  - first:
+      213: -4746147004441664714
+    second: panel_safety_134
+  - first:
+      213: 1065735762993618574
+    second: panel_safety_135
+  - first:
+      213: -5962481416121719293
+    second: panel_safety_136
+  - first:
+      213: 5114276923573419237
+    second: panel_safety_137
+  - first:
+      213: 4353627216196037506
+    second: panel_safety_138
+  - first:
+      213: 6645981526548794735
+    second: panel_safety_139
+  - first:
+      213: -4161507873208159044
+    second: panel_safety_140
+  - first:
+      213: 8189472093044372991
+    second: panel_safety_141
+  - first:
+      213: 2618752240251285181
+    second: panel_safety_142
+  - first:
+      213: 3615798884611989048
+    second: panel_safety_143
+  - first:
+      213: 6701121454575673163
+    second: panel_safety_144
+  - first:
+      213: 1018631612321536410
+    second: panel_safety_145
+  - first:
+      213: 4053195608434791714
+    second: panel_safety_146
+  - first:
+      213: -5533734461228835656
+    second: panel_safety_147
+  - first:
+      213: 1536395505749365554
+    second: panel_safety_148
+  - first:
+      213: 6790665937107761473
+    second: panel_safety_149
+  - first:
+      213: -6944953206568488399
+    second: panel_safety_150
+  - first:
+      213: -8742283366521368678
+    second: panel_safety_151
+  - first:
+      213: 2714932875203327910
+    second: panel_safety_152
+  - first:
+      213: 8361170203047316920
+    second: panel_safety_153
+  - first:
+      213: 8374647474011270007
+    second: panel_safety_154
+  - first:
+      213: -1867047778895367691
+    second: panel_safety_155
+  - first:
+      213: -1348855220662940503
+    second: panel_safety_156
+  - first:
+      213: 1988791320955005613
+    second: panel_safety_157
+  - first:
+      213: 3412367857680283631
+    second: panel_safety_158
+  - first:
+      213: 8547630393323699245
+    second: panel_safety_159
+  - first:
+      213: -1663007611774315453
+    second: panel_safety_160
+  - first:
+      213: -499250018444835294
+    second: panel_safety_161
+  - first:
+      213: -1384317985254944921
+    second: panel_safety_162
+  - first:
+      213: 1890389444273477872
+    second: panel_safety_163
+  - first:
+      213: -3055242324986114297
+    second: panel_safety_164
+  - first:
+      213: 2579841570905759162
+    second: panel_safety_165
+  - first:
+      213: 9109433726226069708
+    second: panel_safety_166
+  - first:
+      213: -4789051752296780910
+    second: panel_safety_167
+  - first:
+      213: 9089749328503247113
+    second: panel_safety_168
+  - first:
+      213: -5313897124422105289
+    second: panel_safety_169
+  - first:
+      213: -2945201564619584284
+    second: panel_safety_170
+  - first:
+      213: 4992088193968464582
+    second: panel_safety_171
+  - first:
+      213: -6685851133982994055
+    second: panel_safety_172
+  - first:
+      213: -2806134886307302868
+    second: panel_safety_173
+  - first:
+      213: -295162445950761366
+    second: panel_safety_174
+  - first:
+      213: -7080567686779261640
+    second: panel_safety_175
+  - first:
+      213: -3389731228233021752
+    second: panel_safety_176
+  - first:
+      213: 7782088842960683193
+    second: panel_safety_177
+  - first:
+      213: 8065485612638485780
+    second: panel_safety_178
+  - first:
+      213: -2478024904602600831
+    second: panel_safety_179
+  - first:
+      213: -4418361998171789190
+    second: panel_safety_180
+  - first:
+      213: 8159492590539984147
+    second: panel_safety_181
+  - first:
+      213: -272304705226098976
+    second: panel_safety_182
+  - first:
+      213: -6680816756526523027
+    second: panel_safety_183
+  - first:
+      213: -4651127966901336710
+    second: panel_safety_184
+  - first:
+      213: -5264867078792591321
+    second: panel_safety_185
+  - first:
+      213: 3324306686608673174
+    second: panel_safety_186
+  - first:
+      213: 8453482788915152288
+    second: panel_safety_187
+  - first:
+      213: 7255184284931262338
+    second: panel_safety_188
+  - first:
+      213: -1467301666669947695
+    second: panel_safety_189
+  - first:
+      213: 7133381887119505855
+    second: panel_safety_190
+  - first:
+      213: 4628351056044297362
+    second: panel_safety_191
+  - first:
+      213: -2628776205476858670
+    second: panel_safety_192
+  - first:
+      213: 3006197155680572701
+    second: panel_safety_193
+  - first:
+      213: -7792909988070541420
+    second: panel_safety_194
+  - first:
+      213: 5580386020276789536
+    second: panel_safety_195
+  - first:
+      213: -9147645718776657832
+    second: panel_safety_196
+  - first:
+      213: -1999156868038790440
+    second: panel_safety_197
+  - first:
+      213: 7724018887659948416
+    second: panel_safety_198
+  - first:
+      213: -7583697844467059158
+    second: panel_safety_199
+  - first:
+      213: 7212186598465777310
+    second: panel_safety_200
+  - first:
+      213: -115705893088701481
+    second: panel_safety_201
+  - first:
+      213: 5253827441425665196
+    second: panel_safety_202
+  - first:
+      213: 8164779617470297806
+    second: panel_safety_203
+  - first:
+      213: 1465748351661098357
+    second: panel_safety_204
+  - first:
+      213: -6338544933394170959
+    second: panel_safety_205
+  - first:
+      213: 2936589014916379132
+    second: panel_safety_206
+  - first:
+      213: 6992585040868650655
+    second: panel_safety_207
+  - first:
+      213: 9125327056532149061
+    second: panel_safety_208
+  - first:
+      213: -5660805962384814633
+    second: panel_safety_209
+  - first:
+      213: 6378601791497823081
+    second: panel_safety_210
+  - first:
+      213: 7531061250983984025
+    second: panel_safety_211
+  - first:
+      213: 7844876681986801840
+    second: panel_safety_212
+  - first:
+      213: 2307019264357894069
+    second: panel_safety_213
+  - first:
+      213: -6668225973758885359
+    second: panel_safety_214
+  - first:
+      213: -1687844438075258807
+    second: panel_safety_215
+  - first:
+      213: 7686518497867903254
+    second: panel_safety_216
+  - first:
+      213: 5330277426203333970
+    second: panel_safety_217
+  - first:
+      213: 8443736833904526511
+    second: panel_safety_218
+  - first:
+      213: 6554651924124142014
+    second: panel_safety_219
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: panel_safety_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 336
+        height: 2048
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f382a66467bd2ce80800000000000000
+      internalID: -8159718273807931329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_1
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 1633
+        width: 455
+        height: 415
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e4daf3b7befc530800000000000000
+      internalID: 3877576718771113617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_2
+      rect:
+        serializedVersion: 2
+        x: 1030
+        y: 2022
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09591877bd292ae20800000000000000
+      internalID: 3360409743272285584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_3
+      rect:
+        serializedVersion: 2
+        x: 1052
+        y: 1988
+        width: 232
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d82cfb9c22531500800000000000000
+      internalID: 365726346296174802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_4
+      rect:
+        serializedVersion: 2
+        x: 1312
+        y: 807
+        width: 735
+        height: 1241
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce413a8ce76b2e7a0800000000000000
+      internalID: -6349311868990712596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_5
+      rect:
+        serializedVersion: 2
+        x: 1443
+        y: 2018
+        width: 40
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8742c9d12ff0cf50800000000000000
+      internalID: 6899795149983991691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_6
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 1482
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3aae53957556de60800000000000000
+      internalID: 7986664952660142655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_7
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 1488
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d64b19f8d52cdc90800000000000000
+      internalID: -7143793295093971247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_8
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 1487
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58567bb5d465a09d0800000000000000
+      internalID: -2807336527460866683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_9
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 0
+        width: 1713
+        height: 1619
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f20b13ee9a8c6c3c0800000000000000
+      internalID: -4339560558753632209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_10
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 1471
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991a6f843e1fe4a70800000000000000
+      internalID: 8813247479294632345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_11
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 1475
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41c163adf07a95530800000000000000
+      internalID: 3844287443464756244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_12
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 1467
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355dd736177848070800000000000000
+      internalID: 8107754150243980627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_13
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 1459
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e35cd348e05454e0800000000000000
+      internalID: -1993879776517139481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_14
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 1455
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb83d65aaaa17d3b0800000000000000
+      internalID: -5487888300705498946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_15
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 1465
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8ab6ba12dbffd9c0800000000000000
+      internalID: -3900121872469673330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_16
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 1451
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23ae2563e2a03b350800000000000000
+      internalID: 6031175519575403058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_17
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1460
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9c4d29a9574fcf50800000000000000
+      internalID: 6903815204198239391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_18
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1466
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91725939d8993b9e0800000000000000
+      internalID: -1606771808695671015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_19
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1446
+        width: 15
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 347cd12921f7f5470800000000000000
+      internalID: 8385560748924716867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_20
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 1454
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a48f541b4b2c6cf0800000000000000
+      internalID: -257783477202615128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_21
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 1449
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00979773c41662a40800000000000000
+      internalID: 5343064987897788672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_22
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 1452
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fbcdf38db3e5a9d0800000000000000
+      internalID: -2763552393219159053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_23
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 1438
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a236ab904d81b50800000000000000
+      internalID: 6564229595139353221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_24
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 1442
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20610d18d6a83070800000000000000
+      internalID: 8086396578073501739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_25
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 1438
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11dd35e5b11833b10800000000000000
+      internalID: 1960052217382952209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_26
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 1442
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83470cf97236629a0800000000000000
+      internalID: -6258205610349661128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_27
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 1433
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c1126d41773161f0800000000000000
+      internalID: -1053499878058880575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_28
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 1439
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b39b856a5a3511b30800000000000000
+      internalID: 4256275093767371067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_29
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 1433
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 736585f15842e4dd0800000000000000
+      internalID: -2500020588968913353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_30
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 1445
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea76cd8845a980950800000000000000
+      internalID: 6415547357053347758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_31
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 1437
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a156abeb098b25d0800000000000000
+      internalID: -3086222435341151837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_32
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 1436
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b4f7fcea353c3110800000000000000
+      internalID: 1241926124447462576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_33
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1433
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858400d542318eba0800000000000000
+      internalID: -6059572251726952360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_34
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 1423
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a3ced26fa5667bb0800000000000000
+      internalID: -4938648137412721752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_35
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1431
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03b8280d306d6830800000000000000
+      internalID: 4066011853831582478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_36
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 1425
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60769395b2bfb0690800000000000000
+      internalID: -7634732579677444346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_37
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 1422
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a05e8e09096845a0800000000000000
+      internalID: -6536859371508445016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_38
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 1434
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd2d9dd0f0384b3d0800000000000000
+      internalID: -3191782135218711845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1427
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccda82cf6bf936c40800000000000000
+      internalID: 5504418777840266700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_40
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 1422
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8ce315d2b5f7530800000000000000
+      internalID: 3854900056247158965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_41
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 1413
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c3613e7115aecfd0800000000000000
+      internalID: -2319735263499033660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_42
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 1418
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f3177fb73ef6710800000000000000
+      internalID: 1688818506859102074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_43
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1409
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3a71e38b4b994c0800000000000000
+      internalID: -4280191267430226998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_44
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 1423
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9f780b1910b7b530800000000000000
+      internalID: 3870756026622443420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_45
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 1422
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa8737b2ec8c58010800000000000000
+      internalID: 1190578464327170223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_46
+      rect:
+        serializedVersion: 2
+        x: 13
+        y: 1414
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ab069914f33bcb0800000000000000
+      internalID: -4849462822769214884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_47
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1407
+        width: 20
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30ed00f34c6c25a0800000000000000
+      internalID: -6544737119430123457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_48
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 1412
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9e8e0d1d3bd2710800000000000000
+      internalID: 1670188750558783959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_49
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 1415
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7589d853339d446a0800000000000000
+      internalID: -6465804351032158121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_50
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 1412
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fd11fe771b0e980800000000000000
+      internalID: -8511608167060086991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_51
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 1407
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 569081919e48092f0800000000000000
+      internalID: -968127783201404571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_52
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 1392
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee328619d8b150a0800000000000000
+      internalID: -6894526312002470161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_53
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 1414
+        width: 17
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67674bf6729300ef0800000000000000
+      internalID: -144052346535250314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_54
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 1400
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14e59028827379b0800000000000000
+      internalID: -5083593625383345122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_55
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 1416
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36975843ca81c37f0800000000000000
+      internalID: -631602719844107933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_56
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 1402
+        width: 24
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4fc1dda028de6130800000000000000
+      internalID: 3562021990163402575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_57
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 1390
+        width: 18
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 537eef68a1526aba0800000000000000
+      internalID: -6078129851225675979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_58
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 1408
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1976ec422a39af800800000000000000
+      internalID: 646991821092579217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_59
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 1401
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ac18c7df779a0b00800000000000000
+      internalID: 795614859521170598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_60
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 1387
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc666962faf3a2eb0800000000000000
+      internalID: -4743909235982178612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_61
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 1391
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ab7b0fe4349de8e0800000000000000
+      internalID: -1662509732360127581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_62
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 1375
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 479216c00ffcc3250800000000000000
+      internalID: 5925839839619524980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_63
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 1379
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bea84dfe294d81d0800000000000000
+      internalID: -3346938481899688266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_64
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 1365
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7adc3981868806d60800000000000000
+      internalID: 7881449328568683943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_65
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 1381
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7a6a00045e0b4d0800000000000000
+      internalID: -3120742478716164174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_66
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 1378
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5ce520d8f3404be0800000000000000
+      internalID: -1495120340363908003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_67
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 1368
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c73d0002e1e2ac90800000000000000
+      internalID: -7159912096785942586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_68
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 1344
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f77410a0d6dbfa6c0800000000000000
+      internalID: -4129874057258514561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_69
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 1002
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 966051ef19766bbf0800000000000000
+      internalID: -308945647697590679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_70
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 997
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c6e914ebd7b3e860800000000000000
+      internalID: 7558086754710447813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_71
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 992
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3274aca591302dc0800000000000000
+      internalID: -3665875577763237318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_72
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 457
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b22833036724c590800000000000000
+      internalID: -7654950160413744461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_73
+      rect:
+        serializedVersion: 2
+        x: 977
+        y: 356
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88ab1715c264b6960800000000000000
+      internalID: 7596242352649386632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_74
+      rect:
+        serializedVersion: 2
+        x: 1026
+        y: 358
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38dab12fcc652e8f0800000000000000
+      internalID: -512751969331597949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_75
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 355
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d41d9891e2ad1880800000000000000
+      internalID: -8638569420414970670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_76
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 356
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dd83d135aee32c60800000000000000
+      internalID: 7792334173554052561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_77
+      rect:
+        serializedVersion: 2
+        x: 1607
+        y: 361
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f2ee4d36824e1790800000000000000
+      internalID: -7557529980359482632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_78
+      rect:
+        serializedVersion: 2
+        x: 1553
+        y: 321
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a37fd669dd657490800000000000000
+      internalID: -7749166803319819359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_79
+      rect:
+        serializedVersion: 2
+        x: 1567
+        y: 322
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01d0660222f608900800000000000000
+      internalID: 684669335723445520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_80
+      rect:
+        serializedVersion: 2
+        x: 1580
+        y: 318
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d7222a441df4080800000000000000
+      internalID: -9200905420986483425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_81
+      rect:
+        serializedVersion: 2
+        x: 1585
+        y: 328
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d7d9b9c72683a60800000000000000
+      internalID: 7653975854042414350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_82
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 300
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc16b39509e6247f0800000000000000
+      internalID: -629819431627038260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_83
+      rect:
+        serializedVersion: 2
+        x: 1576
+        y: 306
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8260ea40fbc30a0800000000000000
+      internalID: -6900430502218028822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_84
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 293
+        width: 8
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4792fe6b427fa380800000000000000
+      internalID: -8957815465507121330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_85
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 306
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60646c8c761ae970800000000000000
+      internalID: 8784858747326718063
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_86
+      rect:
+        serializedVersion: 2
+        x: 1547
+        y: 280
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0619b5bf9d7bfc3f0800000000000000
+      internalID: -878281255461088928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_87
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 288
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be73828f0d80f1c20800000000000000
+      internalID: 3179269555556464619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_88
+      rect:
+        serializedVersion: 2
+        x: 1592
+        y: 292
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54f2264968aa13e50800000000000000
+      internalID: 6787393608415850309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_89
+      rect:
+        serializedVersion: 2
+        x: 1597
+        y: 286
+        width: 8
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5c21718a28ac500800000000000000
+      internalID: 417289573938415030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_90
+      rect:
+        serializedVersion: 2
+        x: 1615
+        y: 266
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df25ed099b87dcd0800000000000000
+      internalID: -2533402775893233711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_91
+      rect:
+        serializedVersion: 2
+        x: 1528
+        y: 256
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3692964d4b4d3a80800000000000000
+      internalID: -8485543327627569601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_92
+      rect:
+        serializedVersion: 2
+        x: 1545
+        y: 255
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bff44acdcaa614ab0800000000000000
+      internalID: -5025618418500087813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_93
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 259
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f380e14e987b74320800000000000000
+      internalID: 2542202317539510335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_94
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 249
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f17d468385323dd0800000000000000
+      internalID: -2507883203481734671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_95
+      rect:
+        serializedVersion: 2
+        x: 1563
+        y: 237
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24a74561e3b29f0f0800000000000000
+      internalID: -1082786689743291838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_96
+      rect:
+        serializedVersion: 2
+        x: 1598
+        y: 243
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddaac3f312bccbf00800000000000000
+      internalID: 1134004549845822173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_97
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 224
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cbe6d879ee371d50800000000000000
+      internalID: 6707899342467296196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_98
+      rect:
+        serializedVersion: 2
+        x: 1535
+        y: 224
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864b92ed996592f80800000000000000
+      internalID: -8130872433383459736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_99
+      rect:
+        serializedVersion: 2
+        x: 1558
+        y: 222
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef1eaeaa4e1e9fa50800000000000000
+      internalID: 6555519104850780670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_100
+      rect:
+        serializedVersion: 2
+        x: 1593
+        y: 229
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6237ee7bfe6c3a20800000000000000
+      internalID: 3043429474640540268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_101
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 205
+        width: 5
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97ec0526a5cc3f390800000000000000
+      internalID: -7785654642224869767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_102
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 214
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d6aad03353fc77f0800000000000000
+      internalID: -613347910601759018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_103
+      rect:
+        serializedVersion: 2
+        x: 1586
+        y: 209
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d26aeb8bfe4efb40800000000000000
+      internalID: 5475901039220253392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_104
+      rect:
+        serializedVersion: 2
+        x: 1595
+        y: 206
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c8f58417f960c060800000000000000
+      internalID: 6971688733091690693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_105
+      rect:
+        serializedVersion: 2
+        x: 1993
+        y: 192
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458a838bb7daf3a30800000000000000
+      internalID: 4197264124615895124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_106
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 177
+        width: 5
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c614dcdeffbf14f90800000000000000
+      internalID: -6971013671567933076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_107
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 159
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb96e71d35fd6fd40800000000000000
+      internalID: 5617923136281274814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_108
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 178
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cabce3d10161979c0800000000000000
+      internalID: -3929084941438104660
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_109
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 157
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b3c5de0b44898f0800000000000000
+      internalID: -533601029156226256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_110
+      rect:
+        serializedVersion: 2
+        x: 1521
+        y: 161
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91a2dd22596651bb0800000000000000
+      internalID: -4965950223385023975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_111
+      rect:
+        serializedVersion: 2
+        x: 1970
+        y: 160
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd5b569ab50de63c0800000000000000
+      internalID: -4364321896772815396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 152
+        width: 13
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59afbe0d4272bd530800000000000000
+      internalID: 3880738542987246229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_113
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 145
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b9b60c97d6867b0800000000000000
+      internalID: -5230810597504083166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_114
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 149
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37f74f757f8d205a0800000000000000
+      internalID: -6556439550653857933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_115
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 145
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a249723111da2d520800000000000000
+      internalID: 2725431013359981610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_116
+      rect:
+        serializedVersion: 2
+        x: 1851
+        y: 154
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e353e853d9d5ca00800000000000000
+      internalID: 776266012543898600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_117
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 142
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8d281103b4b8500800000000000000
+      internalID: 399495661776722099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_118
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 127
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dd7476c577b0dab0800000000000000
+      internalID: -4985283071030559278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_119
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 134
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1195c34bcaedefa0800000000000000
+      internalID: -5769697388855455462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_120
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 139
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c38610245aa3c40800000000000000
+      internalID: 5492884398441774194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_121
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 133
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b415776435ad2cda0800000000000000
+      internalID: -5925934108466785973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_122
+      rect:
+        serializedVersion: 2
+        x: 31
+        y: 132
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17683f2381aed4ab0800000000000000
+      internalID: -5022100619793299855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_123
+      rect:
+        serializedVersion: 2
+        x: 1403
+        y: 133
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4176888f68c0bde0800000000000000
+      internalID: -1319334309462118068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_124
+      rect:
+        serializedVersion: 2
+        x: 1489
+        y: 127
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd98ae125bd1321c0800000000000000
+      internalID: -4529744136409282084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_125
+      rect:
+        serializedVersion: 2
+        x: 1562
+        y: 131
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3f786c2bf5bd250800000000000000
+      internalID: 5970470952449340342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_126
+      rect:
+        serializedVersion: 2
+        x: 1806
+        y: 129
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c774a655e5d525660800000000000000
+      internalID: 7373058199700260732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_127
+      rect:
+        serializedVersion: 2
+        x: 1850
+        y: 131
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fa346147e8ff1350800000000000000
+      internalID: 5989779701544270578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_128
+      rect:
+        serializedVersion: 2
+        x: 1892
+        y: 2
+        width: 78
+        height: 145
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef9a475d71fe75c0800000000000000
+      internalID: -4215666680534491161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_129
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 134
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b7ebeac45277f430800000000000000
+      internalID: 3816644917727061939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_130
+      rect:
+        serializedVersion: 2
+        x: 1975
+        y: 134
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89c211942db48ca80800000000000000
+      internalID: -8446417734592287592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_131
+      rect:
+        serializedVersion: 2
+        x: 1999
+        y: 127
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41fb0db1623aa6f0800000000000000
+      internalID: -672669798973574836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_132
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 137
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43921b3f8dd5a640800000000000000
+      internalID: 5090718561053348683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_133
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 130
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ea2abe1aed3c170800000000000000
+      internalID: 8197640533768842767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_134
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 120
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6336874127c422eb0800000000000000
+      internalID: -4746147004441664714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_135
+      rect:
+        serializedVersion: 2
+        x: 1538
+        y: 127
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8e1aa9a7014ace00800000000000000
+      internalID: 1065735762993618574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_136
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 114
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306623c1eb2014da0800000000000000
+      internalID: -5962481416121719293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_137
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 114
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec3290f3cf89f640800000000000000
+      internalID: 5114276923573419237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_138
+      rect:
+        serializedVersion: 2
+        x: 1449
+        y: 116
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28b66d9f2e03b6c30800000000000000
+      internalID: 4353627216196037506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_139
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 120
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6dcfb98cf44b3c50800000000000000
+      internalID: 6645981526548794735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_140
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 101
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb4bf6f43aa5f36c0800000000000000
+      internalID: -4161507873208159044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_141
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 100
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff572eb9a79d6a170800000000000000
+      internalID: 8189472093044372991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_142
+      rect:
+        serializedVersion: 2
+        x: 1527
+        y: 101
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbeafeaa94da75420800000000000000
+      internalID: 2618752240251285181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_143
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 96
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83e1d80ade5ed2230800000000000000
+      internalID: 3615798884611989048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_144
+      rect:
+        serializedVersion: 2
+        x: 1992
+        y: 104
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4f5bb8757a2ffc50800000000000000
+      internalID: 6701121454575673163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_145
+      rect:
+        serializedVersion: 2
+        x: 2009
+        y: 96
+        width: 22
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a999861fd08e22e00800000000000000
+      internalID: 1018631612321536410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_146
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 106
+        width: 14
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225dded5ee7df3830800000000000000
+      internalID: 4053195608434791714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_147
+      rect:
+        serializedVersion: 2
+        x: 2026
+        y: 99
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc1e1593d93433b0800000000000000
+      internalID: -5533734461228835656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_148
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 93
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23392b2829f525510800000000000000
+      internalID: 1536395505749365554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_149
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 93
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14937a9f0ba4d3e50800000000000000
+      internalID: 6790665937107761473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_150
+      rect:
+        serializedVersion: 2
+        x: 1458
+        y: 95
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13276c4cad19e9f90800000000000000
+      internalID: -6944953206568488399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_151
+      rect:
+        serializedVersion: 2
+        x: 1946
+        y: 90
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9f00b4c89b2da680800000000000000
+      internalID: -8742283366521368678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_152
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 82
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7368fc0116da520800000000000000
+      internalID: 2714932875203327910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_153
+      rect:
+        serializedVersion: 2
+        x: 1963
+        y: 92
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd47331008d80470800000000000000
+      internalID: 8361170203047316920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_154
+      rect:
+        serializedVersion: 2
+        x: 1973
+        y: 98
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77b609fb189b83470800000000000000
+      internalID: 8374647474011270007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_155
+      rect:
+        serializedVersion: 2
+        x: 2009
+        y: 82
+        width: 11
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f17248efe9e616e0800000000000000
+      internalID: -1867047778895367691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_156
+      rect:
+        serializedVersion: 2
+        x: 2022
+        y: 86
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac44f6c257e74de0800000000000000
+      internalID: -1348855220662940503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_157
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 80
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daa27e95b2b999b10800000000000000
+      internalID: 1988791320955005613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_158
+      rect:
+        serializedVersion: 2
+        x: 813
+        y: 83
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe77effac7a2b5f20800000000000000
+      internalID: 3412367857680283631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_159
+      rect:
+        serializedVersion: 2
+        x: 889
+        y: 86
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2c34613e884f9670800000000000000
+      internalID: 8547630393323699245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_160
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 86
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 344db69536fcbe8e0800000000000000
+      internalID: -1663007611774315453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_161
+      rect:
+        serializedVersion: 2
+        x: 1884
+        y: 88
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2260d7cd0ce4219f0800000000000000
+      internalID: -499250018444835294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_162
+      rect:
+        serializedVersion: 2
+        x: 2026
+        y: 69
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76fc1b8702ae9cce0800000000000000
+      internalID: -1384317985254944921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_163
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 70
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f891111f230c3a10800000000000000
+      internalID: 1890389444273477872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_164
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 71
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70fc674fa499995d0800000000000000
+      internalID: -3055242324986114297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_165
+      rect:
+        serializedVersion: 2
+        x: 861
+        y: 72
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abd9f9a7d307dc320800000000000000
+      internalID: 2579841570905759162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_166
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 70
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc8faacc5b53b6e70800000000000000
+      internalID: 9109433726226069708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_167
+      rect:
+        serializedVersion: 2
+        x: 1948
+        y: 67
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29b63650eced98db0800000000000000
+      internalID: -4789051752296780910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_168
+      rect:
+        serializedVersion: 2
+        x: 1991
+        y: 76
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90118cecad6452e70800000000000000
+      internalID: 9089749328503247113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_169
+      rect:
+        serializedVersion: 2
+        x: 1992
+        y: 69
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737c9d538be3146b0800000000000000
+      internalID: -5313897124422105289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_170
+      rect:
+        serializedVersion: 2
+        x: 1997
+        y: 71
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eccce408ca8027d0800000000000000
+      internalID: -2945201564619584284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_171
+      rect:
+        serializedVersion: 2
+        x: 1999
+        y: 75
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c269e063c5774540800000000000000
+      internalID: 4992088193968464582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_172
+      rect:
+        serializedVersion: 2
+        x: 2007
+        y: 68
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9711dc911d51733a0800000000000000
+      internalID: -6685851133982994055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_173
+      rect:
+        serializedVersion: 2
+        x: 2017
+        y: 64
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2272dd303b9e09d0800000000000000
+      internalID: -2806134886307302868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_174
+      rect:
+        serializedVersion: 2
+        x: 26
+        y: 43
+        width: 15
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a66c11ab15f57ebf0800000000000000
+      internalID: -295162445950761366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_175
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 58
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83da96d0435ccbd90800000000000000
+      internalID: -7080567686779261640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_176
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 63
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c64f11586145f0d0800000000000000
+      internalID: -3389731228233021752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_177
+      rect:
+        serializedVersion: 2
+        x: 822
+        y: 64
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0c33742988ffb60800000000000000
+      internalID: 7782088842960683193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_178
+      rect:
+        serializedVersion: 2
+        x: 867
+        y: 64
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d37529e6c5eef60800000000000000
+      internalID: 8065485612638485780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_179
+      rect:
+        serializedVersion: 2
+        x: 1545
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a37987a794c9dd0800000000000000
+      internalID: -2478024904602600831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_180
+      rect:
+        serializedVersion: 2
+        x: 1871
+        y: 65
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78a2e11c23dea2c0800000000000000
+      internalID: -4418361998171789190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_181
+      rect:
+        serializedVersion: 2
+        x: 1929
+        y: 58
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d419eb7475c3170800000000000000
+      internalID: 8159492590539984147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_182
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 47
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e6b4563054983cf0800000000000000
+      internalID: -272304705226098976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_183
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 54
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d52c17e88f843a0800000000000000
+      internalID: -6680816756526523027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_184
+      rect:
+        serializedVersion: 2
+        x: 1982
+        y: 50
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7506ffb1cfd37fb0800000000000000
+      internalID: -4651127966901336710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_185
+      rect:
+        serializedVersion: 2
+        x: 2024
+        y: 48
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7284bea494f6fe6b0800000000000000
+      internalID: -5264867078792591321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_186
+      rect:
+        serializedVersion: 2
+        x: 2026
+        y: 54
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69904cb815f422e20800000000000000
+      internalID: 3324306686608673174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_187
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 31
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a58a2cdecdc05570800000000000000
+      internalID: 8453482788915152288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_188
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 40
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2870353eaa79fa460800000000000000
+      internalID: 7255184284931262338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_189
+      rect:
+        serializedVersion: 2
+        x: 882
+        y: 37
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d49cc388e813abe0800000000000000
+      internalID: -1467301666669947695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_190
+      rect:
+        serializedVersion: 2
+        x: 1921
+        y: 34
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb9b6f4380ddef260800000000000000
+      internalID: 7133381887119505855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_191
+      rect:
+        serializedVersion: 2
+        x: 1947
+        y: 38
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c035f63c43b3040800000000000000
+      internalID: 4628351056044297362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_192
+      rect:
+        serializedVersion: 2
+        x: 1951
+        y: 33
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d47d8e08f5b48bd0800000000000000
+      internalID: -2628776205476858670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_193
+      rect:
+        serializedVersion: 2
+        x: 1981
+        y: 37
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d155125b26828b920800000000000000
+      internalID: 3006197155680572701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_194
+      rect:
+        serializedVersion: 2
+        x: 2011
+        y: 37
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 497367a87a50ad390800000000000000
+      internalID: -7792909988070541420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_195
+      rect:
+        serializedVersion: 2
+        x: 1944
+        y: 31
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0216720f483817d40800000000000000
+      internalID: 5580386020276789536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_196
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 28
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858c1316fa80d0180800000000000000
+      internalID: -9147645718776657832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_197
+      rect:
+        serializedVersion: 2
+        x: 1983
+        y: 25
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2f346ab619144e0800000000000000
+      internalID: -1999156868038790440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_198
+      rect:
+        serializedVersion: 2
+        x: 1996
+        y: 30
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0890165314a313b60800000000000000
+      internalID: 7724018887659948416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_199
+      rect:
+        serializedVersion: 2
+        x: 1998
+        y: 28
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2635a89dfa41c690800000000000000
+      internalID: -7583697844467059158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_200
+      rect:
+        serializedVersion: 2
+        x: 2020
+        y: 31
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9ea26fdf75d61460800000000000000
+      internalID: 7212186598465777310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_201
+      rect:
+        serializedVersion: 2
+        x: 2027
+        y: 29
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d357007a1ee46ef0800000000000000
+      internalID: -115705893088701481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_202
+      rect:
+        serializedVersion: 2
+        x: 1962
+        y: 18
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cac4065d83859e840800000000000000
+      internalID: 5253827441425665196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_203
+      rect:
+        serializedVersion: 2
+        x: 1969
+        y: 17
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec6baa0adcf1f4170800000000000000
+      internalID: 8164779617470297806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_204
+      rect:
+        serializedVersion: 2
+        x: 1984
+        y: 18
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575cfd62c52675410800000000000000
+      internalID: 1465748351661098357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_205
+      rect:
+        serializedVersion: 2
+        x: 1995
+        y: 19
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bb303457f6f808a0800000000000000
+      internalID: -6338544933394170959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_206
+      rect:
+        serializedVersion: 2
+        x: 2018
+        y: 9
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf1b76d762cd0c820800000000000000
+      internalID: 2936589014916379132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_207
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 6
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9eafaedb07aa0160800000000000000
+      internalID: 6992585040868650655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_208
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 7
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5431cdf1c9ca3ae70800000000000000
+      internalID: 9125327056532149061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_209
+      rect:
+        serializedVersion: 2
+        x: 755
+        y: 8
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ddc3ad28f6c071b0800000000000000
+      internalID: -5660805962384814633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_210
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 5
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 963e5e9b888558850800000000000000
+      internalID: 6378601791497823081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_211
+      rect:
+        serializedVersion: 2
+        x: 1284
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99bfb967e44b38860800000000000000
+      internalID: 7531061250983984025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_212
+      rect:
+        serializedVersion: 2
+        x: 1883
+        y: 5
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0819047c99edc60800000000000000
+      internalID: 7844876681986801840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_213
+      rect:
+        serializedVersion: 2
+        x: 1949
+        y: 7
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7090e3ccd240020800000000000000
+      internalID: 2307019264357894069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_214
+      rect:
+        serializedVersion: 2
+        x: 1969
+        y: 2
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11281108ec3b573a0800000000000000
+      internalID: -6668225973758885359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_215
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 12
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 948c7681d629398e0800000000000000
+      internalID: -1687844438075258807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_216
+      rect:
+        serializedVersion: 2
+        x: 2010
+        y: 0
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 611b2e059dffbaa60800000000000000
+      internalID: 7686518497867903254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_217
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255122ff313f8f940800000000000000
+      internalID: 5330277426203333970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_218
+      rect:
+        serializedVersion: 2
+        x: 2018
+        y: 4
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa4c2c1e9ed2e2570800000000000000
+      internalID: 8443736833904526511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: panel_safety_219
+      rect:
+        serializedVersion: 2
+        x: 2031
+        y: 2
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb900cb623dc6fa50800000000000000
+      internalID: 6554651924124142014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      panel_safety_0: -8159718273807931329
+      panel_safety_1: 3877576718771113617
+      panel_safety_10: 8813247479294632345
+      panel_safety_100: 3043429474640540268
+      panel_safety_101: -7785654642224869767
+      panel_safety_102: -613347910601759018
+      panel_safety_103: 5475901039220253392
+      panel_safety_104: 6971688733091690693
+      panel_safety_105: 4197264124615895124
+      panel_safety_106: -6971013671567933076
+      panel_safety_107: 5617923136281274814
+      panel_safety_108: -3929084941438104660
+      panel_safety_109: -533601029156226256
+      panel_safety_11: 3844287443464756244
+      panel_safety_110: -4965950223385023975
+      panel_safety_111: -4364321896772815396
+      panel_safety_112: 3880738542987246229
+      panel_safety_113: -5230810597504083166
+      panel_safety_114: -6556439550653857933
+      panel_safety_115: 2725431013359981610
+      panel_safety_116: 776266012543898600
+      panel_safety_117: 399495661776722099
+      panel_safety_118: -4985283071030559278
+      panel_safety_119: -5769697388855455462
+      panel_safety_12: 8107754150243980627
+      panel_safety_120: 5492884398441774194
+      panel_safety_121: -5925934108466785973
+      panel_safety_122: -5022100619793299855
+      panel_safety_123: -1319334309462118068
+      panel_safety_124: -4529744136409282084
+      panel_safety_125: 5970470952449340342
+      panel_safety_126: 7373058199700260732
+      panel_safety_127: 5989779701544270578
+      panel_safety_128: -4215666680534491161
+      panel_safety_129: 3816644917727061939
+      panel_safety_13: -1993879776517139481
+      panel_safety_130: -8446417734592287592
+      panel_safety_131: -672669798973574836
+      panel_safety_132: 5090718561053348683
+      panel_safety_133: 8197640533768842767
+      panel_safety_134: -4746147004441664714
+      panel_safety_135: 1065735762993618574
+      panel_safety_136: -5962481416121719293
+      panel_safety_137: 5114276923573419237
+      panel_safety_138: 4353627216196037506
+      panel_safety_139: 6645981526548794735
+      panel_safety_14: -5487888300705498946
+      panel_safety_140: -4161507873208159044
+      panel_safety_141: 8189472093044372991
+      panel_safety_142: 2618752240251285181
+      panel_safety_143: 3615798884611989048
+      panel_safety_144: 6701121454575673163
+      panel_safety_145: 1018631612321536410
+      panel_safety_146: 4053195608434791714
+      panel_safety_147: -5533734461228835656
+      panel_safety_148: 1536395505749365554
+      panel_safety_149: 6790665937107761473
+      panel_safety_15: -3900121872469673330
+      panel_safety_150: -6944953206568488399
+      panel_safety_151: -8742283366521368678
+      panel_safety_152: 2714932875203327910
+      panel_safety_153: 8361170203047316920
+      panel_safety_154: 8374647474011270007
+      panel_safety_155: -1867047778895367691
+      panel_safety_156: -1348855220662940503
+      panel_safety_157: 1988791320955005613
+      panel_safety_158: 3412367857680283631
+      panel_safety_159: 8547630393323699245
+      panel_safety_16: 6031175519575403058
+      panel_safety_160: -1663007611774315453
+      panel_safety_161: -499250018444835294
+      panel_safety_162: -1384317985254944921
+      panel_safety_163: 1890389444273477872
+      panel_safety_164: -3055242324986114297
+      panel_safety_165: 2579841570905759162
+      panel_safety_166: 9109433726226069708
+      panel_safety_167: -4789051752296780910
+      panel_safety_168: 9089749328503247113
+      panel_safety_169: -5313897124422105289
+      panel_safety_17: 6903815204198239391
+      panel_safety_170: -2945201564619584284
+      panel_safety_171: 4992088193968464582
+      panel_safety_172: -6685851133982994055
+      panel_safety_173: -2806134886307302868
+      panel_safety_174: -295162445950761366
+      panel_safety_175: -7080567686779261640
+      panel_safety_176: -3389731228233021752
+      panel_safety_177: 7782088842960683193
+      panel_safety_178: 8065485612638485780
+      panel_safety_179: -2478024904602600831
+      panel_safety_18: -1606771808695671015
+      panel_safety_180: -4418361998171789190
+      panel_safety_181: 8159492590539984147
+      panel_safety_182: -272304705226098976
+      panel_safety_183: -6680816756526523027
+      panel_safety_184: -4651127966901336710
+      panel_safety_185: -5264867078792591321
+      panel_safety_186: 3324306686608673174
+      panel_safety_187: 8453482788915152288
+      panel_safety_188: 7255184284931262338
+      panel_safety_189: -1467301666669947695
+      panel_safety_19: 8385560748924716867
+      panel_safety_190: 7133381887119505855
+      panel_safety_191: 4628351056044297362
+      panel_safety_192: -2628776205476858670
+      panel_safety_193: 3006197155680572701
+      panel_safety_194: -7792909988070541420
+      panel_safety_195: 5580386020276789536
+      panel_safety_196: -9147645718776657832
+      panel_safety_197: -1999156868038790440
+      panel_safety_198: 7724018887659948416
+      panel_safety_199: -7583697844467059158
+      panel_safety_2: 3360409743272285584
+      panel_safety_20: -257783477202615128
+      panel_safety_200: 7212186598465777310
+      panel_safety_201: -115705893088701481
+      panel_safety_202: 5253827441425665196
+      panel_safety_203: 8164779617470297806
+      panel_safety_204: 1465748351661098357
+      panel_safety_205: -6338544933394170959
+      panel_safety_206: 2936589014916379132
+      panel_safety_207: 6992585040868650655
+      panel_safety_208: 9125327056532149061
+      panel_safety_209: -5660805962384814633
+      panel_safety_21: 5343064987897788672
+      panel_safety_210: 6378601791497823081
+      panel_safety_211: 7531061250983984025
+      panel_safety_212: 7844876681986801840
+      panel_safety_213: 2307019264357894069
+      panel_safety_214: -6668225973758885359
+      panel_safety_215: -1687844438075258807
+      panel_safety_216: 7686518497867903254
+      panel_safety_217: 5330277426203333970
+      panel_safety_218: 8443736833904526511
+      panel_safety_219: 6554651924124142014
+      panel_safety_22: -2763552393219159053
+      panel_safety_23: 6564229595139353221
+      panel_safety_24: 8086396578073501739
+      panel_safety_25: 1960052217382952209
+      panel_safety_26: -6258205610349661128
+      panel_safety_27: -1053499878058880575
+      panel_safety_28: 4256275093767371067
+      panel_safety_29: -2500020588968913353
+      panel_safety_3: 365726346296174802
+      panel_safety_30: 6415547357053347758
+      panel_safety_31: -3086222435341151837
+      panel_safety_32: 1241926124447462576
+      panel_safety_33: -6059572251726952360
+      panel_safety_34: -4938648137412721752
+      panel_safety_35: 4066011853831582478
+      panel_safety_36: -7634732579677444346
+      panel_safety_37: -6536859371508445016
+      panel_safety_38: -3191782135218711845
+      panel_safety_39: 5504418777840266700
+      panel_safety_4: -6349311868990712596
+      panel_safety_40: 3854900056247158965
+      panel_safety_41: -2319735263499033660
+      panel_safety_42: 1688818506859102074
+      panel_safety_43: -4280191267430226998
+      panel_safety_44: 3870756026622443420
+      panel_safety_45: 1190578464327170223
+      panel_safety_46: -4849462822769214884
+      panel_safety_47: -6544737119430123457
+      panel_safety_48: 1670188750558783959
+      panel_safety_49: -6465804351032158121
+      panel_safety_5: 6899795149983991691
+      panel_safety_50: -8511608167060086991
+      panel_safety_51: -968127783201404571
+      panel_safety_52: -6894526312002470161
+      panel_safety_53: -144052346535250314
+      panel_safety_54: -5083593625383345122
+      panel_safety_55: -631602719844107933
+      panel_safety_56: 3562021990163402575
+      panel_safety_57: -6078129851225675979
+      panel_safety_58: 646991821092579217
+      panel_safety_59: 795614859521170598
+      panel_safety_6: 7986664952660142655
+      panel_safety_60: -4743909235982178612
+      panel_safety_61: -1662509732360127581
+      panel_safety_62: 5925839839619524980
+      panel_safety_63: -3346938481899688266
+      panel_safety_64: 7881449328568683943
+      panel_safety_65: -3120742478716164174
+      panel_safety_66: -1495120340363908003
+      panel_safety_67: -7159912096785942586
+      panel_safety_68: -4129874057258514561
+      panel_safety_69: -308945647697590679
+      panel_safety_7: -7143793295093971247
+      panel_safety_70: 7558086754710447813
+      panel_safety_71: -3665875577763237318
+      panel_safety_72: -7654950160413744461
+      panel_safety_73: 7596242352649386632
+      panel_safety_74: -512751969331597949
+      panel_safety_75: -8638569420414970670
+      panel_safety_76: 7792334173554052561
+      panel_safety_77: -7557529980359482632
+      panel_safety_78: -7749166803319819359
+      panel_safety_79: 684669335723445520
+      panel_safety_8: -2807336527460866683
+      panel_safety_80: -9200905420986483425
+      panel_safety_81: 7653975854042414350
+      panel_safety_82: -629819431627038260
+      panel_safety_83: -6900430502218028822
+      panel_safety_84: -8957815465507121330
+      panel_safety_85: 8784858747326718063
+      panel_safety_86: -878281255461088928
+      panel_safety_87: 3179269555556464619
+      panel_safety_88: 6787393608415850309
+      panel_safety_89: 417289573938415030
+      panel_safety_9: -4339560558753632209
+      panel_safety_90: -2533402775893233711
+      panel_safety_91: -8485543327627569601
+      panel_safety_92: -5025618418500087813
+      panel_safety_93: 2542202317539510335
+      panel_safety_94: -2507883203481734671
+      panel_safety_95: -1082786689743291838
+      panel_safety_96: 1134004549845822173
+      panel_safety_97: 6707899342467296196
+      panel_safety_98: -8130872433383459736
+      panel_safety_99: 6555519104850780670
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

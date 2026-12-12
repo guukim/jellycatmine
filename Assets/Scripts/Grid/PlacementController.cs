@@ -450,6 +450,12 @@ namespace JellyMine.Grid
                 return;
             }
 
+            if (gridManager.GetPlacedDecoCount(_selectedDeco) >= 1)
+            {
+                ShowTempFeedback($"{ShopCatalog.GetDecoName(_selectedDeco)}은(는) 최대 1개만 배치할 수 있습니다.");
+                return;
+            }
+
             if (gameManager.GetDecoCount(_selectedDeco) <= 0)
             {
                 ShowTempFeedback($"보유한 {ShopCatalog.GetDecoName(_selectedDeco)}이(가) 없습니다. 상점에서 구매하세요!");
